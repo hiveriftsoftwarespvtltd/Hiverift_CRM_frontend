@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { projectsAPI, clientsAPI, usersAPI } from '../../api';
+import { useAuth } from '../../context/AuthContext';
 import { Plus, Search, FolderKanban, Calendar, User, Eye, CheckSquare, Trash2, UploadCloud, Paperclip, FileText, X, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -10,19 +11,26 @@ const DEPARTMENTS = ['digital_marketing', 'development', 'design', 'other'];
 
 export default function ProjectsPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState('all');
-  const [search, setSearch] = useState('');
-  const [deptFilter, setDeptFilter] = useState('');
-  const [projectPage, setProjectPage] = useState(1);
+  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('projects_statusTab') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('projects_search') || '');
+  const [deptFilter, setDeptFilter] = useState(() => sessionStorage.getItem('projects_deptFilter') || '');
+  const [projectPage, setProjectPage] = useState(() => {
+    const saved = sessionStorage.getItem('projects_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [showModal, setShowModal] = useState(false);
   const [clients, setClients] = useState([]);
   const [techUsers, setTechUsers] = useState([]);
 
   useEffect(() => {
-    setProjectPage(1);
-  }, [search, statusTab, deptFilter]);
+    sessionStorage.setItem('projects_statusTab', statusTab);
+    sessionStorage.setItem('projects_search', search);
+    sessionStorage.setItem('projects_deptFilter', deptFilter);
+    sessionStorage.setItem('projects_page', projectPage.toString());
+  }, [statusTab, search, deptFilter, projectPage]);
 
   const [formData, setFormData] = useState({
     name: '', client: '', department: 'development', service: 'Web Development', assignedTo: '', startDate: new Date().toISOString().split('T')[0], deadline: '', requirements: '', attachments: []
@@ -41,7 +49,21 @@ export default function ProjectsPage() {
       if (search) params.search = search;
       if (deptFilter) params.department = deptFilter;
       const { data } = await projectsAPI.getAll(params);
-      setProjects(data.data.projects || []);
+      let list = data.data.projects || [];
+
+      const role = String(user?.role || '').toLowerCase().trim();
+      const isAdmin = role === 'admin' || role === 'management' || role === 'super_admin';
+
+      if (!isAdmin && user) {
+        const uId = (user._id || user.id || '').toString();
+        list = list.filter(p => {
+          const assignedById = (p.assignedBy?._id || p.assignedBy || '').toString();
+          const assignedToId = (p.assignedTo?._id || p.assignedTo || '').toString();
+          return (assignedById && assignedById === uId) || (assignedToId && assignedToId === uId);
+        });
+      }
+
+      setProjects(list);
     } catch (err) {
       console.error(err);
     } finally {
@@ -150,8 +172,8 @@ export default function ProjectsPage() {
   });
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Technical Projects</h1>
           <p className="page-subtitle">Assign, track deliverables, and manage Development & Marketing projects</p>
@@ -161,7 +183,7 @@ export default function ProjectsPage() {
         </button>
       </div>
 
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {PROJECT_STATUSES.map(s => (
             <button
@@ -175,7 +197,7 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      <div className="filters-bar" style={{ borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
+      <div className="filters-bar" style={{ flexShrink: 0, borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
         <div className="search-box">
           <Search />
           <input
@@ -198,7 +220,7 @@ export default function ProjectsPage() {
         </select>
       </div>
 
-      <div className="table-wrapper" style={{ borderRadius: '0 0 12px 12px' }}>
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '0 0 12px 12px', border: '1px solid var(--border)', borderTop: 'none' }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" style={{ margin: '0 auto' }} /></div>
         ) : filteredProjects.length === 0 ? (
@@ -209,9 +231,9 @@ export default function ProjectsPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Project ID</th>
                     <th>Project Name</th>
@@ -226,7 +248,7 @@ export default function ProjectsPage() {
                 </thead>
                 <tbody>
                   {filteredProjects
-                    .slice((projectPage - 1) * 7, projectPage * 7)
+                    .slice((projectPage - 1) * 10, projectPage * 10)
                     .map(p => (
                     <tr key={p._id} onClick={() => navigate(`/projects/${p._id}`)}>
                       <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{p.projectId}</td>
@@ -265,13 +287,15 @@ export default function ProjectsPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={projectPage}
-              totalPages={Math.ceil(filteredProjects.length / 7) || 1}
-              totalItems={filteredProjects.length}
-              itemsPerPage={7}
-              onPageChange={setProjectPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={projectPage}
+                totalPages={Math.ceil(filteredProjects.length / 10) || 1}
+                totalItems={filteredProjects.length}
+                itemsPerPage={10}
+                onPageChange={setProjectPage}
+              />
+            </div>
           </>
         )}
       </div>

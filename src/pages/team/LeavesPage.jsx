@@ -176,8 +176,8 @@ export default function LeavesPage() {
   };
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">
             {isManagementOrHR ? 'Leave Approvals Management' : 'My Leave Applications'}
@@ -196,7 +196,7 @@ export default function LeavesPage() {
       </div>
 
       {/* Status Filter Tabs */}
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {LEAVE_STATUS_TABS.map(s => (
             <button
@@ -211,7 +211,7 @@ export default function LeavesPage() {
       </div>
 
       {/* Table */}
-      <div className="table-wrapper">
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -231,9 +231,9 @@ export default function LeavesPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     {isManagementOrHR && <th>Employee</th>}
                     <th>Leave Type</th>
@@ -248,7 +248,7 @@ export default function LeavesPage() {
                 </thead>
                 <tbody>
                   {leaves
-                    .slice((leavePage - 1) * 7, leavePage * 7)
+                    .slice((leavePage - 1) * 10, leavePage * 10)
                     .map(l => {
                     const canApprove = canUserApproveRow(l);
                     const isOwnLeave = (l.employee?._id || l.employee) === user?._id;
@@ -425,13 +425,15 @@ export default function LeavesPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={leavePage}
-              totalPages={Math.ceil(leaves.length / 7) || 1}
-              totalItems={leaves.length}
-              itemsPerPage={7}
-              onPageChange={setLeavePage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={leavePage}
+                totalPages={Math.ceil(leaves.length / 10) || 1}
+                totalItems={leaves.length}
+                itemsPerPage={10}
+                onPageChange={setLeavePage}
+              />
+            </div>
           </>
         )}
       </div>

@@ -686,6 +686,16 @@ export default function ProposalCanvasModal({
     }
   };
 
+  const handlePrint = () => {
+    const prevTitle = document.title;
+    const cleanNo = quotation ? quotation.quotationNo : 'Proposal';
+    document.title = `HiveRift Quotation - ${cleanNo}`;
+    window.print();
+    setTimeout(() => {
+      document.title = prevTitle;
+    }, 1000);
+  };
+
   const handleDownloadHtml = () => {
     const element = document.getElementById('printable-proposal-sheet');
     if (!element) return;
@@ -765,6 +775,7 @@ export default function ProposalCanvasModal({
         justifyContent: 'center',
         padding: '16px',
         boxSizing: 'border-box',
+        overflowY: 'auto',
       }}
     >
       <style>{`
@@ -780,24 +791,29 @@ export default function ProposalCanvasModal({
             color: #000000 !important;
             width: 100% !important;
             height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          body * {
-            visibility: hidden !important;
+          .crm-content > div > *:not(#proposal-canvas-modal-overlay) {
+            display: none !important;
+          }
+          .no-print, .no-print * {
+            display: none !important;
           }
           #printable-proposal-sheet,
           #printable-proposal-sheet * {
             visibility: visible !important;
           }
-          #proposal-canvas-modal-overlay,
-          #proposal-canvas-modal-overlay > div,
-          #printable-proposal-sheet-wrapper {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
+          #proposal-canvas-modal-overlay {
+            position: static !important;
+            inset: auto !important;
             width: 100% !important;
             height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
@@ -805,22 +821,66 @@ export default function ProposalCanvasModal({
             border: none !important;
             visibility: visible !important;
             overflow: visible !important;
+            display: block !important;
+            backdrop-filter: none !important;
+          }
+          #proposal-canvas-modal-overlay > div {
+            position: static !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+            box-shadow: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            visibility: visible !important;
+            overflow: visible !important;
+            display: block !important;
+          }
+          #printable-proposal-sheet-wrapper {
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+            visibility: visible !important;
+            overflow: visible !important;
+            display: block !important;
           }
           #printable-proposal-sheet {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
+            position: static !important;
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 !important;
-            padding: 12mm 14mm 12mm 14mm !important;
+            padding: 4mm 10mm 10mm 10mm !important;
             box-shadow: none !important;
             border-radius: 0 !important;
             background: #ffffff !important;
             box-sizing: border-box !important;
+            visibility: visible !important;
+            overflow: visible !important;
+            display: block !important;
           }
-          .no-print {
-            display: none !important;
+          .company-header-flex {
+            padding-top: 8px !important;
+            padding-bottom: 12px !important;
+          }
+          table {
+            page-break-inside: auto !important;
+          }
+          tr, td, th {
+            page-break-inside: avoid !important;
+            page-break-after: auto !important;
+          }
+          h1, h2, h3, h4 {
+            page-break-after: avoid !important;
           }
           img {
             max-width: 100% !important;
@@ -927,7 +987,7 @@ export default function ProposalCanvasModal({
             {!isEditing && (
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={handlePrint}
                 style={{
                   background: '#ffffff',
                   color: '#016139',

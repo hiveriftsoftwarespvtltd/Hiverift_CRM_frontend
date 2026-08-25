@@ -61,15 +61,21 @@ export default function CallingPage() {
   const isManagerOrAdmin = ['admin', 'management'].includes(user?.role);
 
   // Main Tabs: 'workspace' | 'team_tracker' | 'batches'
-  const [mainTab, setMainTab] = useState('workspace');
-  const [subFilter, setSubFilter] = useState('all');
-  const [search, setSearch] = useState('');
+  const [mainTab, setMainTab] = useState(() => sessionStorage.getItem('calling_mainTab') || 'workspace');
+  const [subFilter, setSubFilter] = useState(() => sessionStorage.getItem('calling_subFilter') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('calling_search') || '');
   const [loading, setLoading] = useState(true);
-  const [contactPage, setContactPage] = useState(1);
+  const [contactPage, setContactPage] = useState(() => {
+    const saved = sessionStorage.getItem('calling_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
 
   useEffect(() => {
-    setContactPage(1);
-  }, [search, subFilter, mainTab]);
+    sessionStorage.setItem('calling_mainTab', mainTab);
+    sessionStorage.setItem('calling_subFilter', subFilter);
+    sessionStorage.setItem('calling_search', search);
+    sessionStorage.setItem('calling_page', contactPage.toString());
+  }, [mainTab, subFilter, search, contactPage]);
 
   // Dynamic Data States
   const [contacts, setContacts] = useState([]);
@@ -476,9 +482,9 @@ export default function CallingPage() {
   };
 
   return (
-    <div style={{ padding: '24px 32px' }}>
+    <div style={{ padding: '24px 32px', display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)', maxHeight: 'calc(100vh - 64px)', minHeight: 0, boxSizing: 'border-box', overflow: 'hidden' }}>
       {/* Top Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
+      <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: 20 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>
@@ -527,7 +533,7 @@ export default function CallingPage() {
       </div>
 
       {/* Top 4 Dynamic KPI Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div style={{ flexShrink: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 18 }}>
         {isWorkspaceView ? (
           <>
             {/* Card 1: My Pending Calls */}
@@ -728,7 +734,7 @@ export default function CallingPage() {
       </div>
 
       {/* Main Tabs (Navigation Pills) */}
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
+      <div style={{ flexShrink: 0, display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
         <button
           onClick={() => setMainTab('workspace')}
           style={{
@@ -799,7 +805,7 @@ export default function CallingPage() {
 
       {/* Sub Filters (Horizontal Caps Bar) */}
       {mainTab === 'workspace' && (
-        <div style={{ display: 'flex', gap: 14, overflowX: 'auto', borderBottom: '1px solid var(--border)', paddingBottom: 10, marginBottom: 16 }}>
+        <div style={{ flexShrink: 0, display: 'flex', gap: 14, overflowX: 'auto', borderBottom: '1px solid var(--border)', paddingBottom: 10, marginBottom: 12 }}>
           {SUB_FILTERS.map((f) => {
             const isActive = subFilter === f.key;
             const FilterIcon = f.Icon;
@@ -845,7 +851,7 @@ export default function CallingPage() {
 
       {/* Search Bar */}
       {mainTab === 'workspace' && (
-        <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <div style={{ flexShrink: 0, marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%', maxWidth: 360 }}>
             <Search size={15} style={{ position: 'absolute', left: 12, top: 11, color: '#9AA7A3' }} />
             <input
@@ -866,7 +872,7 @@ export default function CallingPage() {
 
       {/* ================= MAIN TAB 1: WORKSPACE ================= */}
       {mainTab === 'workspace' && (
-        <div className="card" style={{ padding: 0, overflow: 'hidden', borderRadius: 12, border: '1px solid var(--border)' }}>
+        <div className="card" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', borderRadius: 12, border: '1px solid var(--border)' }}>
           {loading ? (
             <div style={{ textAlign: 'center', padding: 60 }}>
               <div className="loading-spinner" style={{ margin: '0 auto 12px' }} />
@@ -888,9 +894,9 @@ export default function CallingPage() {
             </div>
           ) : (
             <>
-              <div className="table-responsive">
+              <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
                 <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <thead>
+                  <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                     <tr style={{ background: '#FAFBFB', borderBottom: '1px solid var(--border)' }}>
                       <th style={{ padding: '14px 20px', fontSize: 11, fontWeight: 700, color: 'var(--text-secondary)' }}>PROSPECT & CAMPAIGN</th>
                       <th style={{ padding: '14px 20px', fontSize: 11, fontWeight: 700, color: 'var(--text-secondary)' }}>PHONE & DIAL</th>

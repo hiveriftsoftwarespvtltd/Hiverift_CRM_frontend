@@ -7,10 +7,13 @@ const api = axios.create({
   withCredentials: true,
 });
 
-// Request interceptor — attach access token
+// Request interceptor — attach access token & cache-busting timestamp
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('hiverift_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (config.method === 'get') {
+    config.params = { ...config.params, _t: Date.now() };
+  }
   return config;
 });
 

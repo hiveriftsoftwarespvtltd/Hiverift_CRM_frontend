@@ -25,15 +25,15 @@ export default function AuditLogsPage() {
   };
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Audit Trail & Security Logs</h1>
           <p className="page-subtitle">Immutable log of system events, status changes, and user actions</p>
         </div>
       </div>
 
-      <div className="table-wrapper">
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" style={{ margin: '0 auto' }} /></div>
         ) : logs.length === 0 ? (
@@ -44,9 +44,9 @@ export default function AuditLogsPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Timestamp</th>
                     <th>User</th>
@@ -57,7 +57,7 @@ export default function AuditLogsPage() {
                 </thead>
                 <tbody>
                   {logs
-                    .slice((auditPage - 1) * 7, auditPage * 7)
+                    .slice((auditPage - 1) * 10, auditPage * 10)
                     .map(l => (
                     <tr key={l._id}>
                       <td style={{ fontSize: 12, color: 'var(--text-muted)' }}>{new Date(l.createdAt).toLocaleString()}</td>
@@ -70,13 +70,15 @@ export default function AuditLogsPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={auditPage}
-              totalPages={Math.ceil(logs.length / 7) || 1}
-              totalItems={logs.length}
-              itemsPerPage={7}
-              onPageChange={setAuditPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={auditPage}
+                totalPages={Math.ceil(logs.length / 10) || 1}
+                totalItems={logs.length}
+                itemsPerPage={10}
+                onPageChange={setAuditPage}
+              />
+            </div>
           </>
         )}
       </div>

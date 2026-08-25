@@ -32,6 +32,7 @@ export const leadsAPI = {
   delete: (id) => api.delete(`/leads/${id}`),
   getStats: () => api.get('/leads/stats'),
   getTodayFollowups: () => api.get('/leads/today-followups'),
+  importLeads: (leads) => api.post('/leads/import', { leads }),
 };
 
 // Clients

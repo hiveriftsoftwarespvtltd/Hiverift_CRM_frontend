@@ -17,15 +17,20 @@ export default function QuotationsPage() {
 
   const [quotations, setQuotations] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState('all');
-  const [search, setSearch] = useState('');
-  const [quotationPage, setQuotationPage] = useState(1);
+  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('quotations_statusTab') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('quotations_search') || '');
+  const [quotationPage, setQuotationPage] = useState(() => {
+    const saved = sessionStorage.getItem('quotations_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [leads, setLeads] = useState([]);
   const [clients, setClients] = useState([]);
 
   useEffect(() => {
-    setQuotationPage(1);
-  }, [search, statusTab]);
+    sessionStorage.setItem('quotations_statusTab', statusTab);
+    sessionStorage.setItem('quotations_search', search);
+    sessionStorage.setItem('quotations_page', quotationPage.toString());
+  }, [statusTab, search, quotationPage]);
 
   // Proposal Canvas Modal State
   const [canvasModalOpen, setCanvasModalOpen] = useState(!!(leadIdParam || clientIdParam));
@@ -163,6 +168,37 @@ export default function QuotationsPage() {
       } catch (err) {
         Swal.fire({ icon: 'error', title: 'Failed', text: err.response?.data?.message || 'Could not reject quotation' });
       }
+    }
+  };
+
+  const handleStatusChange = async (id, newStatus) => {
+    try {
+      if (newStatus === 'approved' && !isAdminOrManager) {
+        return Swal.fire({
+          icon: 'warning',
+          title: 'Permission Denied',
+          text: 'Only SuperAdmin / Admin can approve quotations.',
+          confirmButtonColor: '#016139'
+        });
+      }
+      await quotationsAPI.updateStatus(id, newStatus);
+      Swal.fire({
+        icon: 'success',
+        title: 'Status Updated!',
+        text: `Quotation status updated to ${newStatus.replace('_', ' ').toUpperCase()}`,
+        timer: 1500,
+        showConfirmButton: false
+      });
+      fetchQuotations();
+      if (activeQuotation && activeQuotation._id === id) {
+        setActiveQuotation(prev => ({ ...prev, status: newStatus }));
+      }
+    } catch (err) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Update Failed',
+        text: err.response?.data?.message || 'Could not update quotation status'
+      });
     }
   };
 
@@ -338,8 +374,8 @@ export default function QuotationsPage() {
   };
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Sales Quotations & Proposals</h1>
           <p className="page-subtitle">
@@ -354,7 +390,7 @@ export default function QuotationsPage() {
       </div>
 
       {/* Status Tabs */}
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {QUOTATION_STATUSES.map(s => (
             <button
@@ -369,7 +405,7 @@ export default function QuotationsPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="filters-bar" style={{ borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
+      <div className="filters-bar" style={{ flexShrink: 0, borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
         <div className="search-box">
           <Search size={15} />
           <input
@@ -382,7 +418,7 @@ export default function QuotationsPage() {
       </div>
 
       {/* Table */}
-      <div className="table-wrapper" style={{ borderRadius: '0 0 12px 12px' }}>
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '0 0 12px 12px', border: '1px solid var(--border)', borderTop: 'none' }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" style={{ margin: '0 auto' }} /></div>
         ) : filteredQuotations.length === 0 ? (
@@ -396,9 +432,9 @@ export default function QuotationsPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Quotation #</th>
                     <th>Target Lead / Client</th>
@@ -470,7 +506,46 @@ export default function QuotationsPage() {
                         {new Date(q.validUntil).toLocaleDateString()}
                       </td>
                       <td>
-                        {renderStatusBadge(q.status, q.rejectionReason)}
+                        <select
+                          className="status-select"
+                          value={q.status || 'draft'}
+                          onChange={(e) => handleStatusChange(q._id, e.target.value)}
+                          style={{
+                            padding: '5px 10px',
+                            borderRadius: 6,
+                            fontSize: 11,
+                            fontWeight: 800,
+                            cursor: 'pointer',
+                            outline: 'none',
+                            textTransform: 'uppercase',
+                            border: q.status === 'approved' ? '1px solid #A7F3D0' :
+                                    q.status === 'pending_approval' ? '1px solid #FDE68A' :
+                                    q.status === 'sent' ? '1px solid #BFDBFE' :
+                                    q.status === 'accepted' ? '1px solid #BBF7D0' :
+                                    q.status === 'rejected' || q.status === 'rejected_approval' ? '1px solid #FCA5A5' : '1px solid #CBD5E1',
+                            background: q.status === 'approved' ? '#D1FAE5' :
+                                        q.status === 'pending_approval' ? '#FEF3C7' :
+                                        q.status === 'sent' ? '#EFF6FF' :
+                                        q.status === 'accepted' ? '#DCFCE7' :
+                                        q.status === 'rejected' || q.status === 'rejected_approval' ? '#FEE2E2' : '#F8FAFC',
+                            color: q.status === 'approved' ? '#065F46' :
+                                   q.status === 'pending_approval' ? '#92400E' :
+                                   q.status === 'sent' ? '#1D4ED8' :
+                                   q.status === 'accepted' ? '#15803D' :
+                                   q.status === 'rejected' || q.status === 'rejected_approval' ? '#991B1B' : '#475569',
+                          }}
+                        >
+                          <option value="draft">DRAFT</option>
+                          <option value="pending_approval">PENDING APPROVAL</option>
+                          <option value="approved">APPROVED</option>
+                          <option value="sent">SENT</option>
+                          <option value="viewed">VIEWED</option>
+                          <option value="negotiation">NEGOTIATION</option>
+                          <option value="accepted">ACCEPTED</option>
+                          <option value="rejected">REJECTED</option>
+                          <option value="rejected_approval">REJECTED APPROVAL</option>
+                          <option value="expired">EXPIRED</option>
+                        </select>
                       </td>
                       <td style={{ textAlign: 'right' }}>
                         <div style={{ display: 'flex', gap: 5, alignItems: 'center', justifyContent: 'flex-end' }}>

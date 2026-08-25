@@ -20,13 +20,18 @@ export default function EmployeesPage() {
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [departmentFilter, setDepartmentFilter] = useState('All');
-  const [empPage, setEmpPage] = useState(1);
+  const [search, setSearch] = useState(() => sessionStorage.getItem('employees_search') || '');
+  const [departmentFilter, setDepartmentFilter] = useState(() => sessionStorage.getItem('employees_departmentFilter') || 'All');
+  const [empPage, setEmpPage] = useState(() => {
+    const saved = sessionStorage.getItem('employees_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
 
   useEffect(() => {
-    setEmpPage(1);
-  }, [search, departmentFilter]);
+    sessionStorage.setItem('employees_search', search);
+    sessionStorage.setItem('employees_departmentFilter', departmentFilter);
+    sessionStorage.setItem('employees_page', empPage.toString());
+  }, [search, departmentFilter, empPage]);
 
   // Modal State
   const [showModal, setShowModal] = useState(false);
@@ -279,9 +284,9 @@ export default function EmployeesPage() {
   });
 
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
       {/* Header */}
-      <div className="page-header">
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h1 className="page-title">Employee Directory & Hierarchy</h1>
@@ -299,7 +304,7 @@ export default function EmployeesPage() {
       </div>
 
       {/* Department Tabs */}
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {DEPARTMENTS.map((dept) => (
             <button
@@ -314,9 +319,9 @@ export default function EmployeesPage() {
       </div>
 
       {/* Main Table Card */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="card" style={{ flex: 1, minHeight: 0, padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {/* Search Header */}
-        <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ flexShrink: 0, padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div className="search-box" style={{ maxWidth: 360, width: '100%' }}>
             <Search size={16} />
             <input
@@ -335,10 +340,10 @@ export default function EmployeesPage() {
         </div>
 
         {/* Table */}
-        <div className="table-wrapper">
-          <div className="table-responsive">
+        <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: 'none', borderRadius: 0, boxShadow: 'none' }}>
+          <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
             <table className="table">
-              <thead>
+              <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                 <tr>
                   <th>EMPLOYEE & POSITION</th>
                   <th>ROLE & HIERARCHY</th>
@@ -363,7 +368,7 @@ export default function EmployeesPage() {
                   </tr>
                 ) : (
                   filteredUsers
-                    .slice((empPage - 1) * 7, empPage * 7)
+                    .slice((empPage - 1) * 10, empPage * 10)
                     .map((u) => {
                     const isSuperAdmin = u.role === 'admin';
                     const isDeptAdmin = u.isDepartmentHead;
@@ -550,13 +555,15 @@ export default function EmployeesPage() {
               </tbody>
             </table>
           </div>
-          <PaginationControls
-            currentPage={empPage}
-            totalPages={Math.ceil(filteredUsers.length / 7) || 1}
-            totalItems={filteredUsers.length}
-            itemsPerPage={7}
-            onPageChange={setEmpPage}
-          />
+          <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+            <PaginationControls
+              currentPage={empPage}
+              totalPages={Math.ceil(filteredUsers.length / 10) || 1}
+              totalItems={filteredUsers.length}
+              itemsPerPage={10}
+              onPageChange={setEmpPage}
+            />
+          </div>
         </div>
       </div>
 

@@ -4,10 +4,12 @@ import { useAuth } from '../../context/AuthContext';
 import {
   Plus, Search, Filter, Phone, Mail, MessageSquare, UserPlus,
   MoreVertical, Eye, Edit3, Trash2, Calendar, RotateCcw, X, ShieldCheck, UserCheck,
-  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight
+  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, FileSpreadsheet, Download, Clock, Upload
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import * as XLSX from 'xlsx';
+import LeadImportModal from '../../components/leads/LeadImportModal';
 
 const LEAD_STATUSES = ['all', 'new', 'assigned', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
 const LEAD_SOURCES = ['facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
@@ -71,25 +73,42 @@ const formatRequirementWithMode = (reqText, mode) => {
 
 export default function LeadsPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlFollowupParam = searchParams.get('followup') || '';
   const { user } = useAuth();
   const isAdminOrManager = user?.role === 'admin' || user?.role === 'management';
 
   const [leads, setLeads] = useState([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState('all');
-  const [search, setSearch] = useState('');
-  const [sourceFilter, setSourceFilter] = useState('');
-  const [meetingModeFilter, setMeetingModeFilter] = useState('');
-  const [assignedFilter, setAssignedFilter] = useState('');
-  const [dateFilter, setDateFilter] = useState('all');
+  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('leads_statusTab') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('leads_search') || '');
+  const [sourceFilter, setSourceFilter] = useState(() => sessionStorage.getItem('leads_sourceFilter') || '');
+  const [meetingModeFilter, setMeetingModeFilter] = useState(() => sessionStorage.getItem('leads_meetingModeFilter') || '');
+  const [assignedFilter, setAssignedFilter] = useState(() => sessionStorage.getItem('leads_assignedFilter') || '');
+  const [dateFilter, setDateFilter] = useState(() => sessionStorage.getItem('leads_dateFilter') || 'all');
   const [customStartDate, setCustomStartDate] = useState('');
   const [customEndDate, setCustomEndDate] = useState('');
   const [salesUsers, setSalesUsers] = useState([]);
+  const [exporting, setExporting] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
 
   // Pagination State
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(() => {
+    const saved = sessionStorage.getItem('leads_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [limit, setLimit] = useState(20);
+
+  useEffect(() => {
+    sessionStorage.setItem('leads_statusTab', statusTab);
+    sessionStorage.setItem('leads_search', search);
+    sessionStorage.setItem('leads_sourceFilter', sourceFilter);
+    sessionStorage.setItem('leads_meetingModeFilter', meetingModeFilter);
+    sessionStorage.setItem('leads_assignedFilter', assignedFilter);
+    sessionStorage.setItem('leads_dateFilter', dateFilter);
+    sessionStorage.setItem('leads_page', page.toString());
+  }, [statusTab, search, sourceFilter, meetingModeFilter, assignedFilter, dateFilter, page]);
 
   // Create / Edit Modal State
   const [showModal, setShowModal] = useState(false);
@@ -100,7 +119,7 @@ export default function LeadsPage() {
 
   useEffect(() => {
     fetchLeads();
-  }, [page, limit, statusTab, search, sourceFilter, meetingModeFilter, assignedFilter, dateFilter, customStartDate, customEndDate]);
+  }, [page, limit, statusTab, search, sourceFilter, meetingModeFilter, assignedFilter, dateFilter, customStartDate, customEndDate, urlFollowupParam]);
 
   useEffect(() => {
     fetchSalesUsers();
@@ -114,6 +133,7 @@ export default function LeadsPage() {
         page: targetPage,
         limit,
       };
+      if (urlFollowupParam) params.followupFilter = urlFollowupParam;
       if (statusTab !== 'all') params.status = statusTab;
       if (search) params.search = search;
       if (sourceFilter) params.source = sourceFilter;
@@ -145,6 +165,112 @@ export default function LeadsPage() {
       const { data } = await usersAPI.getAll({ limit: 100 });
       setSalesUsers(data.data.users || []);
     } catch { }
+  };
+
+  const handleExportExcel = async () => {
+    setExporting(true);
+    try {
+      const params = {
+        page: 1,
+        limit: 10000,
+      };
+      if (statusTab !== 'all') params.status = statusTab;
+      if (search) params.search = search;
+      if (sourceFilter) params.source = sourceFilter;
+      if (meetingModeFilter) params.meetingMode = meetingModeFilter;
+      if (assignedFilter) params.assignedTo = assignedFilter;
+
+      if (dateFilter === 'custom') {
+        if (customStartDate) params.startDate = customStartDate;
+        if (customEndDate) params.endDate = customEndDate;
+      } else if (dateFilter !== 'all') {
+        const { startDate, endDate } = getDateRange(dateFilter);
+        if (startDate) params.startDate = startDate;
+        if (endDate) params.endDate = endDate;
+      }
+
+      const { data } = await leadsAPI.getAll(params);
+      const exportList = data.data.leads || [];
+
+      if (exportList.length === 0) {
+        Swal.fire({
+          icon: 'info',
+          title: 'No Data to Export',
+          text: 'There are no lead records matching your current filter criteria.',
+          confirmButtonColor: '#016139'
+        });
+        return;
+      }
+
+      const excelRows = exportList.map((l, index) => {
+        const mode = extractMeetingMode(l);
+        const cleanReq = cleanRequirementText(l.requirement);
+        return {
+          'S.No': index + 1,
+          'Lead ID': l.leadNo || `LEAD-${String(index + 1).padStart(4, '0')}`,
+          'Created Date': l.createdAt ? new Date(l.createdAt).toLocaleDateString() : '',
+          'Client Name': l.name || '',
+          'Company Name': l.company || '',
+          'Phone': l.phone || '',
+          'WhatsApp': l.whatsapp || l.phone || '',
+          'Email': l.email || '',
+          'City': l.city || '',
+          'Meeting Mode': mode === 'online' ? 'Online Meeting' : mode === 'offline' ? 'Offline Meeting' : 'Phone Call',
+          'Source': (l.source || 'website').toUpperCase(),
+          'Estimated Value (₹)': l.estimatedValue || 0,
+          'Status': (l.status || 'new').toUpperCase(),
+          'Assigned Staff': l.assignedTo?.name || 'Unassigned',
+          'Assigned Email': l.assignedTo?.email || '',
+          'Next Followup': l.nextFollowup ? new Date(l.nextFollowup).toLocaleDateString() : 'Not Scheduled',
+          'Requirement / Notes': cleanReq || ''
+        };
+      });
+
+      const worksheet = XLSX.utils.json_to_sheet(excelRows);
+      
+      worksheet['!cols'] = [
+        { wch: 6 },
+        { wch: 14 },
+        { wch: 14 },
+        { wch: 22 },
+        { wch: 24 },
+        { wch: 16 },
+        { wch: 16 },
+        { wch: 24 },
+        { wch: 16 },
+        { wch: 18 },
+        { wch: 14 },
+        { wch: 18 },
+        { wch: 14 },
+        { wch: 20 },
+        { wch: 24 },
+        { wch: 16 },
+        { wch: 35 },
+      ];
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Sales Leads');
+
+      const fileName = `HiveRift_Sales_Leads_${new Date().toISOString().split('T')[0]}.xlsx`;
+      XLSX.writeFile(workbook, fileName);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Excel Export Completed!',
+        text: `Exported ${exportList.length} leads into ${fileName}`,
+        timer: 2000,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      console.error('Error exporting leads to Excel:', err);
+      Swal.fire({
+        icon: 'error',
+        title: 'Export Failed',
+        text: err.response?.data?.message || 'Could not export leads to Excel'
+      });
+    } finally {
+      setExporting(false);
+    }
   };
 
   const handleResetFilters = () => {
@@ -338,20 +464,99 @@ export default function LeadsPage() {
   const isFiltered = search || sourceFilter || dateFilter !== 'all' || customStartDate || customEndDate;
 
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
       {/* Header */}
-      <div className="page-header">
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Sales Leads</h1>
           <p className="page-subtitle">Track, assign, edit, and nurture prospective business inquiries ({total} total)</p>
         </div>
-        <button className="btn btn-primary" onClick={handleOpenCreate}>
-          <Plus size={16} /> Add Lead
-        </button>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <button
+            className="btn btn-secondary"
+            onClick={() => setShowImportModal(true)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              fontWeight: 700,
+              border: '1.5px solid #016139',
+              color: '#016139',
+              background: '#F2FAF7',
+              padding: '8px 14px',
+              borderRadius: 8,
+              cursor: 'pointer'
+            }}
+            title="Import leads from Excel spreadsheet (.xlsx, .xls) or CSV file"
+          >
+            <Upload size={16} color="#016139" />
+            Import Excel / CSV
+          </button>
+          <button
+            className="btn btn-secondary"
+            onClick={handleExportExcel}
+            disabled={exporting}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              fontWeight: 700,
+              border: '1.5px solid #10B981',
+              color: '#016139',
+              background: '#ECFDF5',
+              padding: '8px 14px',
+              borderRadius: 8,
+              cursor: exporting ? 'not-allowed' : 'pointer'
+            }}
+            title="Export full leads database / filtered leads to Excel spreadsheet (.xlsx)"
+          >
+            <FileSpreadsheet size={16} color="#016139" />
+            {exporting ? 'Exporting Excel...' : 'Export Excel'}
+          </button>
+          <button className="btn btn-primary" onClick={handleOpenCreate}>
+            <Plus size={16} /> Add Lead
+          </button>
+        </div>
       </div>
 
+      {/* Active Follow-up Filter Banner */}
+      {urlFollowupParam && (
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '12px 18px',
+          borderRadius: 10,
+          marginBottom: 16,
+          flexShrink: 0,
+          background: urlFollowupParam === 'overdue' ? '#FEF2F2' : '#EFF6FF',
+          border: urlFollowupParam === 'overdue' ? '1px solid #FCA5A5' : '1px solid #BFDBFE',
+          color: urlFollowupParam === 'overdue' ? '#991B1B' : '#1E40AF',
+          fontWeight: 700,
+          fontSize: 14
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span>
+              {urlFollowupParam === 'overdue'
+                ? 'Showing Overdue Follow-up Leads (Requires Immediate Action)'
+                : 'Showing Today\'s Scheduled Follow-up Leads'}
+            </span>
+          </div>
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => {
+              searchParams.delete('followup');
+              setSearchParams(searchParams);
+            }}
+            style={{ fontWeight: 700, background: '#FFFFFF', color: '#1E293B', border: '1px solid #CBD5E1' }}
+          >
+            Clear Follow-up Filter ✕
+          </button>
+        </div>
+      )}
+
       {/* Status Tabs */}
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {LEAD_STATUSES.map(s => (
             <button
@@ -496,7 +701,7 @@ export default function LeadsPage() {
           ) : (
             <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Lead ID & Date</th>
                     <th>Name / Company</th>
@@ -1047,6 +1252,15 @@ export default function LeadsPage() {
           </div>
         </div>
       )}
+
+      {/* Bulk Lead Import Modal (Excel / CSV) */}
+      <LeadImportModal
+        isOpen={showImportModal}
+        onClose={() => setShowImportModal(false)}
+        salesUsers={salesUsers}
+        currentUser={user}
+        onSuccess={() => fetchLeads()}
+      />
     </div>
   );
 }

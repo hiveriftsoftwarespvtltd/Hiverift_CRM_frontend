@@ -12,14 +12,20 @@ const TASK_STATUSES = ['all', 'todo', 'in_progress', 'review', 'completed', 'ove
 export default function TasksPage() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState('all');
-  const [search, setSearch] = useState('');
-  const [priorityFilter, setPriorityFilter] = useState('');
-  const [taskPage, setTaskPage] = useState(1);
+  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('tasks_statusTab') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('tasks_search') || '');
+  const [priorityFilter, setPriorityFilter] = useState(() => sessionStorage.getItem('tasks_priorityFilter') || '');
+  const [taskPage, setTaskPage] = useState(() => {
+    const saved = sessionStorage.getItem('tasks_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
 
   useEffect(() => {
-    setTaskPage(1);
-  }, [search, statusTab, priorityFilter]);
+    sessionStorage.setItem('tasks_statusTab', statusTab);
+    sessionStorage.setItem('tasks_search', search);
+    sessionStorage.setItem('tasks_priorityFilter', priorityFilter);
+    sessionStorage.setItem('tasks_page', taskPage.toString());
+  }, [statusTab, search, priorityFilter, taskPage]);
   const [previewTask, setPreviewTask] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [projects, setProjects] = useState([]);
@@ -173,8 +179,8 @@ export default function TasksPage() {
   };
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Tasks & Sub-deliverables</h1>
           <p className="page-subtitle">Manage daily action items across all projects</p>
@@ -185,7 +191,7 @@ export default function TasksPage() {
       </div>
 
       {/* Tabs */}
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {TASK_STATUSES.map(s => (
             <button
@@ -200,8 +206,8 @@ export default function TasksPage() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="card-no-padding" style={{ marginBottom: 20 }}>
-        <div style={{ display: 'flex', gap: 12, padding: '16px 20px', alignItems: 'center', flexWrap: 'wrap' }}>
+      <div className="card-no-padding" style={{ flexShrink: 0, marginBottom: 16, border: '1px solid var(--border)', borderRadius: 12 }}>
+        <div style={{ display: 'flex', gap: 12, padding: '12px 16px', alignItems: 'center', flexWrap: 'wrap' }}>
           <div className="search-box" style={{ flex: 1, minWidth: 260, maxWidth: 380 }}>
             <Search />
             <input
@@ -228,7 +234,7 @@ export default function TasksPage() {
       </div>
 
       {/* Table */}
-      <div className="table-wrapper">
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -241,9 +247,9 @@ export default function TasksPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Task Title</th>
                     <th>Project</th>
@@ -256,7 +262,7 @@ export default function TasksPage() {
                 </thead>
                 <tbody>
                   {filteredTasks
-                    .slice((taskPage - 1) * 7, taskPage * 7)
+                    .slice((taskPage - 1) * 10, taskPage * 10)
                     .map(t => (
                     <tr key={t._id}>
                       <td style={{ fontWeight: 600, color: 'var(--text-heading)' }}>
@@ -336,13 +342,15 @@ export default function TasksPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={taskPage}
-              totalPages={Math.ceil(filteredTasks.length / 7) || 1}
-              totalItems={filteredTasks.length}
-              itemsPerPage={7}
-              onPageChange={setTaskPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={taskPage}
+                totalPages={Math.ceil(filteredTasks.length / 10) || 1}
+                totalItems={filteredTasks.length}
+                itemsPerPage={10}
+                onPageChange={setTaskPage}
+              />
+            </div>
           </>
         )}
       </div>

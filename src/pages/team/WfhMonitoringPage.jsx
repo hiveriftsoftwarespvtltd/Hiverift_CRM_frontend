@@ -239,9 +239,9 @@ export default function WfhMonitoringPage() {
   };
 
   return (
-    <div style={{ paddingBottom: 40 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
       {/* Top Header */}
-      <div className="page-header" style={{ marginBottom: 20 }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{
@@ -276,13 +276,14 @@ export default function WfhMonitoringPage() {
 
       {/* Navigation Tabs */}
       <div style={{
+        flexShrink: 0,
         display: 'flex',
         gap: 6,
         background: '#ffffff',
         padding: '6px',
         borderRadius: 12,
         border: '1px solid var(--border)',
-        marginBottom: 24,
+        marginBottom: 16,
         overflowX: 'auto',
         boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
       }}>
@@ -325,13 +326,14 @@ export default function WfhMonitoringPage() {
       {/* TAB 1: LIVE WFH MONITORING & DASHBOARD */}
       {/* ============================================================== */}
       {activeTab === 'live' && (
-        <div>
+        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
           {/* Summary KPI Cards */}
           <div className="grid-4" style={{
+            flexShrink: 0,
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
             gap: 16,
-            marginBottom: 24
+            marginBottom: 16
           }}>
             <div className="kpi-card">
               <div className="kpi-icon" style={{ background: '#E8F5F0', color: '#016139' }}>
@@ -459,10 +461,10 @@ export default function WfhMonitoringPage() {
           </div>
 
           {/* Live Employees Table */}
-          <div className="table-wrapper">
-            <div className="table-responsive">
+          <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th style={{ width: '20%' }}>Employee</th>
                     <th style={{ width: '10%' }}>Department</th>

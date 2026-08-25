@@ -156,13 +156,7 @@ export default function Header({ onMenuToggle }) {
           </button>
 
           {showNotifs && (
-            <div style={{
-              position: 'absolute', right: 0, top: '110%',
-              width: 360, background: 'white', borderRadius: 12,
-              border: '1px solid var(--border)', boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-              zIndex: 100, overflow: 'hidden',
-              animation: 'slideUp 0.15s ease'
-            }}>
+            <div className="notif-dropdown">
               <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-heading)' }}>Notifications</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -297,12 +291,7 @@ export default function Header({ onMenuToggle }) {
           </button>
 
           {showProfile && (
-            <div style={{
-              position: 'absolute', right: 0, top: '110%',
-              width: 200, background: 'white', borderRadius: 12,
-              border: '1px solid var(--border)', boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-              zIndex: 100, overflow: 'hidden', animation: 'slideUp 0.15s ease'
-            }}>
+            <div className="profile-dropdown">
               <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)' }}>
                 <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--text-heading)' }}>{user?.name}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{user?.email}</div>

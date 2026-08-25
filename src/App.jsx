@@ -49,45 +49,52 @@ export default function App() {
           {/* Protected Application Routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
+              {/* Common Base Routes */}
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
-
-              {/* Calling / Telecalling */}
-              <Route path="/calling" element={<CallingPage />} />
-
-              {/* Leads */}
-              <Route path="/leads" element={<LeadsPage />} />
-              <Route path="/leads/:id" element={<LeadDetailPage />} />
-
-              {/* Clients */}
-              <Route path="/clients" element={<ClientsPage />} />
-              <Route path="/clients/:id" element={<ClientDetailPage />} />
-
-              {/* Quotations & Invoices */}
-              <Route path="/quotations" element={<QuotationsPage />} />
-              <Route path="/invoices" element={<InvoicesPage />} />
-
-              {/* Operations */}
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:id" element={<ProjectDetailPage />} />
-              <Route path="/tasks" element={<TasksPage />} />
-              <Route path="/payments" element={<PaymentsPage />} />
-              <Route path="/renewals" element={<RenewalsPage />} />
-
-              {/* HR & Team */}
               <Route path="/attendance" element={<AttendancePage />} />
               <Route path="/team/attendance" element={<AttendancePage />} />
-              <Route path="/wfh" element={<WfhMonitoringPage />} />
-              <Route path="/wfh-monitoring" element={<WfhMonitoringPage />} />
               <Route path="/leaves" element={<LeavesPage />} />
               <Route path="/team/leaves" element={<LeavesPage />} />
-              <Route path="/employees" element={<EmployeesPage />} />
-              <Route path="/team/employees" element={<EmployeesPage />} />
 
-              {/* Analytics & System */}
-              <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/audit" element={<AuditLogsPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
+              {/* Sales & CRM Core Routes */}
+              <Route element={<ProtectedRoute roles={['sales', 'admin', 'management', 'super_admin', 'superadmin', 'sub_admin']} />}>
+                <Route path="/calling" element={<CallingPage />} />
+                <Route path="/leads" element={<LeadsPage />} />
+                <Route path="/leads/:id" element={<LeadDetailPage />} />
+                <Route path="/clients" element={<ClientsPage />} />
+                <Route path="/clients/:id" element={<ClientDetailPage />} />
+                <Route path="/quotations" element={<QuotationsPage />} />
+                <Route path="/invoices" element={<InvoicesPage />} />
+                <Route path="/payments" element={<PaymentsPage />} />
+                <Route path="/renewals" element={<RenewalsPage />} />
+              </Route>
+
+              {/* Operations & Projects Routes (Tech, Sales & Admin) */}
+              <Route element={<ProtectedRoute roles={['sales', 'development', 'digital_marketing', 'tech', 'employee', 'staff']} />}>
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/projects/:id" element={<ProjectDetailPage />} />
+              </Route>
+
+              {/* Tasks Routes (Tech & Admin) */}
+              <Route element={<ProtectedRoute roles={['development', 'digital_marketing', 'tech', 'employee', 'staff']} />}>
+                <Route path="/tasks" element={<TasksPage />} />
+              </Route>
+
+              {/* HR & Management Restricted Routes */}
+              <Route element={<ProtectedRoute roles={['hr']} />}>
+                <Route path="/employees" element={<EmployeesPage />} />
+                <Route path="/team/employees" element={<EmployeesPage />} />
+                <Route path="/wfh" element={<WfhMonitoringPage />} />
+                <Route path="/wfh-monitoring" element={<WfhMonitoringPage />} />
+              </Route>
+
+              {/* Executive Admin Restricted Routes */}
+              <Route element={<ProtectedRoute roles={['admin', 'management']} />}>
+                <Route path="/reports" element={<ReportsPage />} />
+                <Route path="/audit" element={<AuditLogsPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+              </Route>
             </Route>
           </Route>
 

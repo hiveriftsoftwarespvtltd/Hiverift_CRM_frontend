@@ -14,15 +14,19 @@ export default function RenewalsPage() {
   const [renewals, setRenewals] = useState([]);
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState('all');
-  const [renewalPage, setRenewalPage] = useState(1);
+  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('renewals_statusTab') || 'all');
+  const [renewalPage, setRenewalPage] = useState(() => {
+    const saved = sessionStorage.getItem('renewals_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [showModal, setShowModal] = useState(false);
   const [previewRenewal, setPreviewRenewal] = useState(null);
   const [clients, setClients] = useState([]);
 
   useEffect(() => {
-    setRenewalPage(1);
-  }, [statusTab]);
+    sessionStorage.setItem('renewals_statusTab', statusTab);
+    sessionStorage.setItem('renewals_page', renewalPage.toString());
+  }, [statusTab, renewalPage]);
 
   const [formData, setFormData] = useState({
     client: '',
@@ -160,8 +164,8 @@ export default function RenewalsPage() {
   };
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Service Renewals</h1>
           <p className="page-subtitle">Track recurring revenues & service expiration dates</p>
@@ -172,7 +176,7 @@ export default function RenewalsPage() {
       </div>
 
       {/* KPI Cards for Renewal Dashboard */}
-      <div className="grid-5" style={{ marginBottom: 24 }}>
+      <div className="grid-5" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div className="kpi-card">
           <div className="kpi-icon" style={{ background: '#FFF0F0', color: '#EF4444' }}>
             <AlertTriangle />
@@ -230,7 +234,7 @@ export default function RenewalsPage() {
       </div>
 
       {/* Tabs */}
-      <div style={{ marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
+      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
         <div className="status-tabs">
           {RENEWAL_TABS.map(s => (
             <button
@@ -245,7 +249,7 @@ export default function RenewalsPage() {
       </div>
 
       {/* Table */}
-      <div className="table-wrapper">
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -258,9 +262,9 @@ export default function RenewalsPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Client Name</th>
                     <th>Service Name</th>
@@ -273,7 +277,7 @@ export default function RenewalsPage() {
                 </thead>
                 <tbody>
                   {renewals
-                    .slice((renewalPage - 1) * 7, renewalPage * 7)
+                    .slice((renewalPage - 1) * 10, renewalPage * 10)
                     .map(r => (
                     <tr key={r._id}>
                       <td style={{ fontWeight: 600, color: 'var(--text-heading)' }}>
@@ -350,13 +354,15 @@ export default function RenewalsPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={renewalPage}
-              totalPages={Math.ceil(renewals.length / 7) || 1}
-              totalItems={renewals.length}
-              itemsPerPage={7}
-              onPageChange={setRenewalPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={renewalPage}
+                totalPages={Math.ceil(renewals.length / 10) || 1}
+                totalItems={renewals.length}
+                itemsPerPage={10}
+                onPageChange={setRenewalPage}
+              />
+            </div>
           </>
         )}
       </div>

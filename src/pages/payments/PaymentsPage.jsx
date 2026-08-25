@@ -12,17 +12,22 @@ export default function PaymentsPage() {
   const [payments, setPayments] = useState([]);
   const [summary, setSummary] = useState({ totalInvoiced: 0, totalReceived: 0, totalPending: 0, count: 0 });
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState('all');
-  const [search, setSearch] = useState('');
-  const [paymentPage, setPaymentPage] = useState(1);
+  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('payments_statusTab') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('payments_search') || '');
+  const [paymentPage, setPaymentPage] = useState(() => {
+    const saved = sessionStorage.getItem('payments_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [showModal, setShowModal] = useState(false);
   const [editPayment, setEditPayment] = useState(null);
   const [previewReceipt, setPreviewReceipt] = useState(null);
   const [clients, setClients] = useState([]);
 
   useEffect(() => {
-    setPaymentPage(1);
-  }, [search, statusTab]);
+    sessionStorage.setItem('payments_statusTab', statusTab);
+    sessionStorage.setItem('payments_search', search);
+    sessionStorage.setItem('payments_page', paymentPage.toString());
+  }, [statusTab, search, paymentPage]);
 
   // Mode in Update Modal: 'installment' (add to existing) vs 'direct' (edit total)
   const [updateMode, setUpdateMode] = useState('installment');
@@ -135,7 +140,7 @@ export default function PaymentsPage() {
     setAdditionalInstallment('');
     setUpdateMode('direct');
     setFormData({
-      client: unrecordedClients.length > 0 ? unrecordedClients[0]._id : '',
+      client: clients.length > 0 ? clients[0]._id : '',
       invoiceAmount: '',
       receivedAmount: '',
       paymentMethod: 'bank_transfer',
@@ -202,15 +207,11 @@ export default function PaymentsPage() {
   const isAdminOrManager = user?.role === 'admin' || user?.role === 'management';
 
   return (
-    <div>
-      <div className="page-header">
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
-          <h1 className="page-title">Payments & Invoicing</h1>
-          <p className="page-subtitle">
-            {isAdminOrManager
-              ? 'Track company-wide collections, update client payments, and manage outstanding balances'
-              : 'Track your client collections, record payment installments, and manage account balances'}
-          </p>
+          <h1 className="page-title">Payment Collections & Ledgers</h1>
+          <p className="page-subtitle">Track client installment receipts, pending balance collections, and official UTR entries</p>
         </div>
         <button className="btn btn-primary" onClick={handleOpenNew}>
           <Plus size={16} /> Record Payment
@@ -218,7 +219,7 @@ export default function PaymentsPage() {
       </div>
 
       {/* Financial KPI Summary Cards */}
-      <div className="grid-3" style={{ marginBottom: 24 }}>
+      <div className="grid-3" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div className="kpi-card">
           <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
             <CheckCircle2 size={22} />
@@ -258,7 +259,7 @@ export default function PaymentsPage() {
       </div>
 
       {/* Status Filter Tabs & Search */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
+      <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
         <div className="status-tabs">
           {PAYMENT_STATUS_TABS.map(s => (
             <button
@@ -283,7 +284,7 @@ export default function PaymentsPage() {
       </div>
 
       {/* Table */}
-      <div className="table-wrapper">
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" style={{ margin: '0 auto' }} /></div>
         ) : filteredPayments.length === 0 ? (
@@ -297,9 +298,9 @@ export default function PaymentsPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Receipt No</th>
                     <th>Client / Company</th>
@@ -314,7 +315,7 @@ export default function PaymentsPage() {
                 </thead>
                 <tbody>
                   {filteredPayments
-                    .slice((paymentPage - 1) * 7, paymentPage * 7)
+                    .slice((paymentPage - 1) * 10, paymentPage * 10)
                     .map(p => (
                     <tr key={p._id}>
                       <td style={{ fontWeight: 700, color: 'var(--primary)' }}>{p.paymentNo}</td>
@@ -426,13 +427,15 @@ export default function PaymentsPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={paymentPage}
-              totalPages={Math.ceil(filteredPayments.length / 7) || 1}
-              totalItems={filteredPayments.length}
-              itemsPerPage={7}
-              onPageChange={setPaymentPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={paymentPage}
+                totalPages={Math.ceil(filteredPayments.length / 10) || 1}
+                totalItems={filteredPayments.length}
+                itemsPerPage={10}
+                onPageChange={setPaymentPage}
+              />
+            </div>
           </>
         )}
       </div>
@@ -492,39 +495,22 @@ export default function PaymentsPage() {
                     </div>
                   </div>
                 ) : (
-                  /* NEW ENTRY MODE: Select from Unrecorded Clients */
+                  /* NEW ENTRY MODE: Select from All Clients */
                   <div className="form-group">
-                    <label className="form-label required">Select Client (New Accounts Only)</label>
-                    {unrecordedClients.length > 0 ? (
-                      <select
-                        className="form-select"
-                        required
-                        value={formData.client}
-                        onChange={e => setFormData({ ...formData, client: e.target.value })}
-                      >
-                        <option value="">-- Choose New Client --</option>
-                        {unrecordedClients.map(c => (
-                          <option key={c._id} value={c._id}>
-                            {c.name} {c.company ? `(${c.company})` : ''}
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      <div style={{
-                        padding: '12px 16px',
-                        background: '#ECFDF5',
-                        border: '1px solid #A7F3D0',
-                        borderRadius: 8,
-                        color: '#065F46',
-                        fontSize: 13,
-                        fontWeight: 600,
-                      }}>
-                        All registered clients already have payment ledgers created!
-                        <div style={{ fontSize: 12, fontWeight: 400, color: '#047857', marginTop: 4 }}>
-                          To log new installments, update balances, or edit payments, click the <strong>"Update"</strong> button on that client's row in the table below.
-                        </div>
-                      </div>
-                    )}
+                    <label className="form-label required">Select Client Account</label>
+                    <select
+                      className="form-select"
+                      required
+                      value={formData.client}
+                      onChange={e => setFormData({ ...formData, client: e.target.value })}
+                    >
+                      <option value="">-- Choose Client --</option>
+                      {clients.map(c => (
+                        <option key={c._id} value={c._id}>
+                          {c.name} {c.company ? `(${c.company})` : ''}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 )}
 

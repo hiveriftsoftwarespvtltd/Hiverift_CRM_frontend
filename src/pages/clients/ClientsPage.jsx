@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { clientsAPI, leadsAPI } from '../../api';
+import { useAuth } from '../../context/AuthContext';
 import { UserCheck, Search, Plus, Eye, Edit3, Phone, Mail, Building, Trash2, FolderKanban, FileText, CreditCard, ShieldCheck, Sparkles, CheckCircle, Info } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -7,12 +8,16 @@ import PaginationControls from '../../components/common/PaginationControls';
 
 export default function ClientsPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [clients, setClients] = useState([]);
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [clientPage, setClientPage] = useState(1);
+  const [search, setSearch] = useState(() => sessionStorage.getItem('clients_search') || '');
+  const [clientPage, setClientPage] = useState(() => {
+    const saved = sessionStorage.getItem('clients_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [showModal, setShowModal] = useState(false);
   const [editingClient, setEditingClient] = useState(null);
   const [selectedLeadId, setSelectedLeadId] = useState('');
@@ -22,9 +27,13 @@ export default function ClientsPage() {
   });
 
   useEffect(() => {
+    sessionStorage.setItem('clients_search', search);
+    sessionStorage.setItem('clients_page', clientPage.toString());
+  }, [search, clientPage]);
+
+  useEffect(() => {
     fetchClients();
     fetchLeads();
-    setClientPage(1);
   }, [search]);
 
   useEffect(() => {
@@ -38,8 +47,25 @@ export default function ClientsPage() {
   const fetchClients = async () => {
     setLoading(true);
     try {
-      const { data } = await clientsAPI.getAll({ search });
-      setClients(data.data.clients || []);
+      const { data } = await clientsAPI.getAll({ search, limit: 1000 });
+      let list = data.data.clients || [];
+
+      const role = String(user?.role || '').toLowerCase().trim();
+      const isAdmin = role === 'admin' || role === 'management' || role === 'super_admin';
+
+      if (!isAdmin && user) {
+        const uId = (user._id || user.id || '').toString();
+        list = list.filter(c => {
+          const createdById = (c.createdBy?._id || c.createdBy || '').toString();
+          const assignedSalesId = (c.assignedSales?._id || c.assignedSales || '').toString();
+          const accountManagerId = (c.accountManager?._id || c.accountManager || '').toString();
+          return (createdById && createdById === uId) || 
+                 (assignedSalesId && assignedSalesId === uId) || 
+                 (accountManagerId && accountManagerId === uId);
+        });
+      }
+
+      setClients(list);
     } catch (err) {
       console.error('Error fetching clients:', err);
     } finally {
@@ -164,9 +190,9 @@ export default function ClientsPage() {
   };
 
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
       {/* Header */}
-      <div className="page-header">
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Client Portfolio</h1>
           <p className="page-subtitle">360° overview of converted business accounts, deliverables, and service contracts</p>
@@ -177,7 +203,7 @@ export default function ClientsPage() {
       </div>
 
       {/* KPI Summary Cards */}
-      <div className="grid-3" style={{ marginBottom: 24 }}>
+      <div className="grid-3" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div className="kpi-card">
           <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
             <UserCheck size={22} />
@@ -217,7 +243,7 @@ export default function ClientsPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="filters-bar" style={{ borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
+      <div className="filters-bar" style={{ flexShrink: 0, borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
         <div className="search-box" style={{ maxWidth: 360 }}>
           <Search size={14} />
           <input
@@ -230,7 +256,7 @@ export default function ClientsPage() {
       </div>
 
       {/* Table */}
-      <div className="table-wrapper" style={{ borderRadius: '0 0 12px 12px' }}>
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '0 0 12px 12px', border: '1px solid var(--border)', borderTop: 'none' }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -243,9 +269,9 @@ export default function ClientsPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Client ID</th>
                     <th>Client / Enterprise</th>
@@ -257,7 +283,7 @@ export default function ClientsPage() {
                 </thead>
                 <tbody>
                   {clients
-                    .slice((clientPage - 1) * 7, clientPage * 7)
+                    .slice((clientPage - 1) * 10, clientPage * 10)
                     .map(c => (
                     <tr key={c._id} onClick={() => navigate(`/clients/${c._id}`)} style={{ cursor: 'pointer' }}>
                       <td style={{ fontWeight: 700, color: 'var(--primary)' }}>
@@ -320,13 +346,15 @@ export default function ClientsPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={clientPage}
-              totalPages={Math.ceil(clients.length / 7) || 1}
-              totalItems={clients.length}
-              itemsPerPage={7}
-              onPageChange={setClientPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={clientPage}
+                totalPages={Math.ceil(clients.length / 10) || 1}
+                totalItems={clients.length}
+                itemsPerPage={10}
+                onPageChange={setClientPage}
+              />
+            </div>
           </>
         )}
       </div>

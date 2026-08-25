@@ -25,15 +25,16 @@ const DEPARTMENTS = [
 
 export default function AttendancePage() {
   const { user } = useAuth();
-  const isManagementOrHR = ['admin', 'management', 'hr'].includes(user?.role);
+  const userRole = (user?.role || '').toLowerCase().trim();
+  const isManagementOrHR = ['admin', 'management', 'hr', 'super_admin', 'superadmin'].includes(userRole);
 
-  const [viewMode, setViewMode] = useState('daily'); // 'daily' | 'monthly' | 'employee_detail'
+  const [viewMode, setViewMode] = useState(() => sessionStorage.getItem('attendance_viewMode') || 'daily'); // 'daily' | 'monthly' | 'employee_detail'
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [statusFilter, setStatusFilter] = useState('all');
-  const [deptFilter, setDeptFilter] = useState('all');
-  const [search, setSearch] = useState('');
+  const [deptFilter, setDeptFilter] = useState(() => sessionStorage.getItem('attendance_deptFilter') || 'all');
+  const [search, setSearch] = useState(() => sessionStorage.getItem('attendance_search') || '');
 
   // Selected Employee for Full Month Detailed Drilldown
   const [selectedEmployee, setSelectedEmployee] = useState(null); // User object or null
@@ -47,19 +48,55 @@ export default function AttendancePage() {
 
   // Pagination State (7 items per page)
   const ITEMS_PER_PAGE = 7;
-  const [dailyPage, setDailyPage] = useState(1);
+  const [dailyPage, setDailyPage] = useState(() => {
+    const saved = sessionStorage.getItem('attendance_dailyPage');
+    return saved ? parseInt(saved, 10) : 1;
+  });
   const [empMonthPage, setEmpMonthPage] = useState(1);
-  const [monthlyReportPage, setMonthlyReportPage] = useState(1);
+  const [monthlyReportPage, setMonthlyReportPage] = useState(() => {
+    const saved = sessionStorage.getItem('attendance_monthlyReportPage');
+    return saved ? parseInt(saved, 10) : 1;
+  });
 
-  // Reset pagination on filter or view change
   useEffect(() => {
-    setDailyPage(1);
-    setEmpMonthPage(1);
-    setMonthlyReportPage(1);
-  }, [selectedDate, selectedMonth, selectedYear, statusFilter, deptFilter, search, selectedEmployee, viewMode]);
+    sessionStorage.setItem('attendance_viewMode', viewMode);
+    sessionStorage.setItem('attendance_deptFilter', deptFilter);
+    sessionStorage.setItem('attendance_search', search);
+    sessionStorage.setItem('attendance_dailyPage', dailyPage.toString());
+    sessionStorage.setItem('attendance_monthlyReportPage', monthlyReportPage.toString());
+  }, [viewMode, deptFilter, search, dailyPage, monthlyReportPage]);
 
   // My personal attendance for quick checkin status
   const [myTodayAttendance, setMyTodayAttendance] = useState(null);
+  const [liveWorkingSeconds, setLiveWorkingSeconds] = useState(0);
+
+  useEffect(() => {
+    let interval = null;
+    if (myTodayAttendance?.checkIn && !myTodayAttendance?.checkOut) {
+      const start = new Date(myTodayAttendance.checkIn).getTime();
+      const updateLive = () => {
+        const now = Date.now();
+        const grossSecs = Math.max(0, Math.floor((now - start) / 1000));
+        const breakSecs = (myTodayAttendance.totalBreakMinutes || 0) * 60;
+        setLiveWorkingSeconds(Math.max(0, grossSecs - breakSecs));
+      };
+      updateLive();
+      interval = setInterval(updateLive, 1000);
+    } else {
+      setLiveWorkingSeconds(0);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [myTodayAttendance?.checkIn, myTodayAttendance?.checkOut, myTodayAttendance?.totalBreakMinutes]);
+
+  const formatLiveHours = (totalSecs) => {
+    const hours = Math.floor(totalSecs / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    if (hours > 0) return `${hours}h ${mins}m ${secs}s (Live)`;
+    return `${mins}m ${secs}s (Live)`;
+  };
 
   useEffect(() => {
     fetchUsersList();
@@ -673,9 +710,9 @@ export default function AttendancePage() {
   });
 
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
       {/* Header */}
-      <div className="page-header">
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">
             {isManagementOrHR
@@ -713,7 +750,7 @@ export default function AttendancePage() {
 
       {/* Top KPI Cards for HR / Super Admin (When not drilled into single employee) */}
       {isManagementOrHR && !selectedEmployee && (
-        <div className="grid-3" style={{ marginBottom: 24 }}>
+        <div className="grid-3" style={{ flexShrink: 0, marginBottom: 16 }}>
           <div className="kpi-card">
             <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
               <CheckCircle2 size={22} />
@@ -776,7 +813,7 @@ export default function AttendancePage() {
                 {myTodayAttendance?.workingHours
                   ? `${myTodayAttendance.workingHours} hrs`
                   : myTodayAttendance?.checkIn
-                  ? 'In Progress'
+                  ? formatLiveHours(liveWorkingSeconds)
                   : '0.0 hrs'}
               </div>
             </div>
@@ -1001,7 +1038,7 @@ export default function AttendancePage() {
       )}
 
       {/* Main Table Wrapper */}
-      <div className="table-wrapper">
+      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -1016,9 +1053,9 @@ export default function AttendancePage() {
             </div>
           ) : (
             <>
-              <div className="table-responsive">
+              <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
                 <table className="table">
-                  <thead>
+                  <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                     <tr>
                       <th>Date & Day</th>
                       <th>Shift Timing</th>
@@ -1041,7 +1078,7 @@ export default function AttendancePage() {
                         : '-';
                       const checkOutFormatted = a.checkOut
                         ? new Date(a.checkOut).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                        : 'In Progress';
+                        : (a.checkIn ? 'In Progress' : '-');
 
                       const dayName = new Date(a.date).toLocaleDateString('en-US', { weekday: 'short' });
                       const punctuality = calcPunctuality(a);
@@ -1151,7 +1188,7 @@ export default function AttendancePage() {
                                 );
                               }
 
-                              if (!isSuperAdmin) {
+                              if (isManagementOrHR || (a.employee?._id || a.employee) === user?._id) {
                                 return (
                                   <button
                                     type="button"
@@ -1204,9 +1241,9 @@ export default function AttendancePage() {
             </div>
           ) : (
             <>
-              <div className="table-responsive">
+              <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
                 <table className="table">
-                  <thead>
+                  <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                     <tr>
                       <th>Date</th>
                       {isManagementOrHR && <th>Employee Details</th>}
@@ -1231,7 +1268,7 @@ export default function AttendancePage() {
                         : '-';
                       const checkOutFormatted = a.checkOut
                         ? new Date(a.checkOut).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                        : 'In Progress';
+                        : (a.checkIn ? 'In Progress' : '-');
 
                       const empRole = a.employee?.role || user?.role;
                       const empDept = a.employee?.department || user?.department;
@@ -1321,7 +1358,7 @@ export default function AttendancePage() {
                           <td style={{ fontWeight: 600 }}>{checkOutFormatted}</td>
                           <td>
                             <span style={{ fontWeight: 700, color: a.workingHours >= 8 ? '#016139' : 'var(--text-heading)' }}>
-                              {a.workingHours ? formatWorkingHours(a.workingHours) : (a.currentLiveHours ? `${formatWorkingHours(a.currentLiveHours)} (Live)` : 'In Progress')}
+                              {a.workingHours ? formatWorkingHours(a.workingHours) : (a.checkIn ? (a.currentLiveHours ? `${formatWorkingHours(a.currentLiveHours)} (Live)` : 'In Progress') : '0 hrs')}
                             </span>
                           </td>
                           <td>
@@ -1417,9 +1454,9 @@ export default function AttendancePage() {
               </div>
             ) : (
               <>
-                <div className="table-responsive">
+                <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
                   <table className="table">
-                    <thead>
+                    <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                       <tr>
                         <th>Employee Name</th>
                         <th>Department / Role</th>

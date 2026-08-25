@@ -21,6 +21,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(async (email, password) => {
+    localStorage.clear();
     const { data } = await authAPI.login({ email, password });
     const { accessToken, refreshToken, user: userData } = data.data;
     localStorage.setItem('hiverift_token', accessToken);
@@ -49,7 +50,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   const hasRole = useCallback((...roles) => {
-    return user && roles.includes(user.role);
+    if (!user) return false;
+    const userRole = (user.role || '').toLowerCase().trim();
+    const allowed = roles.map(r => r.toLowerCase().trim());
+    const isAdmin = ['admin', 'management', 'super_admin', 'superadmin', 'sub_admin', 'executive'].includes(userRole) || userRole.includes('admin') || userRole.includes('management');
+    return allowed.includes(userRole) || isAdmin;
   }, [user]);
 
   return (

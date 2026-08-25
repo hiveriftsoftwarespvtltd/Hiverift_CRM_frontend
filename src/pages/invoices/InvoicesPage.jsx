@@ -23,13 +23,18 @@ export default function InvoicesPage() {
   const [stats, setStats] = useState(null);
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [invoicePage, setInvoicePage] = useState(1);
+  const [search, setSearch] = useState(() => sessionStorage.getItem('invoices_search') || '');
+  const [statusFilter, setStatusFilter] = useState(() => sessionStorage.getItem('invoices_statusFilter') || 'all');
+  const [invoicePage, setInvoicePage] = useState(() => {
+    const saved = sessionStorage.getItem('invoices_page');
+    return saved ? parseInt(saved, 10) : 1;
+  });
 
   useEffect(() => {
-    setInvoicePage(1);
-  }, [search, statusFilter]);
+    sessionStorage.setItem('invoices_search', search);
+    sessionStorage.setItem('invoices_statusFilter', statusFilter);
+    sessionStorage.setItem('invoices_page', invoicePage.toString());
+  }, [search, statusFilter, invoicePage]);
 
   // Modals
   const [editorOpen, setEditorOpen] = useState(false);
@@ -158,9 +163,9 @@ export default function InvoicesPage() {
   };
 
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
       {/* Page Header */}
-      <div className="page-header">
+      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div>
           <h1 className="page-title">Invoices Management</h1>
           <p className="page-subtitle">
@@ -174,7 +179,7 @@ export default function InvoicesPage() {
       </div>
 
       {/* Top KPI Metric Cards (Grid 4 matching HiveRift CRM system) */}
-      <div className="grid-4" style={{ marginBottom: 24 }}>
+      <div className="grid-4" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div className="kpi-card">
           <div className="kpi-icon" style={{ background: '#EAF3FF', color: '#2563EB' }}>
             <FileText size={22} />
@@ -231,7 +236,7 @@ export default function InvoicesPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
+      <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
         <div className="status-tabs">
           {INVOICE_STATUS_TABS.map((tab) => (
             <button
@@ -258,7 +263,7 @@ export default function InvoicesPage() {
       </div>
 
       {/* Invoices Register Table */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="card" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden' }}>
         {loading ? (
           <div style={{ textAlign: 'center', padding: '48px 20px', color: 'var(--text-muted)' }}>
             <div className="loading-spinner" style={{ margin: '0 auto 12px' }} />
@@ -279,9 +284,9 @@ export default function InvoicesPage() {
           </div>
         ) : (
           <>
-            <div className="table-responsive">
+            <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
               <table className="table">
-                <thead>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
                     <th>Invoice No</th>
                     <th>Bill To / Client</th>
@@ -296,7 +301,7 @@ export default function InvoicesPage() {
                 </thead>
                 <tbody>
                   {invoices
-                    .slice((invoicePage - 1) * 7, invoicePage * 7)
+                    .slice((invoicePage - 1) * 10, invoicePage * 10)
                     .map((inv) => {
                     const curr = inv.currency || '₹';
                     return (
@@ -381,13 +386,15 @@ export default function InvoicesPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={invoicePage}
-              totalPages={Math.ceil(invoices.length / 7) || 1}
-              totalItems={invoices.length}
-              itemsPerPage={7}
-              onPageChange={setInvoicePage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={invoicePage}
+                totalPages={Math.ceil(invoices.length / 10) || 1}
+                totalItems={invoices.length}
+                itemsPerPage={10}
+                onPageChange={setInvoicePage}
+              />
+            </div>
           </>
         )}
       </div>

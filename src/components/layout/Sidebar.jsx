@@ -25,7 +25,7 @@ export default function Sidebar({ isOpen, onClose }) {
   const { user } = useAuth();
 
   const getSections = () => {
-    const role = user?.role;
+    const role = (user?.role || '').toLowerCase().trim();
 
     if (role === 'sales') {
       return [
@@ -58,7 +58,7 @@ export default function Sidebar({ isOpen, onClose }) {
       ];
     }
 
-    if (role === 'development' || role === 'digital_marketing') {
+    if (role === 'development' || role === 'digital_marketing' || role === 'tech' || role === 'employee' || role === 'staff') {
       return [
         {
           title: 'MAIN',
@@ -103,50 +103,73 @@ export default function Sidebar({ isOpen, onClose }) {
       ];
     }
 
-    // Default: Super Admin / Management
+    if (['admin', 'management', 'super_admin', 'superadmin', 'sub_admin', 'executive'].includes(role) || role.includes('admin') || role.includes('management')) {
+      return [
+        {
+          title: 'MAIN',
+          items: [{ label: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={18} /> }],
+        },
+        {
+          title: 'SALES',
+          items: [
+            { label: 'Leads', path: '/leads', icon: <UserCheck size={18} /> },
+            { label: 'Telecalling', path: '/calling', icon: <PhoneCall size={18} /> },
+            { label: 'Quotations', path: '/quotations', icon: <FileText size={18} /> },
+            { label: 'Invoices', path: '/invoices', icon: <Receipt size={18} /> },
+            { label: 'Clients', path: '/clients', icon: <Users size={18} /> },
+          ],
+        },
+        {
+          title: 'OPERATIONS',
+          items: [
+            { label: 'Projects', path: '/projects', icon: <FolderKanban size={18} /> },
+            { label: 'Tasks', path: '/tasks', icon: <CheckSquare size={18} /> },
+            { label: 'Renewals', path: '/renewals', icon: <RefreshCw size={18} /> },
+            { label: 'Payments', path: '/payments', icon: <CreditCard size={18} /> },
+          ],
+        },
+        {
+          title: 'TEAM',
+          items: [
+            { label: 'WFH Monitoring', path: '/wfh-monitoring', icon: <Laptop size={18} /> },
+            { label: 'Employees', path: '/employees', icon: <UserCog size={18} /> },
+            { label: 'Attendance', path: '/attendance', icon: <Clock size={18} /> },
+            { label: 'Leaves', path: '/leaves', icon: <CalendarDays size={18} /> },
+          ],
+        },
+        {
+          title: 'ANALYTICS',
+          items: [
+            { label: 'Reports', path: '/reports', icon: <BarChart3 size={18} /> },
+            { label: 'Audit Logs', path: '/audit', icon: <ShieldCheck size={18} /> },
+          ],
+        },
+        {
+          title: 'SYSTEM',
+          items: [{ label: 'Settings', path: '/settings', icon: <Settings size={18} /> }],
+        },
+      ];
+    }
+
+    // Default Fallback: Employee / Tech Navigation
     return [
       {
         title: 'MAIN',
         items: [{ label: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={18} /> }],
       },
       {
-        title: 'SALES',
-        items: [
-          { label: 'Leads', path: '/leads', icon: <UserCheck size={18} /> },
-          { label: 'Telecalling', path: '/calling', icon: <PhoneCall size={18} /> },
-          { label: 'Quotations', path: '/quotations', icon: <FileText size={18} /> },
-          { label: 'Invoices', path: '/invoices', icon: <Receipt size={18} /> },
-          { label: 'Clients', path: '/clients', icon: <Users size={18} /> },
-        ],
-      },
-      {
-        title: 'OPERATIONS',
+        title: 'PROJECTS',
         items: [
           { label: 'Projects', path: '/projects', icon: <FolderKanban size={18} /> },
           { label: 'Tasks', path: '/tasks', icon: <CheckSquare size={18} /> },
-          { label: 'Renewals', path: '/renewals', icon: <RefreshCw size={18} /> },
-          { label: 'Payments', path: '/payments', icon: <CreditCard size={18} /> },
         ],
       },
       {
-        title: 'TEAM',
+        title: 'MY ACCOUNT',
         items: [
-          { label: 'WFH Monitoring', path: '/wfh-monitoring', icon: <Laptop size={18} /> },
-          { label: 'Employees', path: '/employees', icon: <UserCog size={18} /> },
           { label: 'Attendance', path: '/attendance', icon: <Clock size={18} /> },
           { label: 'Leaves', path: '/leaves', icon: <CalendarDays size={18} /> },
         ],
-      },
-      {
-        title: 'ANALYTICS',
-        items: [
-          { label: 'Reports', path: '/reports', icon: <BarChart3 size={18} /> },
-          { label: 'Audit Logs', path: '/audit', icon: <ShieldCheck size={18} /> },
-        ],
-      },
-      {
-        title: 'SYSTEM',
-        items: [{ label: 'Settings', path: '/settings', icon: <Settings size={18} /> }],
       },
     ];
   };
