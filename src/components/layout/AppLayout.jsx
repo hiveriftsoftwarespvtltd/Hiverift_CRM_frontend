@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
+import ReminderAlarmModal from '../common/ReminderAlarmModal';
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="crm-layout">
+      <ReminderAlarmModal />
       {/* Mobile/Tablet Backdrop */}
       {sidebarOpen && (
         <div

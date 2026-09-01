@@ -32,6 +32,8 @@ export const leadsAPI = {
   delete: (id) => api.delete(`/leads/${id}`),
   getStats: () => api.get('/leads/stats'),
   getTodayFollowups: () => api.get('/leads/today-followups'),
+  getUpcomingReminders: () => api.get('/leads/upcoming-reminders'),
+  logReminderOutcome: (id, data) => api.post(`/leads/${id}/reminder-outcome`, data),
   importLeads: (leads) => api.post('/leads/import', { leads }),
 };
 
@@ -171,10 +173,10 @@ export const reportsAPI = {
 
 // Dashboard
 export const dashboardAPI = {
-  admin: () => api.get('/dashboard/admin'),
-  sales: () => api.get('/dashboard/sales'),
-  tech: () => api.get('/dashboard/tech'),
-  hr: () => api.get('/dashboard/hr'),
+  admin: (params) => api.get('/dashboard/admin', { params }),
+  sales: (params) => api.get('/dashboard/sales', { params }),
+  tech: (params) => api.get('/dashboard/tech', { params }),
+  hr: (params) => api.get('/dashboard/hr', { params }),
 };
 
 // Invoices (Admin & Management Only)

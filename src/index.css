@@ -654,6 +654,13 @@ body {
   color: #4F46E5;
 }
 
+.badge-not_connected,
+.badge-not_picked {
+  background: #FFF3DC;
+  color: #D97706;
+  border: 1px solid #FCD34D;
+}
+
 /* Project Statuses */
 .badge-started {
   background: #EAF3FF;

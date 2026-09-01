@@ -524,9 +524,44 @@ export default function ProjectDetailPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13 }}>
               <div>
-                <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>Assigned Technical Lead</div>
-                <div style={{ fontWeight: 600, color: 'var(--text-heading)' }}>{project.assignedTo?.name || 'Unassigned'}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{project.assignedTo?.email}</div>
+                <div style={{ color: 'var(--text-secondary)', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  Assigned Project Team ({project.assignedTeam?.length || (project.assignedTo ? 1 : 0)})
+                </div>
+                {project.assignedTeam && project.assignedTeam.length > 0 ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {project.assignedTeam.map((m, idx) => {
+                      const devName = m.user?.name || 'Developer';
+                      const devRole = m.user?.role === 'development' ? 'Developer' : m.user?.role === 'digital_marketing' ? 'Digital Marketer' : m.user?.role;
+                      return (
+                        <div
+                          key={idx}
+                          style={{
+                            padding: '8px 10px',
+                            background: '#ECFDF5',
+                            border: '1px solid #A7F3D0',
+                            borderRadius: 8,
+                          }}
+                        >
+                          <div style={{ fontWeight: 700, color: '#016139', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <User size={14} color="#059669" />
+                            {devName}
+                            <span style={{ fontSize: 11, color: '#047857', fontWeight: 600 }}>({devRole})</span>
+                          </div>
+                          {m.roleTask && (
+                            <div style={{ fontSize: 12, color: '#064E3B', marginTop: 4, fontWeight: 600, paddingLeft: 20 }}>
+                              • {m.roleTask}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-heading)' }}>{project.assignedTo?.name || 'Unassigned'}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{project.assignedTo?.email}</div>
+                  </div>
+                )}
               </div>
 
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10 }}>

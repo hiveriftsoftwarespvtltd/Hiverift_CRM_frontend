@@ -78,14 +78,25 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
 
     const name = getVal(['name', 'client name', 'contact name', 'full name', 'lead name', 'customer name']);
     const company = getVal(['company', 'company name', 'organization', 'business', 'business name']);
-    const phone = getVal(['phone', 'mobile', 'contact', 'phone number', 'mobile number', 'contact number', 'number']);
-    const whatsapp = getVal(['whatsapp', 'whatsapp number', 'wa number']) || phone;
+    const rawPhone = getVal(['phone', 'mobile', 'contact', 'phone number', 'mobile number', 'contact number', 'number']);
+    const rawWhatsapp = getVal(['whatsapp', 'whatsapp number', 'wa number']) || rawPhone;
     const email = getVal(['email', 'email address', 'mail']);
     const city = getVal(['city', 'location', 'address', 'state']);
     const requirement = getVal(['requirement', 'notes', 'service', 'details', 'description', 'project requirement']);
     const rawVal = getVal(['estimated value', 'estimatedvalue', 'value', 'budget', 'price', 'amount']);
     const rawSrc = getVal(['source', 'lead source', 'channel']).toLowerCase();
     const rawStat = getVal(['status', 'lead status']).toLowerCase();
+
+    const cleanPhoneDigits = (val) => {
+      if (!val) return '';
+      const digits = String(val).replace(/\D/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+      if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+      return digits.slice(0, 10);
+    };
+
+    const phone = cleanPhoneDigits(rawPhone);
+    const whatsapp = cleanPhoneDigits(rawWhatsapp) || phone;
 
     const estimatedValue = Number(rawVal) || 0;
     const source = VALID_SOURCES.includes(rawSrc) ? rawSrc : defaultSource;
@@ -104,7 +115,7 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
       status,
       estimatedValue,
       assignedTo: defaultAssignedTo,
-      isValid: Boolean(name || phone),
+      isValid: Boolean(name && phone.length === 10),
     };
   };
 

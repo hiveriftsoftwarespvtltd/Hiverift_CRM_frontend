@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 import * as XLSX from 'xlsx';
 import LeadImportModal from '../../components/leads/LeadImportModal';
 
-const LEAD_STATUSES = ['all', 'new', 'assigned', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
+const LEAD_STATUSES = ['all', 'new', 'assigned', 'not_connected', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
 const LEAD_SOURCES = ['facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
 
 const getDateRange = (type) => {
@@ -45,11 +45,12 @@ const getDateRange = (type) => {
 };
 
 const normalizeMeetingMode = (mode) => {
-  if (!mode) return 'online';
+  if (!mode) return 'call';
   const m = String(mode).toLowerCase().trim();
   if (m.includes('call') || m.includes('phone')) return 'call';
   if (m.includes('offline')) return 'offline';
-  return 'online';
+  if (m.includes('online')) return 'online';
+  return 'call';
 };
 
 const extractMeetingMode = (lead) => {
@@ -67,7 +68,7 @@ const cleanRequirementText = (req) => {
 
 const formatRequirementWithMode = (reqText, mode) => {
   const clean = cleanRequirementText(reqText);
-  const tag = `[MODE:${mode || 'online'}]`;
+  const tag = `[MODE:${mode || 'call'}]`;
   return clean ? `${clean}\n${tag}` : tag;
 };
 
@@ -114,7 +115,7 @@ export default function LeadsPage() {
   const [showModal, setShowModal] = useState(false);
   const [editLead, setEditLead] = useState(null);
   const [formData, setFormData] = useState({
-    name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'online', estimatedValue: '', assignedTo: '', nextFollowup: ''
+    name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'call', status: 'new', estimatedValue: '', assignedTo: '', nextFollowup: '', followupDate: '', followupTimeText: '10:00', followupAmPm: 'AM'
   });
 
   useEffect(() => {
@@ -163,7 +164,15 @@ export default function LeadsPage() {
   const fetchSalesUsers = async () => {
     try {
       const { data } = await usersAPI.getAll({ limit: 100 });
-      setSalesUsers(data.data.users || []);
+      const allUsers = data.data.users || [];
+      const filtered = allUsers.filter(u => {
+        const r = (u.role || '').toLowerCase().trim();
+        const d = (u.department || '').toLowerCase().trim();
+        const isSales = r === 'sales' || r.includes('sales') || r === 'admin' || r === 'super_admin' || r === 'superadmin' || r === 'management' || r === 'sub_admin' || d === 'sales';
+        const isOtherDept = ['hr', 'digital_marketing', 'development'].includes(r);
+        return isSales && !isOtherDept;
+      });
+      setSalesUsers(filtered);
     } catch { }
   };
 
@@ -227,7 +236,7 @@ export default function LeadsPage() {
       });
 
       const worksheet = XLSX.utils.json_to_sheet(excelRows);
-      
+
       worksheet['!cols'] = [
         { wch: 6 },
         { wch: 14 },
@@ -330,7 +339,7 @@ export default function LeadsPage() {
   const handleOpenCreate = () => {
     setEditLead(null);
     setFormData({
-      name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'online', estimatedValue: '',
+      name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'call', estimatedValue: '',
       assignedTo: isAdminOrManager ? '' : (user?._id || ''),
       nextFollowup: ''
     });
@@ -342,6 +351,24 @@ export default function LeadsPage() {
     setEditLead(lead);
     const mode = extractMeetingMode(lead);
     const cleanReq = cleanRequirementText(lead.requirement);
+
+    let fDate = '';
+    let fTimeText = '10:00';
+    let fAmPm = 'AM';
+    if (lead.nextFollowup) {
+      const d = new Date(lead.nextFollowup);
+      if (!isNaN(d.getTime())) {
+        const pad = (n) => String(n).padStart(2, '0');
+        fDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        const h24 = d.getHours();
+        const m = pad(d.getMinutes());
+        fAmPm = h24 >= 12 ? 'PM' : 'AM';
+        let h12 = h24 % 12;
+        if (h12 === 0) h12 = 12;
+        fTimeText = `${pad(h12)}:${m}`;
+      }
+    }
+
     setFormData({
       name: lead.name || '',
       company: lead.company || '',
@@ -355,7 +382,10 @@ export default function LeadsPage() {
       status: lead.status || 'new',
       estimatedValue: lead.estimatedValue || '',
       assignedTo: lead.assignedTo?._id || lead.assignedTo || (isAdminOrManager ? '' : user?._id || ''),
-      nextFollowup: lead.nextFollowup ? new Date(lead.nextFollowup).toISOString().split('T')[0] : ''
+      nextFollowup: lead.nextFollowup || '',
+      followupDate: fDate,
+      followupTimeText: fTimeText,
+      followupAmPm: fAmPm
     });
     setShowModal(true);
   };
@@ -363,14 +393,69 @@ export default function LeadsPage() {
   const handleSaveLead = async (e) => {
     e.preventDefault();
     try {
-      const payload = { ...formData };
+      const cleanPhone = (formData.phone || '').replace(/\D/g, '');
+      if (cleanPhone.length !== 10) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Invalid Phone Number',
+          text: 'Phone number must be exactly 10 digits (e.g. 9876543210).',
+          confirmButtonColor: '#016139'
+        });
+        return;
+      }
+
+      if (formData.whatsapp) {
+        const cleanWa = formData.whatsapp.replace(/\D/g, '');
+        if (cleanWa.length !== 10) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Invalid WhatsApp Number',
+            text: 'WhatsApp number must be exactly 10 digits if provided.',
+            confirmButtonColor: '#016139'
+          });
+          return;
+        }
+      }
+
+      const payload = { ...formData, phone: cleanPhone };
+
+      if (formData.followupDate) {
+        // Parse Manual Time Text (e.g. "04:30" or "4:30")
+        const rawTime = (formData.followupTimeText || '10:00').trim();
+        const parts = rawTime.replace(/[^0-9:]/g, '').split(':');
+        let h12 = parseInt(parts[0] || '10', 10);
+        let m = parseInt(parts[1] || '0', 10);
+
+        if (isNaN(h12) || h12 < 1 || h12 > 12) h12 = 10;
+        if (isNaN(m) || m < 0 || m > 59) m = 0;
+
+        const isPm = (formData.followupAmPm || 'AM') === 'PM';
+        let h24 = h12;
+        if (isPm) {
+          if (h24 < 12) h24 += 12;
+        } else {
+          if (h24 === 12) h24 = 0;
+        }
+
+        const h24Str = String(h24).padStart(2, '0');
+        const mStr = String(m).padStart(2, '0');
+        const combinedDate = new Date(`${formData.followupDate}T${h24Str}:${mStr}:00`);
+        payload.nextFollowup = combinedDate.toISOString();
+      }
+
+      delete payload.followupDate;
+      delete payload.followupTimeText;
+      delete payload.followupAmPm;
+
+      if (formData.whatsapp) payload.whatsapp = formData.whatsapp.replace(/\D/g, '');
+
       Object.keys(payload).forEach(key => {
         if (payload[key] === '' || payload[key] === null || payload[key] === undefined) {
           delete payload[key];
         }
       });
       if (formData.estimatedValue) payload.estimatedValue = Number(formData.estimatedValue);
-      const chosenMode = formData.meetingMode || 'online';
+      const chosenMode = formData.meetingMode || 'call';
       payload.meetingMode = chosenMode;
       payload.requirement = formatRequirementWithMode(formData.requirement, chosenMode);
 
@@ -405,10 +490,17 @@ export default function LeadsPage() {
 
       setShowModal(false);
       setEditLead(null);
-      setFormData({ name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'online', status: 'new', estimatedValue: '', assignedTo: '', nextFollowup: '' });
+      setFormData({ name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'call', status: 'new', estimatedValue: '', assignedTo: '', nextFollowup: '', followupDate: '', followupTimeText: '10:00', followupAmPm: 'AM' });
       await fetchLeads(isEditing ? page : 1);
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || 'Failed to save lead' });
+      const errMsg = err.response?.data?.message || 'Failed to save lead';
+      const isDuplicate = err.response?.status === 409 || errMsg.toLowerCase().includes('duplicate');
+      Swal.fire({
+        icon: isDuplicate ? 'warning' : 'error',
+        title: isDuplicate ? 'Duplicate Lead Error' : 'Error',
+        text: errMsg,
+        confirmButtonColor: isDuplicate ? '#d33' : '#016139'
+      });
     }
   };
 
@@ -1022,22 +1114,26 @@ export default function LeadsPage() {
 
                 <div className="grid-2">
                   <div className="form-group">
-                    <label className="form-label required">Phone Number</label>
+                    <label className="form-label required">Phone Number (10 Digits)</label>
                     <input
+                      type="text"
                       className="form-input"
                       required
-                      placeholder="+91 9876543210"
+                      maxLength={10}
+                      placeholder="9876543210"
                       value={formData.phone}
-                      onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={e => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">WhatsApp Number</label>
+                    <label className="form-label">WhatsApp Number (10 Digits)</label>
                     <input
+                      type="text"
                       className="form-input"
-                      placeholder="+91 9876543210"
+                      maxLength={10}
+                      placeholder="9876543210"
                       value={formData.whatsapp}
-                      onChange={e => setFormData({ ...formData, whatsapp: e.target.value })}
+                      onChange={e => setFormData({ ...formData, whatsapp: e.target.value.replace(/\D/g, '').slice(0, 10) })}
                     />
                   </div>
                 </div>
@@ -1083,6 +1179,26 @@ export default function LeadsPage() {
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
                         <button
                           type="button"
+                          onClick={() => setFormData({ ...formData, meetingMode: 'call' })}
+                          style={{
+                            padding: '8px 12px',
+                            borderRadius: 6,
+                            border: currentMode === 'call' ? '1.5px solid #059669' : '1px solid #cbd5e1',
+                            background: currentMode === 'call' ? '#ecfdf5' : '#ffffff',
+                            color: currentMode === 'call' ? '#047857' : '#475569',
+                            fontWeight: 600,
+                            fontSize: 12,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          Phone Call
+                        </button>
+
+                        <button
+                          type="button"
                           onClick={() => setFormData({ ...formData, meetingMode: 'online' })}
                           style={{
                             padding: '8px 12px',
@@ -1119,26 +1235,6 @@ export default function LeadsPage() {
                           }}
                         >
                           Offline Meeting
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setFormData({ ...formData, meetingMode: 'call' })}
-                          style={{
-                            padding: '8px 12px',
-                            borderRadius: 6,
-                            border: currentMode === 'call' ? '1.5px solid #059669' : '1px solid #cbd5e1',
-                            background: currentMode === 'call' ? '#ecfdf5' : '#ffffff',
-                            color: currentMode === 'call' ? '#047857' : '#475569',
-                            fontWeight: 600,
-                            fontSize: 12,
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          Phone Call
                         </button>
                       </div>
                     );
@@ -1198,7 +1294,7 @@ export default function LeadsPage() {
                 </div>
 
                 {editLead && (
-                  <div className="grid-2" style={{ marginTop: 14 }}>
+                  <div className="grid-3" style={{ marginTop: 14 }}>
                     <div className="form-group">
                       <label className="form-label">Deal / Pipeline Status</label>
                       <select
@@ -1219,26 +1315,128 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">First / Next Follow-up Date</label>
+                      <label className="form-label">Follow-up Date</label>
                       <input
                         type="date"
                         className="form-input"
-                        value={formData.nextFollowup}
-                        onChange={e => setFormData({ ...formData, nextFollowup: e.target.value })}
+                        value={formData.followupDate || ''}
+                        onChange={e => setFormData({ ...formData, followupDate: e.target.value })}
                       />
+                    </div>
+
+                    <div className="form-group">
+                      <label className="form-label">Follow-up Time</label>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          padding: '4px 6px 4px 12px',
+                          background: '#FFFFFF',
+                          border: '1px solid var(--border)',
+                          borderRadius: '8px',
+                          gap: '8px',
+                        }}
+                      >
+                        <Clock size={16} color="#64748B" style={{ flexShrink: 0 }} />
+                        <input
+                          type="text"
+                          placeholder="04:30"
+                          value={formData.followupTimeText || ''}
+                          onChange={e => setFormData({ ...formData, followupTimeText: e.target.value })}
+                          style={{
+                            border: 'none',
+                            outline: 'none',
+                            width: '100%',
+                            fontSize: '13.5px',
+                            fontWeight: '700',
+                            color: 'var(--text-heading)',
+                            background: 'transparent',
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, followupAmPm: formData.followupAmPm === 'PM' ? 'AM' : 'PM' })}
+                          style={{
+                            padding: '5px 12px',
+                            borderRadius: '6px',
+                            border: 'none',
+                            fontWeight: '900',
+                            fontSize: '12.5px',
+                            cursor: 'pointer',
+                            flexShrink: 0,
+                            background: formData.followupAmPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
+                            color: formData.followupAmPm === 'PM' ? '#1E40AF' : '#016139',
+                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                          }}
+                        >
+                          {formData.followupAmPm || 'AM'}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
 
                 {!editLead && (
-                  <div className="form-group">
-                    <label className="form-label">First Follow-up Date</label>
-                    <input
-                      type="date"
-                      className="form-input"
-                      value={formData.nextFollowup}
-                      onChange={e => setFormData({ ...formData, nextFollowup: e.target.value })}
-                    />
+                  <div className="grid-2" style={{ marginTop: 14 }}>
+                    <div className="form-group">
+                      <label className="form-label">First Follow-up Date</label>
+                      <input
+                        type="date"
+                        className="form-input"
+                        value={formData.followupDate || ''}
+                        onChange={e => setFormData({ ...formData, followupDate: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label className="form-label">Follow-up Time</label>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          padding: '4px 6px 4px 12px',
+                          background: '#FFFFFF',
+                          border: '1px solid var(--border)',
+                          borderRadius: '8px',
+                          gap: '8px',
+                        }}
+                      >
+                        <Clock size={16} color="#64748B" style={{ flexShrink: 0 }} />
+                        <input
+                          type="text"
+                          placeholder="04:30"
+                          value={formData.followupTimeText || ''}
+                          onChange={e => setFormData({ ...formData, followupTimeText: e.target.value })}
+                          style={{
+                            border: 'none',
+                            outline: 'none',
+                            width: '100%',
+                            fontSize: '13.5px',
+                            fontWeight: '700',
+                            color: 'var(--text-heading)',
+                            background: 'transparent',
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, followupAmPm: formData.followupAmPm === 'PM' ? 'AM' : 'PM' })}
+                          style={{
+                            padding: '5px 12px',
+                            borderRadius: '6px',
+                            border: 'none',
+                            fontWeight: '900',
+                            fontSize: '12.5px',
+                            cursor: 'pointer',
+                            flexShrink: 0,
+                            background: formData.followupAmPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
+                            color: formData.followupAmPm === 'PM' ? '#1E40AF' : '#016139',
+                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                          }}
+                        >
+                          {formData.followupAmPm || 'AM'}
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>

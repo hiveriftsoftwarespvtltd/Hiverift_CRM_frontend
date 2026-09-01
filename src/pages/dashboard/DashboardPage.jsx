@@ -113,6 +113,34 @@ const CustomChartTooltip = ({ active, payload, label }) => {
   return null;
 };
 
+const CustomLeadTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    const val = payload[0].value || 0;
+    return (
+      <div style={{
+        background: '#0F172A',
+        color: '#FFFFFF',
+        padding: '10px 14px',
+        borderRadius: 10,
+        boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)',
+        border: '1px solid #1E293B',
+        fontSize: 13,
+      }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', marginBottom: 4 }}>
+          {label} Leads
+        </div>
+        <div style={{ fontSize: 16, fontWeight: 800, color: '#60A5FA', display: 'flex', alignItems: 'center', gap: 4 }}>
+          {val} {val === 1 ? 'Lead' : 'Leads'}
+        </div>
+        <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 3 }}>
+          {val > 0 ? '✓ Live Inquiries Created' : 'No Leads Created'}
+        </div>
+      </div>
+    );
+  }
+  return null;
+};
+
 const formatYAxis = (v) => {
   if (v === 0) return '₹0';
   if (v >= 10000000) return `₹${(v / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`;
@@ -121,22 +149,31 @@ const formatYAxis = (v) => {
   return `₹${v}`;
 };
 
+const PERIOD_OPTIONS = [
+  { value: '7d', label: '7 Days', badgePrefix: '7-Day' },
+  { value: '15d', label: '15 Days', badgePrefix: '15-Day' },
+  { value: '30d', label: '30 Days', badgePrefix: '30-Day' },
+  { value: '3m', label: '3 Months', badgePrefix: '3-Month' },
+  { value: '6m', label: '6 Months', badgePrefix: '6-Month' },
+  { value: '1y', label: '1 Year', badgePrefix: '1-Year' },
+];
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedPeriod, setSelectedPeriod] = useState('7d');
   const [myAttendance, setMyAttendance] = useState(null);
   const [checkingIn, setCheckingIn] = useState(false);
   const [breakMenuOpen, setBreakMenuOpen] = useState(false);
   const [checkInMenuOpen, setCheckInMenuOpen] = useState(false);
+  const breakMenuRef = useRef(null);
+  const checkInMenuRef = useRef(null);
   const [breakTimerSeconds, setBreakTimerSeconds] = useState(0);
   const [shiftTimerSeconds, setShiftTimerSeconds] = useState(0);
   const [isWfhModalOpen, setIsWfhModalOpen] = useState(false);
   const [wfhAgentConnected, setWfhAgentConnected] = useState(false);
-  const breakMenuRef = useRef(null);
-  const checkInMenuRef = useRef(null);
-
   // Close break & checkin dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -214,21 +251,27 @@ export default function DashboardPage() {
     } catch {}
   };
 
-  const fetchDashboard = async () => {
+  const handlePeriodChange = (newPeriod) => {
+    setSelectedPeriod(newPeriod);
+    fetchDashboard(newPeriod);
+  };
+
+  const fetchDashboard = async (overridePeriod) => {
     setLoading(true);
     try {
+      const periodToUse = overridePeriod || selectedPeriod;
       let res;
       const roleLower = (user?.role || '').toLowerCase().trim();
       if (roleLower === 'sales') {
-        res = await dashboardAPI.sales();
+        res = await dashboardAPI.sales({ period: periodToUse });
       } else if (['development', 'digital_marketing', 'tech', 'employee', 'staff'].includes(roleLower)) {
-        res = await dashboardAPI.tech();
+        res = await dashboardAPI.tech({ period: periodToUse });
       } else if (roleLower === 'hr') {
-        res = await dashboardAPI.hr();
+        res = await dashboardAPI.hr({ period: periodToUse });
       } else if (['admin', 'management', 'super_admin', 'superadmin', 'sub_admin'].includes(roleLower)) {
-        res = await dashboardAPI.admin();
+        res = await dashboardAPI.admin({ period: periodToUse });
       } else {
-        res = await dashboardAPI.tech();
+        res = await dashboardAPI.tech({ period: periodToUse });
       }
       setData(res.data.data);
     } catch (err) {
@@ -704,7 +747,7 @@ export default function DashboardPage() {
       {isSales && (
         <>
           {/* 6 Executive KPI Cards for Sales */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14, marginBottom: 24 }}>
             {/* 1. My Total Leads */}
             <div
               className="kpi-card"
@@ -714,25 +757,25 @@ export default function DashboardPage() {
                 background: 'linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%)',
                 border: '1px solid #BFDBFE',
                 borderRadius: 16,
-                padding: '16px 18px',
+                padding: '16px 14px',
                 boxShadow: '0 2px 8px rgba(37,99,235,0.04)',
                 transition: 'all 0.2s ease',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'space-between',
+                justify: 'space-between',
                 minHeight: 118,
                 position: 'relative',
                 overflow: 'hidden'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#DBEAFE', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Users size={18} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6, position: 'relative', zIndex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 10, background: '#DBEAFE', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Users size={16} />
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap' }}>My Total Leads</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>My Total Leads</span>
                 </div>
-                <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 20, background: '#DBEAFE', color: '#2563EB', border: '1px solid #93C5FD', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.3px' }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 6px', borderRadius: 20, background: '#DBEAFE', color: '#2563EB', border: '1px solid #93C5FD', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.2px' }}>
                   +{data?.newLeads ?? 0} TODAY
                 </span>
               </div>
@@ -754,7 +797,7 @@ export default function DashboardPage() {
                 background: 'linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%)',
                 border: '1px solid #BBF7D0',
                 borderRadius: 16,
-                padding: '16px 18px',
+                padding: '16px 14px',
                 boxShadow: '0 2px 8px rgba(16,185,129,0.04)',
                 transition: 'all 0.2s ease',
                 display: 'flex',
@@ -765,14 +808,14 @@ export default function DashboardPage() {
                 overflow: 'hidden'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Award size={18} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6, position: 'relative', zIndex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 10, background: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Award size={16} />
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap' }}>Won Leads</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Won Leads</span>
                 </div>
-                <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 20, background: '#DCFCE7', color: '#16A34A', border: '1px solid #86EFAC', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.3px' }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 6px', borderRadius: 20, background: '#DCFCE7', color: '#16A34A', border: '1px solid #86EFAC', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.2px' }}>
                   {data?.conversionRate ?? 0}% WIN RATE
                 </span>
               </div>
@@ -794,7 +837,7 @@ export default function DashboardPage() {
                 background: 'linear-gradient(135deg, #FFFFFF 0%, #FFF1F2 100%)',
                 border: '1px solid #FECDD3',
                 borderRadius: 16,
-                padding: '16px 18px',
+                padding: '16px 14px',
                 boxShadow: '0 2px 8px rgba(225,29,72,0.04)',
                 transition: 'all 0.2s ease',
                 display: 'flex',
@@ -805,14 +848,14 @@ export default function DashboardPage() {
                 overflow: 'hidden'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#FFE4E6', color: '#E11D48', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <XCircle size={18} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6, position: 'relative', zIndex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 10, background: '#FFE4E6', color: '#E11D48', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <XCircle size={16} />
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap' }}>Rejected Leads</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Rejected Leads</span>
                 </div>
-                <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 20, background: '#FFE4E6', color: '#E11D48', border: '1px solid #FECDD3', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.3px' }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 6px', borderRadius: 20, background: '#FFE4E6', color: '#E11D48', border: '1px solid #FECDD3', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.2px' }}>
                   LOST DEALS
                 </span>
               </div>
@@ -834,7 +877,7 @@ export default function DashboardPage() {
                 background: 'linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%)',
                 border: '1px solid #E9D5FF',
                 borderRadius: 16,
-                padding: '16px 18px',
+                padding: '16px 14px',
                 boxShadow: '0 2px 8px rgba(124,58,237,0.04)',
                 transition: 'all 0.2s ease',
                 display: 'flex',
@@ -845,14 +888,14 @@ export default function DashboardPage() {
                 overflow: 'hidden'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#F3E8FF', color: '#7C3AED', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Calendar size={18} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6, position: 'relative', zIndex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 10, background: '#F3E8FF', color: '#7C3AED', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Calendar size={16} />
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap' }}>Today's Follow-ups</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Today's Follow-ups</span>
                 </div>
-                <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 20, background: '#F3E8FF', color: '#7C3AED', border: '1px solid #DDD6FE', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.3px' }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 6px', borderRadius: 20, background: '#F3E8FF', color: '#7C3AED', border: '1px solid #DDD6FE', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.2px' }}>
                   SCHEDULED
                 </span>
               </div>
@@ -874,7 +917,7 @@ export default function DashboardPage() {
                 background: 'linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%)',
                 border: '1px solid #FDE68A',
                 borderRadius: 16,
-                padding: '16px 18px',
+                padding: '16px 14px',
                 boxShadow: '0 2px 8px rgba(217,119,6,0.04)',
                 transition: 'all 0.2s ease',
                 display: 'flex',
@@ -885,14 +928,14 @@ export default function DashboardPage() {
                 overflow: 'hidden'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#FEF3C7', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <FileText size={18} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6, position: 'relative', zIndex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 10, background: '#FEF3C7', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <FileText size={16} />
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap' }}>Quotations Sent</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Quotations Sent</span>
                 </div>
-                <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 20, background: '#FEF3C7', color: '#D97706', border: '1px solid #FDE68A', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.3px' }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 6px', borderRadius: 20, background: '#FEF3C7', color: '#D97706', border: '1px solid #FDE68A', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.2px' }}>
                   PROPOSALS
                 </span>
               </div>
@@ -914,7 +957,7 @@ export default function DashboardPage() {
                 background: 'linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%)',
                 border: '1px solid #FFEDD5',
                 borderRadius: 16,
-                padding: '16px 18px',
+                padding: '16px 14px',
                 boxShadow: '0 2px 8px rgba(249,115,22,0.04)',
                 transition: 'all 0.2s ease',
                 display: 'flex',
@@ -925,14 +968,14 @@ export default function DashboardPage() {
                 overflow: 'hidden'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#FFEDD5', color: '#EA580C', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <RefreshCw size={18} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 6, position: 'relative', zIndex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 10, background: '#FFEDD5', color: '#EA580C', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <RefreshCw size={16} />
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap' }}>Renewals Due</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Renewals Due</span>
                 </div>
-                <span style={{ fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 20, background: '#FFF7ED', color: '#EA580C', border: '1px solid #FFEDD5', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.3px' }}>
+                <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 6px', borderRadius: 20, background: '#FFF7ED', color: '#EA580C', border: '1px solid #FFEDD5', whiteSpace: 'nowrap', flexShrink: 0, letterSpacing: '0.2px' }}>
                   RETENTION
                 </span>
               </div>
@@ -1061,65 +1104,110 @@ export default function DashboardPage() {
 
           {/* Charts Row */}
           <div className="dashboard-charts-grid" style={{ marginBottom: 24 }}>
-            {/* Sales Collection Trend */}
-            <div className="card" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 16, padding: '20px 22px', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: 10, background: '#DCFCE7', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <TrendingUp size={18} />
+            {/* Sales Employee Lead Activity & Growth Trend */}
+            {(() => {
+              const leadTrendData = (data?.leadTrend && data.leadTrend.length > 0)
+                ? data.leadTrend
+                : (data?.salesTrend && data.salesTrend.length > 0)
+                  ? data.salesTrend.map(s => ({ name: s.name, date: s.date, leads: 0 }))
+                  : [
+                      { name: 'Tue', leads: 0 },
+                      { name: 'Wed', leads: 0 },
+                      { name: 'Thu', leads: 0 },
+                      { name: 'Fri', leads: 0 },
+                      { name: 'Sat', leads: 0 },
+                      { name: 'Sun', leads: 0 },
+                      { name: 'Mon', leads: 0 }
+                    ];
+
+              const maxVal = Math.max(...leadTrendData.map(d => Number(d.leads || 0)));
+              const yMax = maxVal > 0 ? Math.ceil(maxVal * 1.2) : 5;
+              const totalLeads7Days = leadTrendData.reduce((acc, curr) => acc + (curr.leads || 0), 0);
+
+              return (
+                <div className="card" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 16, padding: '20px 22px', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div style={{ width: 34, height: 34, borderRadius: 10, background: '#DBEAFE', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <Users size={18} />
+                      </div>
+                      <div>
+                        <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0F172A', margin: 0 }}>Lead Generation & Activity Trend</h3>
+                        <p style={{ fontSize: 11.5, fontWeight: 600, color: '#64748B', margin: '2px 0 0' }}>Daily new leads added & assigned for the last 7 days</p>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                      <div style={{
+                        background: '#DBEAFE',
+                        border: '1px solid #93C5FD',
+                        color: '#1D4ED8',
+                        padding: '4px 12px',
+                        borderRadius: 20,
+                        fontSize: 11.5,
+                        fontWeight: 800,
+                        whiteSpace: 'nowrap'
+                      }}>
+                        {(PERIOD_OPTIONS.find(p => p.value === selectedPeriod)?.badgePrefix || '7-Day')} Total: {totalLeads7Days} Leads
+                      </div>
+                      <select
+                        value={selectedPeriod}
+                        onChange={(e) => handlePeriodChange(e.target.value)}
+                        style={{
+                          padding: '4px 10px',
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          color: '#1E293B',
+                          background: '#F8FAFC',
+                          border: '1px solid #CBD5E1',
+                          borderRadius: 12,
+                          cursor: 'pointer',
+                          outline: 'none',
+                          boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                        }}
+                      >
+                        {PERIOD_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
-                  <div>
-                    <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0F172A', margin: 0 }}>Sales & Collections Trend</h3>
-                    <p style={{ fontSize: 11.5, fontWeight: 600, color: '#64748B', margin: '2px 0 0' }}>Daily payment collections for the last 7 days</p>
+                  <div style={{ height: 260 }}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={leadTrendData} margin={{ top: 15, right: 15, left: 10, bottom: 5 }}>
+                        <defs>
+                          <linearGradient id="leadGradSales" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.25} />
+                            <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
+                        <XAxis dataKey="name" stroke="#64748B" fontSize={12} tickLine={false} axisLine={{ stroke: '#E2E8F0' }} />
+                        <YAxis
+                          stroke="#64748B"
+                          fontSize={12}
+                          tickLine={false}
+                          axisLine={{ stroke: '#E2E8F0' }}
+                          tickFormatter={(v) => `${v}`}
+                          domain={[0, yMax]}
+                          allowDecimals={false}
+                        />
+                        <Tooltip content={<CustomLeadTooltip />} />
+                        <Area
+                          type="monotone"
+                          dataKey="leads"
+                          stroke="#3B82F6"
+                          strokeWidth={3}
+                          fillOpacity={1}
+                          fill="url(#leadGradSales)"
+                          dot={{ r: 4, fill: '#3B82F6', strokeWidth: 2, stroke: '#FFFFFF' }}
+                          activeDot={{ r: 7, stroke: '#FFFFFF', strokeWidth: 3, fill: '#3B82F6' }}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
                   </div>
                 </div>
-                <div style={{
-                  background: '#DCFCE7',
-                  border: '1px solid #86EFAC',
-                  color: '#059669',
-                  padding: '4px 12px',
-                  borderRadius: 20,
-                  fontSize: 11.5,
-                  fontWeight: 800
-                }}>
-                  7-Day Total: ₹{(data?.salesTrend || []).reduce((acc, curr) => acc + (curr.sales || 0), 0).toLocaleString('en-IN')}
-                </div>
-              </div>
-              <div style={{ height: 260 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={data?.salesTrend || []} margin={{ top: 15, right: 15, left: 10, bottom: 5 }}>
-                    <defs>
-                      <linearGradient id="salesGradSales" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10B981" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
-                    <XAxis dataKey="name" stroke="#64748B" fontSize={12} tickLine={false} axisLine={{ stroke: '#E2E8F0' }} />
-                    <YAxis
-                      stroke="#64748B"
-                      fontSize={12}
-                      tickLine={false}
-                      axisLine={{ stroke: '#E2E8F0' }}
-                      tickFormatter={formatYAxis}
-                      domain={[0, dataMax => Math.max(10000, Math.ceil(dataMax / 5000) * 5000)]}
-                      allowDecimals={false}
-                    />
-                    <Tooltip content={<CustomChartTooltip />} />
-                    <Area
-                      type="monotone"
-                      dataKey="sales"
-                      stroke="#10B981"
-                      strokeWidth={3}
-                      fillOpacity={1}
-                      fill="url(#salesGradSales)"
-                      dot={{ r: 4, fill: '#10B981', strokeWidth: 2, stroke: '#FFFFFF' }}
-                      activeDot={{ r: 7, stroke: '#FFFFFF', strokeWidth: 3, fill: '#10B981' }}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Pipeline Funnel */}
             <div className="card" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 16, padding: '20px 22px', boxShadow: '0 2px 10px rgba(0,0,0,0.03)' }}>
@@ -2135,18 +2223,41 @@ export default function DashboardPage() {
                     <p style={{ fontSize: 11.5, fontWeight: 600, color: '#64748B', margin: '2px 0 0' }}>Daily payment collections for the last 7 days</p>
                   </div>
                 </div>
-                <div style={{
-                  background: '#DCFCE7',
-                  border: '1px solid #86EFAC',
-                  color: '#059669',
-                  padding: '4px 12px',
-                  borderRadius: 20,
-                  fontSize: 11.5,
-                  fontWeight: 800,
-                  letterSpacing: '0.3px'
-                }}>
-                  7-Day Total: ₹{(data?.salesTrend || []).reduce((acc, curr) => acc + (curr.sales || 0), 0).toLocaleString('en-IN')}
-                </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                      <div style={{
+                        background: '#DCFCE7',
+                        border: '1px solid #86EFAC',
+                        color: '#059669',
+                        padding: '4px 12px',
+                        borderRadius: 20,
+                        fontSize: 11.5,
+                        fontWeight: 800,
+                        whiteSpace: 'nowrap',
+                        letterSpacing: '0.3px'
+                      }}>
+                        {(PERIOD_OPTIONS.find(p => p.value === selectedPeriod)?.badgePrefix || '7-Day')} Total: ₹{(data?.salesTrend || []).reduce((acc, curr) => acc + (curr.sales || 0), 0).toLocaleString('en-IN')}
+                      </div>
+                      <select
+                        value={selectedPeriod}
+                        onChange={(e) => handlePeriodChange(e.target.value)}
+                        style={{
+                          padding: '4px 10px',
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          color: '#1E293B',
+                          background: '#F8FAFC',
+                          border: '1px solid #CBD5E1',
+                          borderRadius: 12,
+                          cursor: 'pointer',
+                          outline: 'none',
+                          boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                        }}
+                      >
+                        {PERIOD_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        ))}
+                      </select>
+                    </div>
               </div>
               <div style={{ height: 260 }}>
                 <ResponsiveContainer width="100%" height="100%">

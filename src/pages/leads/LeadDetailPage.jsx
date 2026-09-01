@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { leadsAPI, clientsAPI, usersAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
-import { Phone, Mail, MessageSquare, Calendar, User, FileText, ArrowLeft, Plus, Award, Edit3, MapPin, Building, DollarSign } from 'lucide-react';
+import { Phone, Mail, MessageSquare, Calendar, Clock, User, FileText, ArrowLeft, Plus, Award, Edit3, MapPin, Building, DollarSign } from 'lucide-react';
 import Swal from 'sweetalert2';
 
-const LEAD_STATUSES = ['new', 'assigned', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
+const LEAD_STATUSES = ['new', 'assigned', 'not_connected', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
 const LEAD_SOURCES = ['facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
 
 const normalizeMeetingMode = (mode) => {
@@ -55,6 +55,8 @@ export default function LeadDetailPage() {
   const [showFollowupModal, setShowFollowupModal] = useState(false);
   const [followupData, setFollowupData] = useState({
     date: new Date().toISOString().split('T')[0],
+    timeText: '04:30',
+    amPm: 'PM',
     type: 'call',
     notes: '',
     outcome: '',
@@ -84,7 +86,15 @@ export default function LeadDetailPage() {
   const fetchSalesUsers = async () => {
     try {
       const { data } = await usersAPI.getAll({ limit: 100 });
-      setSalesUsers(data.data.users || []);
+      const allUsers = data.data.users || [];
+      const filtered = allUsers.filter(u => {
+        const r = (u.role || '').toLowerCase().trim();
+        const d = (u.department || '').toLowerCase().trim();
+        const isSales = r === 'sales' || r.includes('sales') || r === 'admin' || r === 'super_admin' || r === 'superadmin' || r === 'management' || r === 'sub_admin' || d === 'sales';
+        const isOtherDept = ['hr', 'digital_marketing', 'development'].includes(r);
+        return isSales && !isOtherDept;
+      });
+      setSalesUsers(filtered);
     } catch { }
   };
 
@@ -158,14 +168,53 @@ export default function LeadDetailPage() {
   const handleAddFollowup = async (e) => {
     e.preventDefault();
     try {
-      const payload = { ...followupData };
+      let combinedDate = followupData.date;
+      if (followupData.date) {
+        const rawTime = (followupData.timeText || '04:30').trim();
+        const parts = rawTime.replace(/[^0-9:]/g, '').split(':');
+        let h12 = parseInt(parts[0] || '4', 10);
+        let m = parseInt(parts[1] || '30', 10);
+
+        if (isNaN(h12) || h12 < 1 || h12 > 12) h12 = 4;
+        if (isNaN(m) || m < 0 || m > 59) m = 0;
+
+        const isPm = (followupData.amPm || 'PM') === 'PM';
+        let h24 = h12;
+        if (isPm) {
+          if (h24 < 12) h24 += 12;
+        } else {
+          if (h24 === 12) h24 = 0;
+        }
+
+        const h24Str = String(h24).padStart(2, '0');
+        const mStr = String(m).padStart(2, '0');
+        combinedDate = new Date(`${followupData.date}T${h24Str}:${mStr}:00`).toISOString();
+      }
+
+      const payload = {
+        date: combinedDate,
+        type: followupData.type,
+        notes: followupData.notes,
+        outcome: followupData.outcome,
+        nextAction: followupData.nextAction,
+      };
+
       Object.keys(payload).forEach(k => {
         if (payload[k] === '' || payload[k] === null || payload[k] === undefined) delete payload[k];
       });
+
       await leadsAPI.addFollowup(id, payload);
       Swal.fire({ icon: 'success', title: 'Follow-up Scheduled', timer: 1500, showConfirmButton: false });
       setShowFollowupModal(false);
-      setFollowupData({ date: new Date().toISOString().split('T')[0], type: 'call', notes: '', outcome: '', nextAction: '' });
+      setFollowupData({
+        date: new Date().toISOString().split('T')[0],
+        timeText: '04:30',
+        amPm: 'PM',
+        type: 'call',
+        notes: '',
+        outcome: '',
+        nextAction: ''
+      });
       fetchLead();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Failed', text: err.response?.data?.message || 'Failed to schedule follow-up' });
@@ -271,6 +320,25 @@ export default function LeadDetailPage() {
               <div style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4 }}>
                 {lead.company || 'Individual Lead'} • Source: <strong>{lead.source}</strong> {lead.city ? `• City: ${lead.city}` : ''}
               </div>
+
+              {lead.nextFollowup && (
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  marginTop: 8,
+                  padding: '5px 12px',
+                  borderRadius: 8,
+                  background: '#FEF2F2',
+                  border: '1px solid #FCA5A5',
+                  color: '#991B1B',
+                  fontSize: 12.5,
+                  fontWeight: 800
+                }}>
+                  <Calendar size={14} color="#DC2626" />
+                  <span>Scheduled Follow-up: {new Date(lead.nextFollowup).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })} at {new Date(lead.nextFollowup).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -375,6 +443,18 @@ export default function LeadDetailPage() {
             <div>
               <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>Assigned Sales Representative</div>
               <div style={{ fontWeight: 600 }}>{lead.assignedTo?.name || 'Unassigned'}</div>
+            </div>
+
+            <div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>Scheduled Follow-up Date & Time</div>
+              {lead.nextFollowup ? (
+                <div style={{ fontWeight: 800, color: '#DC2626', fontSize: 13.5, marginTop: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Calendar size={14} color="#DC2626" />
+                  {new Date(lead.nextFollowup).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })} at {new Date(lead.nextFollowup).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
+                </div>
+              ) : (
+                <div style={{ fontWeight: 500, color: 'var(--text-muted)' }}>Not Scheduled</div>
+              )}
             </div>
 
             <div>
@@ -676,12 +756,12 @@ export default function LeadDetailPage() {
         <div className="modal-overlay">
           <div className="modal">
             <div className="modal-header">
-              <h3 className="modal-title">Schedule Follow-up for {lead.name}</h3>
+              <h3 className="modal-title">Schedule Follow-up for {lead?.name || 'Lead'}</h3>
               <button className="modal-close" onClick={() => setShowFollowupModal(false)}>×</button>
             </div>
             <form onSubmit={handleAddFollowup}>
               <div className="modal-body">
-                <div className="grid-2">
+                <div className="grid-3">
                   <div className="form-group">
                     <label className="form-label required">Follow-up Date</label>
                     <input
@@ -692,6 +772,57 @@ export default function LeadDetailPage() {
                       onChange={e => setFollowupData({ ...followupData, date: e.target.value })}
                     />
                   </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Follow-up Time</label>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '4px 6px 4px 12px',
+                        background: '#FFFFFF',
+                        border: '1px solid var(--border)',
+                        borderRadius: '8px',
+                        gap: '8px',
+                      }}
+                    >
+                      <Clock size={16} color="#64748B" style={{ flexShrink: 0 }} />
+                      <input
+                        type="text"
+                        placeholder="04:30"
+                        value={followupData.timeText || ''}
+                        onChange={e => setFollowupData({ ...followupData, timeText: e.target.value })}
+                        style={{
+                          border: 'none',
+                          outline: 'none',
+                          width: '100%',
+                          fontSize: '13.5px',
+                          fontWeight: '700',
+                          color: 'var(--text-heading)',
+                          background: 'transparent',
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setFollowupData({ ...followupData, amPm: followupData.amPm === 'PM' ? 'AM' : 'PM' })}
+                        style={{
+                          padding: '5px 12px',
+                          borderRadius: '6px',
+                          border: 'none',
+                          fontWeight: '900',
+                          fontSize: '12.5px',
+                          cursor: 'pointer',
+                          flexShrink: 0,
+                          background: followupData.amPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
+                          color: followupData.amPm === 'PM' ? '#1E40AF' : '#016139',
+                          boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                        }}
+                      >
+                        {followupData.amPm || 'PM'}
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="form-group">
                     <label className="form-label">Interaction Type</label>
                     <select

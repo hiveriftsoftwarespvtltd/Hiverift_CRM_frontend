@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { projectsAPI, clientsAPI, usersAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
-import { Plus, Search, FolderKanban, Calendar, User, Eye, CheckSquare, Trash2, UploadCloud, Paperclip, FileText, X, Download } from 'lucide-react';
+import { Plus, Search, FolderKanban, Calendar, User, Users, Eye, CheckSquare, Trash2, UploadCloud, Paperclip, FileText, X, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
@@ -24,6 +24,7 @@ export default function ProjectsPage() {
   const [showModal, setShowModal] = useState(false);
   const [clients, setClients] = useState([]);
   const [techUsers, setTechUsers] = useState([]);
+  const [devSearch, setDevSearch] = useState('');
 
   useEffect(() => {
     sessionStorage.setItem('projects_statusTab', statusTab);
@@ -52,14 +53,16 @@ export default function ProjectsPage() {
       let list = data.data.projects || [];
 
       const role = String(user?.role || '').toLowerCase().trim();
-      const isAdmin = role === 'admin' || role === 'management' || role === 'super_admin';
+      const isDevHead = Boolean(user?.isDepartmentHead) && (user?.department === 'development' || role === 'development');
+      const isAdmin = role === 'admin' || role === 'management' || role === 'super_admin' || isDevHead;
 
       if (!isAdmin && user) {
         const uId = (user._id || user.id || '').toString();
         list = list.filter(p => {
           const assignedById = (p.assignedBy?._id || p.assignedBy || '').toString();
           const assignedToId = (p.assignedTo?._id || p.assignedTo || '').toString();
-          return (assignedById && assignedById === uId) || (assignedToId && assignedToId === uId);
+          const isTeamMember = p.assignedTeam?.some(m => (m.user?._id || m.user || '').toString() === uId);
+          return (assignedById && assignedById === uId) || (assignedToId && assignedToId === uId) || isTeamMember;
         });
       }
 
@@ -259,7 +262,27 @@ export default function ProjectsPage() {
                           {p.department?.replace('_', ' ').toUpperCase()}
                         </span>
                       </td>
-                      <td>{p.assignedTo?.name || <span style={{ color: 'var(--text-muted)' }}>Unassigned</span>}</td>
+                      <td>
+                        {p.assignedTeam && p.assignedTeam.length > 0 ? (
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                            {p.assignedTeam.map((m, i) => {
+                              const devName = m.user?.name || 'Developer';
+                              return (
+                                <span
+                                  key={i}
+                                  className="badge"
+                                  style={{ background: '#ECFDF5', color: '#016139', border: '1px solid #A7F3D0', fontSize: 11, fontWeight: 700 }}
+                                  title={m.roleTask ? `${devName}: ${m.roleTask}` : devName}
+                                >
+                                  {devName}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          p.assignedTo?.name || <span style={{ color: 'var(--text-muted)' }}>Unassigned</span>
+                        )}
+                      </td>
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <div className="progress-bar-wrap" style={{ width: 80 }}>
@@ -323,7 +346,7 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div className="grid-3">
+                <div className="grid-2">
                   <div className="form-group">
                     <label className="form-label required">Department</label>
                     <select className="form-select" value={formData.department} onChange={e => setFormData({ ...formData, department: e.target.value })}>
@@ -334,17 +357,155 @@ export default function ProjectsPage() {
                     <label className="form-label">Service Type</label>
                     <input className="form-input" placeholder="SEO / Web Dev" value={formData.service} onChange={e => setFormData({ ...formData, service: e.target.value })} />
                   </div>
-                  <div className="form-group">
-                    <label className="form-label">Assign Employee</label>
-                    <select className="form-select" value={formData.assignedTo} onChange={e => setFormData({ ...formData, assignedTo: e.target.value })}>
-                      <option value="">Select Developer / Marketer</option>
-                      {techUsers.map(u => (
-                        <option key={u._id} value={u._id}>
-                          {u.name} ({u.role === 'development' ? 'Developer' : u.role === 'digital_marketing' ? 'Digital Marketer' : u.role?.toUpperCase()})
-                        </option>
-                      ))}
-                    </select>
+                </div>
+
+                {/* Multi-Developer Assignment & Responsibilities Section */}
+                <div className="form-group" style={{ marginTop: 4 }}>
+                  <label className="form-label" style={{ fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Users size={16} color="var(--primary)" />
+                    Assign Developers & Technical Team (Select Multiple)
+                  </label>
+
+                  {/* Search Developer Input Field */}
+                  <div style={{ position: 'relative', marginBottom: 8 }}>
+                    <Search size={14} color="#64748B" style={{ position: 'absolute', left: 10, top: 9 }} />
+                    <input
+                      type="text"
+                      placeholder="Search developer by name..."
+                      value={devSearch}
+                      onChange={e => setDevSearch(e.target.value)}
+                      style={{
+                        width: '100%',
+                        padding: '6px 12px 6px 32px',
+                        borderRadius: '6px',
+                        border: '1px solid #CBD5E1',
+                        fontSize: '12.5px',
+                        outline: 'none',
+                        boxSizing: 'border-box'
+                      }}
+                    />
                   </div>
+
+                  {/* Multi-Select Developer Pills with Scrollbar */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '8px',
+                      padding: '10px 12px',
+                      background: 'var(--bg-secondary)',
+                      borderRadius: '8px',
+                      border: '1px solid var(--border)',
+                      marginBottom: '8px',
+                      maxHeight: '95px',
+                      overflowY: 'auto'
+                    }}
+                  >
+                    {techUsers
+                      .filter(u => !devSearch || u.name?.toLowerCase().includes(devSearch.toLowerCase()) || u.role?.toLowerCase().includes(devSearch.toLowerCase()))
+                      .map(u => {
+                        const isSelected = (formData.assignedTeam || []).some(m => m.user === u._id);
+                        return (
+                          <label
+                            key={u._id}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                              padding: '5px 12px',
+                              borderRadius: '20px',
+                              background: isSelected ? '#ECFDF5' : '#FFFFFF',
+                              border: `1.5px solid ${isSelected ? '#059669' : '#CBD5E1'}`,
+                              color: isSelected ? '#016139' : '#334155',
+                              fontWeight: isSelected ? 700 : 500,
+                              fontSize: '12.5px',
+                              cursor: 'pointer',
+                              userSelect: 'none',
+                              transition: 'all 0.15s ease'
+                            }}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={(e) => {
+                                const currentTeam = formData.assignedTeam || [];
+                                if (e.target.checked) {
+                                  const updated = [...currentTeam, { user: u._id, roleTask: '' }];
+                                  setFormData({
+                                    ...formData,
+                                    assignedTeam: updated,
+                                    assignedTo: formData.assignedTo || u._id
+                                  });
+                                } else {
+                                  const updated = currentTeam.filter(m => m.user !== u._id);
+                                  setFormData({
+                                    ...formData,
+                                    assignedTeam: updated,
+                                    assignedTo: updated.length > 0 ? updated[0].user : ''
+                                  });
+                                }
+                              }}
+                              style={{ accentColor: '#016139', cursor: 'pointer' }}
+                            />
+                            <span>{u.name} ({u.role === 'development' ? 'Developer' : u.role === 'digital_marketing' ? 'Digital Marketer' : u.role})</span>
+                          </label>
+                        );
+                      })}
+                  </div>
+
+                  {/* Individual Task / Responsibility Input Cards for Selected Members (with Scrollbar) */}
+                  {formData.assignedTeam && formData.assignedTeam.length > 0 && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                        marginTop: 8,
+                        marginBottom: 12,
+                        maxHeight: '140px',
+                        overflowY: 'auto',
+                        paddingRight: '4px'
+                      }}
+                    >
+                      <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)' }}>
+                        Specify Individual Responsibilities & Tasks for Each Developer:
+                      </div>
+                      {formData.assignedTeam.map((m, idx) => {
+                        const u = techUsers.find(userObj => userObj._id === m.user) || { name: 'Developer', role: 'Dev' };
+                        return (
+                          <div
+                            key={m.user || idx}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 10,
+                              padding: '8px 12px',
+                              background: '#FFFFFF',
+                              border: '1px solid #CBD5E1',
+                              borderRadius: '8px'
+                            }}
+                          >
+                            <div style={{ minWidth: 140, fontWeight: 700, fontSize: 12.5, color: '#016139', display: 'flex', alignItems: 'center', gap: 6 }}>
+                              <User size={14} color="#016139" />
+                              <span>{u.name}</span>
+                            </div>
+                            <input
+                              type="text"
+                              className="form-input"
+                              placeholder={`Specify task/module (e.g. Backend APIs, Frontend Dashboard, Database design)...`}
+                              value={m.roleTask || ''}
+                              onChange={(e) => {
+                                const updated = [...formData.assignedTeam];
+                                updated[idx] = { ...updated[idx], roleTask: e.target.value };
+                                setFormData({ ...formData, assignedTeam: updated });
+                              }}
+                              style={{ fontSize: 12.5, padding: '5px 10px', height: 'auto' }}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 <div className="grid-2">
