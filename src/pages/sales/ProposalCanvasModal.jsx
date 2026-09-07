@@ -1535,67 +1535,67 @@ export default function ProposalCanvasModal({
               {templateType === 'custom_web_app' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to design and develop a <strong>custom web application</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>, built around the client's specific business processes, operational requirements and growth objectives.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Unlike a standard website, the proposed web application can include custom business functionality, user roles, administrative controls, workflows, integrations, automation and scalable architecture according to the approved project scope.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build a secure and scalable web-based business solution that simplifies operations, centralizes information and supports the client's specific business workflows.
                   </div>
 
                   {/* 2. CORE APPLICATION CAPABILITIES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. CORE APPLICATION CAPABILITIES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Custom Business Functionality</li>
-                    <li>User Roles &amp; Permissions</li>
-                    <li>Admin Dashboard / Admin Panel</li>
-                    <li>Custom Business Workflows</li>
-                    <li>Data Management</li>
-                    <li>Reports &amp; Dashboards</li>
-                    <li>Search, Filters &amp; Data Management</li>
-                    <li>Notifications &amp; Alerts</li>
-                    <li>Third-Party API Integrations</li>
-                    <li>Business Process Automation</li>
-                    <li>Secure Authentication &amp; Authorization</li>
-                    <li>Responsive Web Interface</li>
-                    <li>Database Management</li>
-                    <li>Scalable Application Architecture</li>
-                    <li>Backup &amp; Security Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Business Functionality</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>User Roles &amp; Permissions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Dashboard / Admin Panel</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Business Workflows</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Data Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reports &amp; Dashboards</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search, Filters &amp; Data Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Notifications &amp; Alerts</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party API Integrations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Process Automation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Secure Authentication &amp; Authorization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Responsive Web Interface</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Database Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Scalable Application Architecture</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Backup &amp; Security Configuration</li>
                   </ul>
 
                   {/* 3. CUSTOM BUSINESS FUNCTIONALITY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. CUSTOM BUSINESS FUNCTIONALITY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The application will be designed according to the client's business requirements. Custom modules may include:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Lead / Customer Management</li>
-                    <li>Employee / Staff Management</li>
-                    <li>Vendor Management</li>
-                    <li>Inventory / Product Management</li>
-                    <li>Booking / Appointment Management</li>
-                    <li>Task &amp; Project Management</li>
-                    <li>Document Management</li>
-                    <li>Payment / Transaction Management</li>
-                    <li>Reports &amp; Analytics</li>
-                    <li>Content Management</li>
-                    <li>Other client-specific business modules</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead / Customer Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Employee / Staff Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Inventory / Product Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Booking / Appointment Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Task &amp; Project Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Document Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment / Transaction Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reports &amp; Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other client-specific business modules</li>
                   </ul>
 
                   {/* 4. USER ROLES & PERMISSIONS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. USER ROLES & PERMISSIONS
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The application can support multiple user types with role-based access control. Typical roles may include:
                   </p>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -1606,12 +1606,12 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Super Admin</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Complete application and system management</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Business operations, users, records and reports</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Manager</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Assigned modules, approvals, monitoring and reports</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Staff / Employee</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Assigned tasks, records and operational functions</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Customer</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Customer-specific services, records, requests and account information</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Vendor / Partner</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Vendor-specific operations and information, where required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Super Admin</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Complete application and system management</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business operations, users, records and reports</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manager</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Assigned modules, approvals, monitoring and reports</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Staff / Employee</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Assigned tasks, records and operational functions</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer-specific services, records, requests and account information</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor / Partner</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor-specific operations and information, where required</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>
@@ -1619,158 +1619,158 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 5. ADMIN PANEL */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. ADMIN PANEL
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     A centralized administration panel can provide control over the application.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Dashboard</li>
-                    <li>User Management</li>
-                    <li>Role &amp; Permission Management</li>
-                    <li>Business Data Management</li>
-                    <li>Module Management</li>
-                    <li>Workflow Management</li>
-                    <li>Reports &amp; Analytics</li>
-                    <li>Notifications</li>
-                    <li>System Settings</li>
-                    <li>Activity / Audit Logs, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Dashboard</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>User Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Role &amp; Permission Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Data Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Module Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Workflow Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reports &amp; Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>System Settings</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Activity / Audit Logs, where required</li>
                   </ul>
 
                   {/* 6. BUSINESS WORKFLOWS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. BUSINESS WORKFLOWS
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Custom workflows can be developed according to the client's operational process. Examples include:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Lead Assignment &amp; Follow-Up</li>
-                    <li>Approval Workflows</li>
-                    <li>Task Assignment</li>
-                    <li>Status-Based Processes</li>
-                    <li>Customer Onboarding</li>
-                    <li>Document Approval</li>
-                    <li>Order / Request Processing</li>
-                    <li>Escalation Workflows</li>
-                    <li>Internal Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Assignment &amp; Follow-Up</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval Workflows</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Task Assignment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Status-Based Processes</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Onboarding</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Document Approval</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order / Request Processing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Escalation Workflows</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Internal Notifications</li>
                   </ul>
 
                   {/* 7. INTEGRATIONS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. INTEGRATIONS
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The application can integrate with suitable third-party platforms and APIs according to business requirements.
                   </p>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Payment Gateways</li>
-                    <li>WhatsApp / WhatsApp API</li>
-                    <li>Email Services</li>
-                    <li>SMS Gateways</li>
-                    <li>CRM Systems</li>
-                    <li>ERP Systems</li>
-                    <li>Accounting Platforms</li>
-                    <li>Google Services / Analytics</li>
-                    <li>Shipping / Logistics APIs</li>
-                    <li>Other Third-Party APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateways</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp / WhatsApp API</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Services</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS Gateways</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>ERP Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Accounting Platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Services / Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping / Logistics APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other Third-Party APIs</li>
                   </ul>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Third-party subscription, API, transaction or usage charges are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 8. AUTOMATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. AUTOMATION
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Business processes can be automated to reduce repetitive manual work.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Automated Email Notifications</li>
-                    <li>WhatsApp Notifications, where supported</li>
-                    <li>SMS Notifications, where supported</li>
-                    <li>Task Assignment Automation</li>
-                    <li>Status-Based Notifications</li>
-                    <li>Approval Alerts</li>
-                    <li>Scheduled Reports</li>
-                    <li>Automated Data Processing</li>
-                    <li>Other Approved Business Automations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Automated Email Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Notifications, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS Notifications, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Task Assignment Automation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Status-Based Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval Alerts</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Scheduled Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Automated Data Processing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other Approved Business Automations</li>
                   </ul>
 
                   {/* 9. SECURITY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. SECURITY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Secure Login &amp; Authentication</li>
-                    <li>Role-Based Authorization</li>
-                    <li>Password Protection</li>
-                    <li>SSL / HTTPS Configuration</li>
-                    <li>Input Validation</li>
-                    <li>Secure API Communication</li>
-                    <li>Database Security Practices</li>
-                    <li>Session Management</li>
-                    <li>Backup Configuration, where supported</li>
-                    <li>Activity / Audit Logging, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Secure Login &amp; Authentication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Role-Based Authorization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Password Protection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL / HTTPS Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Input Validation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Secure API Communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Database Security Practices</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Session Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Backup Configuration, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Activity / Audit Logging, where required</li>
                   </ul>
 
                   {/* 10. SCALABILITY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. SCALABILITY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The application architecture can be planned to support future business growth and additional functionality.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Additional Users</li>
-                    <li>Additional Modules</li>
-                    <li>Additional Business Locations</li>
-                    <li>Additional Integrations</li>
-                    <li>Expanded Database Requirements</li>
-                    <li>Future Automation</li>
-                    <li>Additional Reports &amp; Dashboards</li>
-                    <li>API Expansion</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Users</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Modules</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Business Locations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Integrations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Expanded Database Requirements</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Future Automation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Reports &amp; Dashboards</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>API Expansion</li>
                   </ul>
 
                   {/* 11. APPLICATION DASHBOARDS & REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. APPLICATION DASHBOARDS & REPORTING
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Custom dashboards can be created according to user roles and business requirements.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>KPI Dashboard</li>
-                    <li>Business Summary</li>
-                    <li>Operational Reports</li>
-                    <li>User Activity Reports</li>
-                    <li>Sales / Revenue Reports, where applicable</li>
-                    <li>Lead / Customer Reports</li>
-                    <li>Exportable Reports, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>KPI Dashboard</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Summary</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Operational Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>User Activity Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sales / Revenue Reports, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead / Customer Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Exportable Reports, where required</li>
                   </ul>
 
                   {/* 12. TECHNOLOGY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. TECHNOLOGY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The technology stack will be selected according to the application's functionality, security, scalability and business requirements. Possible technologies may include:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>HTML5 / CSS3 / JavaScript</li>
-                    <li>React.js / Next.js</li>
-                    <li>Node.js</li>
-                    <li>PHP / Laravel</li>
-                    <li>MySQL</li>
-                    <li>MongoDB</li>
-                    <li>REST APIs</li>
-                    <li>Other suitable technologies</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>HTML5 / CSS3 / JavaScript</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>React.js / Next.js</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Node.js</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>PHP / Laravel</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>MySQL</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>MongoDB</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>REST APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other suitable technologies</li>
                   </ul>
 
                   {/* 13. TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -1781,13 +1781,13 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Requirement Gathering &amp; Business Analysis</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2–5 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>System Planning &amp; Architecture</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2–4 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>UI/UX Design</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3–7 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Core Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>10–30+ Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Integrations &amp; Automation</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3–10+ Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Testing &amp; Quality Assurance</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3–7 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Deployment &amp; Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1–3 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Requirement Gathering &amp; Business Analysis</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2–5 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>System Planning &amp; Architecture</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2–4 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UI/UX Design</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3–7 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Core Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>10–30+ Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Integrations &amp; Automation</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3–10+ Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testing &amp; Quality Assurance</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3–7 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Deployment &amp; Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–3 Days</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 13, color: '#334155', margin: '0 0 20px 0' }}>
@@ -1795,7 +1795,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 14. HOSTING & TECHNICAL SUPPORT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. HOSTING & TECHNICAL SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -1806,70 +1806,70 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Application Hosting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Year*</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>SSL</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical Support</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Package</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Bug Fixes</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Agreement</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Deployment</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Application Hosting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Year*</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical Support</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Package</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bug Fixes</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Agreement</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Deployment</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package and infrastructure requirements.</p>
 
                   {/* 15. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'ecommerce_website' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to design and develop a <strong>professional, secure and responsive E-Commerce Website</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The proposed solution will provide the business with a complete online shopping platform where customers can discover products, view product details, add items to cart, place orders, make online payments and receive order-related communication.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build a scalable online store focused on <strong>product discovery, customer experience, secure transactions and online sales.</strong>
                   </div>
 
                   {/* 2. E-COMMERCE FEATURES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. E-COMMERCE FEATURES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Professional E-Commerce UI/UX Design</li>
-                    <li>Fully Responsive Website</li>
-                    <li>Mobile, Tablet &amp; Desktop Optimization</li>
-                    <li>Product Catalogue</li>
-                    <li>Product Categories &amp; Sub-Categories</li>
-                    <li>Product Search &amp; Filtering</li>
-                    <li>Product Detail Pages</li>
-                    <li>Product Variations, where required</li>
-                    <li>Shopping Cart</li>
-                    <li>Wishlist, where required</li>
-                    <li>Customer Registration &amp; Login</li>
-                    <li>Guest Checkout, where required</li>
-                    <li>Checkout System</li>
-                    <li>Online Payment Gateway Integration</li>
-                    <li>Order Management</li>
-                    <li>Customer Order History</li>
-                    <li>Coupon / Discount Management</li>
-                    <li>Shipping Configuration</li>
-                    <li>Email Notifications</li>
-                    <li>WhatsApp Integration</li>
-                    <li>Contact / Enquiry Forms</li>
-                    <li>Google Analytics &amp; Search Console</li>
-                    <li>Basic SEO Setup</li>
-                    <li>SSL &amp; Basic Security</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional E-Commerce UI/UX Design</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Fully Responsive Website</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile, Tablet &amp; Desktop Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Catalogue</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Categories &amp; Sub-Categories</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Search &amp; Filtering</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Detail Pages</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Variations, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shopping Cart</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Wishlist, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Registration &amp; Login</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guest Checkout, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Checkout System</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Online Payment Gateway Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Order History</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Coupon / Discount Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact / Enquiry Forms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics &amp; Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic SEO Setup</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL &amp; Basic Security</li>
                   </ul>
 
                   {/* 3. PROPOSED WEBSITE STRUCTURE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. PROPOSED WEBSITE STRUCTURE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -1880,192 +1880,192 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Home</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Brand introduction, featured products, offers and primary shopping CTAs</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>About Us</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Company, brand and business information</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Shop</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Complete product catalogue with categories and filters</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Product Categories</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Organized product browsing by category/sub-category</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Product Detail</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Images, description, price, specifications, variations and purchase options</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Cart</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Review products, quantities and order value</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Checkout</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Customer details, shipping and payment</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>My Account</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Customer profile, addresses and order history</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Wishlist</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Save products for future purchase, if required</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Offers / Deals</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Promotions, discounts and featured campaigns</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Blog</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Articles, updates and SEO content, if required</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>FAQ</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Frequently asked questions</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Contact Us</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Contact information, enquiry form, map and communication options</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Policies</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Shipping, returns, refunds, privacy and terms pages</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Home</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand introduction, featured products, offers and primary shopping CTAs</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>About Us</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Company, brand and business information</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shop</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Complete product catalogue with categories and filters</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Categories</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Organized product browsing by category/sub-category</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Detail</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Images, description, price, specifications, variations and purchase options</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cart</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Review products, quantities and order value</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Checkout</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer details, shipping and payment</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>My Account</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer profile, addresses and order history</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Wishlist</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Save products for future purchase, if required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offers / Deals</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Promotions, discounts and featured campaigns</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Blog</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Articles, updates and SEO content, if required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>FAQ</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Frequently asked questions</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact Us</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact information, enquiry form, map and communication options</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Policies</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping, returns, refunds, privacy and terms pages</td></tr>
                     </tbody>
                   </table>
 
                   {/* 4. PRODUCT MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. PRODUCT MANAGEMENT
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The store can support structured product management, including:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Product Name</li>
-                    <li>Product Images / Gallery</li>
-                    <li>Product Description</li>
-                    <li>Product Price</li>
-                    <li>Sale Price</li>
-                    <li>SKU / Product Code</li>
-                    <li>Stock Availability</li>
-                    <li>Product Category</li>
-                    <li>Product Attributes</li>
-                    <li>Product Variations</li>
-                    <li>Specifications</li>
-                    <li>Related Products</li>
-                    <li>Featured Products</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Name</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Images / Gallery</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Description</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Price</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sale Price</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SKU / Product Code</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Stock Availability</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Category</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Attributes</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Variations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Specifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Related Products</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Featured Products</li>
                   </ul>
 
                   {/* 5. SHOPPING CART & CHECKOUT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. SHOPPING CART &amp; CHECKOUT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Add to Cart</li>
-                    <li>Update Quantity</li>
-                    <li>Remove Product</li>
-                    <li>Apply Coupon / Discount</li>
-                    <li>Calculate Subtotal</li>
-                    <li>Shipping Charges</li>
-                    <li>Tax Calculation, where applicable</li>
-                    <li>Order Total</li>
-                    <li>Customer Information</li>
-                    <li>Shipping Address</li>
-                    <li>Billing Information</li>
-                    <li>Payment Selection</li>
-                    <li>Order Confirmation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Add to Cart</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Update Quantity</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remove Product</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Apply Coupon / Discount</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Calculate Subtotal</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Tax Calculation, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Total</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping Address</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Billing Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Selection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Confirmation</li>
                   </ul>
 
                   {/* 6. PAYMENT GATEWAY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. PAYMENT GATEWAY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The website can be integrated with a suitable payment gateway according to the client's business and operating region.
                   </p>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Online Payment</li>
-                    <li>UPI Payments</li>
-                    <li>Credit / Debit Cards</li>
-                    <li>Net Banking</li>
-                    <li>Wallets, where supported</li>
-                    <li>Cash on Delivery, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Online Payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UPI Payments</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Credit / Debit Cards</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Net Banking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Wallets, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cash on Delivery, where applicable</li>
                   </ul>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Payment gateway account setup, transaction charges and third-party gateway fees are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 7. ORDER MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. ORDER MANAGEMENT
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The admin system can provide order management functionality such as:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>View Orders</li>
-                    <li>Order Details</li>
-                    <li>Order Status Management</li>
-                    <li>Payment Status</li>
-                    <li>Customer Details</li>
-                    <li>Shipping Information</li>
-                    <li>Invoice / Order Summary</li>
-                    <li>Order Search &amp; Filtering</li>
-                    <li>Order Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>View Orders</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Status Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Status</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Invoice / Order Summary</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Search &amp; Filtering</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Notifications</li>
                   </ul>
 
                   {/* 8. CUSTOMER ACCOUNT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. CUSTOMER ACCOUNT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Customer Registration</li>
-                    <li>Login / Logout</li>
-                    <li>Forgot Password</li>
-                    <li>Profile Management</li>
-                    <li>Saved Addresses</li>
-                    <li>Order History</li>
-                    <li>Order Status</li>
-                    <li>Wishlist, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Registration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Login / Logout</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Forgot Password</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Profile Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Saved Addresses</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order History</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Status</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Wishlist, where applicable</li>
                   </ul>
 
                   {/* 9. ADMIN & CONTENT MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. ADMIN &amp; CONTENT MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Admin Dashboard</li>
-                    <li>Manage Products</li>
-                    <li>Manage Categories</li>
-                    <li>Manage Product Variations</li>
-                    <li>Manage Inventory / Stock, where supported</li>
-                    <li>Manage Orders</li>
-                    <li>Manage Customers</li>
-                    <li>Manage Coupons / Discounts</li>
-                    <li>Manage Banners / Promotions</li>
-                    <li>Manage Testimonials</li>
-                    <li>Manage Blog</li>
-                    <li>Manage Enquiries</li>
-                    <li>Manage Website Content</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Dashboard</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Products</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Categories</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Product Variations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Inventory / Stock, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Orders</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Customers</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Coupons / Discounts</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Banners / Promotions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Testimonials</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Blog</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Enquiries</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manage Website Content</li>
                   </ul>
 
                   {/* 10. SHIPPING & DELIVERY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. SHIPPING &amp; DELIVERY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Shipping functionality can be configured according to the client's business model.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Shipping Zones</li>
-                    <li>Flat-Rate Shipping</li>
-                    <li>Location-Based Shipping</li>
-                    <li>Free Shipping Rules</li>
-                    <li>Order Delivery Information</li>
-                    <li>Shipping Charges</li>
-                    <li>Courier / Logistics Integration, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping Zones</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Flat-Rate Shipping</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location-Based Shipping</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Free Shipping Rules</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Order Delivery Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Courier / Logistics Integration, where required</li>
                   </ul>
 
                   {/* 11. SEO & PERFORMANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. SEO &amp; PERFORMANCE
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>SEO-Friendly URLs</li>
-                    <li>Meta Titles &amp; Descriptions</li>
-                    <li>Heading Structure</li>
-                    <li>Product SEO Structure</li>
-                    <li>Category SEO Structure</li>
-                    <li>Image ALT Tags</li>
-                    <li>XML Sitemap</li>
-                    <li>Robots.txt</li>
-                    <li>Google Analytics</li>
-                    <li>Google Search Console</li>
-                    <li>Mobile Optimization</li>
-                    <li>Basic Speed Optimization</li>
-                    <li>SSL Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO-Friendly URLs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Titles &amp; Descriptions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Heading Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product SEO Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Category SEO Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Image ALT Tags</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>XML Sitemap</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Robots.txt</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Speed Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL Configuration</li>
                   </ul>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}><strong>Note:</strong> Ongoing SEO and ranking services are available separately.</p>
 
                   {/* 12. SECURITY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. SECURITY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>SSL Configuration</li>
-                    <li>Secure Admin Access</li>
-                    <li>Basic Firewall / Security Protection</li>
-                    <li>Spam Protection</li>
-                    <li>Database Security Practices</li>
-                    <li>Backup Configuration, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Secure Admin Access</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Firewall / Security Protection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Spam Protection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Database Security Practices</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Backup Configuration, where supported</li>
                   </ul>
 
                   {/* 13. TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2076,21 +2076,21 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Requirement Gathering &amp; Planning</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1–2 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Sitemap &amp; Store Structure</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>UI/UX Design</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2–3 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Website &amp; Store Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>4–7 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Product / Content Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1–3 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Payment &amp; Shipping Configuration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1–2 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Testing &amp; Quality Assurance</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1–2 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Final Corrections &amp; Deployment</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Requirement Gathering &amp; Planning</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–2 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sitemap &amp; Store Structure</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UI/UX Design</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2–3 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website &amp; Store Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>4–7 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Content Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–3 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment &amp; Shipping Configuration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–2 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testing &amp; Quality Assurance</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–2 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Final Corrections &amp; Deployment</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 13.5, color: '#334155', margin: '0 0 6px 0' }}><strong>Estimated Delivery:</strong> 10–20 Working Days.</p>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>Timeline depends on product volume, integrations, content availability and client approvals. The timeline starts after advance payment and receipt of required materials.</p>
 
                   {/* 14. HOSTING & SUPPORT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. HOSTING &amp; SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2101,135 +2101,135 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hosting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Year*</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>SSL</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical Support</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Package</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Bug Fixes</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>30 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Basic Training</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hosting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Year*</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical Support</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Package</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bug Fixes</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>30 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Training</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package.</p>
 
                   {/* 15. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'it_software_dev' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. provides professional <strong>IT &amp; Software Development solutions</strong> for businesses that require reliable technology solutions, custom software, web applications, mobile applications, business systems and digital platforms.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Solutions are planned according to the client's business objectives, required functionality, technology requirements, user roles, integrations, security requirements and future scalability.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Deliver a reliable, secure and scalable technology solution that supports the client's business operations and digital growth.
                   </div>
 
                   {/* 2. IT & SOFTWARE SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. IT &amp; SOFTWARE SERVICES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Custom Software Development</li>
-                    <li>Web Application Development</li>
-                    <li>Business Management Software</li>
-                    <li>CRM Development</li>
-                    <li>ERP Development</li>
-                    <li>Custom Admin Panels</li>
-                    <li>Customer / Vendor Portals</li>
-                    <li>API Development &amp; Integration</li>
-                    <li>Business Automation</li>
-                    <li>Database Development</li>
-                    <li>Mobile Application Development</li>
-                    <li>Third-Party System Integration</li>
-                    <li>Dashboard &amp; Reporting Solutions</li>
-                    <li>Maintenance &amp; Technical Support</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Software Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Web Application Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Management Software</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>ERP Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Admin Panels</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer / Vendor Portals</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>API Development &amp; Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Automation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Database Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Application Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party System Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Dashboard &amp; Reporting Solutions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Maintenance &amp; Technical Support</li>
                   </ul>
 
                   {/* 3. SOFTWARE DEVELOPMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. SOFTWARE DEVELOPMENT
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Software solutions can be developed according to the client's specific business requirements.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Custom Business Software</li>
-                    <li>Internal Business Management Systems</li>
-                    <li>Workflow-Based Applications</li>
-                    <li>Customer Management Systems</li>
-                    <li>Employee / Staff Management Systems</li>
-                    <li>Inventory &amp; Operations Systems</li>
-                    <li>Booking / Appointment Systems</li>
-                    <li>Document Management Systems</li>
-                    <li>Reporting &amp; Analytics Systems</li>
-                    <li>Custom SaaS Platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Business Software</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Internal Business Management Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Workflow-Based Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Management Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Employee / Staff Management Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Inventory &amp; Operations Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Booking / Appointment Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Document Management Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting &amp; Analytics Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom SaaS Platforms</li>
                   </ul>
 
                   {/* 4. WEB APPLICATION DEVELOPMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. WEB APPLICATION DEVELOPMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Responsive Web Applications</li>
-                    <li>Custom Dashboards</li>
-                    <li>Admin Panels</li>
-                    <li>Customer Portals</li>
-                    <li>Vendor Portals</li>
-                    <li>Employee Portals</li>
-                    <li>Membership Platforms</li>
-                    <li>Booking Platforms</li>
-                    <li>Marketplace Platforms</li>
-                    <li>API-Based Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Responsive Web Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Dashboards</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Panels</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Portals</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor Portals</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Employee Portals</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Membership Platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Booking Platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Marketplace Platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>API-Based Applications</li>
                   </ul>
 
                   {/* 5. MOBILE APPLICATION DEVELOPMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. MOBILE APPLICATION DEVELOPMENT
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Mobile applications can be developed according to the approved requirements and platform needs.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Android Applications</li>
-                    <li>iOS Applications</li>
-                    <li>Cross-Platform Applications</li>
-                    <li>Customer Applications</li>
-                    <li>Business / Employee Applications</li>
-                    <li>Service / Booking Applications</li>
-                    <li>API-Connected Mobile Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Android Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>iOS Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cross-Platform Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business / Employee Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Booking Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>API-Connected Mobile Applications</li>
                   </ul>
 
                   {/* 6. BUSINESS FUNCTIONALITY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. BUSINESS FUNCTIONALITY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The solution can include custom modules such as:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Lead &amp; Customer Management</li>
-                    <li>Sales &amp; Operations Management</li>
-                    <li>Employee Management</li>
-                    <li>Vendor Management</li>
-                    <li>Product / Inventory Management</li>
-                    <li>Task &amp; Project Management</li>
-                    <li>Booking / Appointment Management</li>
-                    <li>Document Management</li>
-                    <li>Payment / Transaction Management</li>
-                    <li>Reports &amp; Analytics</li>
-                    <li>Notifications &amp; Alerts</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead &amp; Customer Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sales &amp; Operations Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Employee Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Inventory Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Task &amp; Project Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Booking / Appointment Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Document Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment / Transaction Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reports &amp; Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Notifications &amp; Alerts</li>
                   </ul>
 
                   {/* 7. USER ROLES & ADMIN PANEL */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. USER ROLES &amp; ADMIN PANEL
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2240,12 +2240,12 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Super Admin</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Complete system and configuration management</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Business operations, users, records and reports</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Manager</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Assigned modules, approvals and monitoring</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Staff / Employee</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Assigned operational functions and tasks</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Customer</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Customer-specific account, requests and information</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Vendor / Partner</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Vendor-specific operations, where required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Super Admin</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Complete system and configuration management</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business operations, users, records and reports</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Manager</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Assigned modules, approvals and monitoring</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Staff / Employee</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Assigned operational functions and tasks</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer-specific account, requests and information</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor / Partner</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Vendor-specific operations, where required</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>
@@ -2253,93 +2253,93 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 8. API & THIRD-PARTY INTEGRATIONS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. API &amp; THIRD-PARTY INTEGRATIONS
                   </div>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Payment Gateways</li>
-                    <li>WhatsApp / WhatsApp API</li>
-                    <li>Email Services</li>
-                    <li>SMS Gateways</li>
-                    <li>CRM Systems</li>
-                    <li>ERP Systems</li>
-                    <li>Accounting Platforms</li>
-                    <li>Google Services / Analytics</li>
-                    <li>Shipping / Logistics APIs</li>
-                    <li>Other Approved APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateways</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp / WhatsApp API</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Services</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS Gateways</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>ERP Systems</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Accounting Platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Services / Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping / Logistics APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other Approved APIs</li>
                   </ul>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Third-party subscription, API, transaction or usage charges are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 9. AUTOMATION & WORKFLOWS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. AUTOMATION &amp; WORKFLOWS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Business Process Automation</li>
-                    <li>Approval Workflows</li>
-                    <li>Task Assignment</li>
-                    <li>Lead Assignment &amp; Follow-Up</li>
-                    <li>Status-Based Notifications</li>
-                    <li>Email Notifications</li>
-                    <li>WhatsApp / SMS Notifications, where supported</li>
-                    <li>Scheduled Reports</li>
-                    <li>Automated Data Processing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Process Automation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval Workflows</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Task Assignment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Assignment &amp; Follow-Up</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Status-Based Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Notifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp / SMS Notifications, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Scheduled Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Automated Data Processing</li>
                   </ul>
 
                   {/* 10. SECURITY & DATA PROTECTION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. SECURITY &amp; DATA PROTECTION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Secure Login &amp; Authentication</li>
-                    <li>Role-Based Authorization</li>
-                    <li>SSL / HTTPS Configuration</li>
-                    <li>Secure API Communication</li>
-                    <li>Input Validation</li>
-                    <li>Database Security Practices</li>
-                    <li>Session Management</li>
-                    <li>Backup Configuration, where supported</li>
-                    <li>Activity / Audit Logs, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Secure Login &amp; Authentication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Role-Based Authorization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL / HTTPS Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Secure API Communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Input Validation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Database Security Practices</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Session Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Backup Configuration, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Activity / Audit Logs, where required</li>
                   </ul>
 
                   {/* 11. DASHBOARDS & REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. DASHBOARDS &amp; REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Management Dashboard</li>
-                    <li>KPI Dashboard</li>
-                    <li>Operational Reports</li>
-                    <li>Sales / Revenue Reports, where applicable</li>
-                    <li>Lead / Customer Reports</li>
-                    <li>User Activity Reports</li>
-                    <li>Custom Reports</li>
-                    <li>Exportable Reports, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Management Dashboard</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>KPI Dashboard</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Operational Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sales / Revenue Reports, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead / Customer Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>User Activity Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Reports</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Exportable Reports, where required</li>
                   </ul>
 
                   {/* 12. TECHNOLOGY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. TECHNOLOGY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The technology stack will be selected according to project requirements. Possible technologies may include:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>HTML5 / CSS3 / JavaScript</li>
-                    <li>React.js / Next.js</li>
-                    <li>Node.js</li>
-                    <li>PHP / Laravel</li>
-                    <li>MySQL</li>
-                    <li>MongoDB</li>
-                    <li>REST APIs</li>
-                    <li>Flutter / React Native</li>
-                    <li>Other suitable technologies</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>HTML5 / CSS3 / JavaScript</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>React.js / Next.js</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Node.js</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>PHP / Laravel</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>MySQL</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>MongoDB</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>REST APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Flutter / React Native</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other suitable technologies</li>
                   </ul>
 
                   {/* 13. PROJECT PROCESS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. PROJECT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -2350,30 +2350,30 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1. Requirement Analysis</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Understand business requirements, users, workflows and objectives</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2. Planning</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Define modules, system structure and technical approach</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3. UI/UX Design</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Create interface designs and user experience flow</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>4. Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Develop approved modules and functionality</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>5. Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Connect APIs, third-party services and required systems</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>6. Testing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Functional, responsive and quality testing</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>7. Deployment</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Server deployment, configuration and final setup</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>8. Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Credentials, documentation and basic training, where applicable</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1. Requirement Analysis</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Understand business requirements, users, workflows and objectives</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2. Planning</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Define modules, system structure and technical approach</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3. UI/UX Design</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Create interface designs and user experience flow</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>4. Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Develop approved modules and functionality</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>5. Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Connect APIs, third-party services and required systems</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>6. Testing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Functional, responsive and quality testing</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>7. Deployment</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Server deployment, configuration and final setup</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>8. Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Credentials, documentation and basic training, where applicable</td></tr>
                     </tbody>
                   </table>
 
                   {/* 14. TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. TIMELINE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project timeline will depend on the approved scope, number of modules, integrations, design requirements, testing requirements and client approvals.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Estimated Timeline:</strong> Final timeline will be provided after requirement analysis and confirmation of the technical scope.
                   </div>
 
                   {/* 15. HOSTING & TECHNICAL SUPPORT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. HOSTING &amp; TECHNICAL SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2384,66 +2384,66 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hosting / Server</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Year*</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>SSL</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Deployment</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical Support</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Package</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Bug Fixes</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Agreement</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hosting / Server</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Year*</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Deployment</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical Support</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Package</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bug Fixes</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Agreement</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to selected infrastructure and quotation.</p>
 
                   {/* 16. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'landing_page' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to design and develop a <strong>professional, responsive and conversion-focused Landing Page</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The landing page will be designed around a specific business objective such as lead generation, service promotion, product promotion, advertising campaigns, event registration, consultation requests or customer enquiries.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Create a focused digital experience that communicates the offer clearly and encourages visitors to take a specific <strong>Call-to-Action (CTA)</strong>.
                   </div>
 
                   {/* 2. KEY FEATURES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. KEY FEATURES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Professional Landing Page UI/UX Design</li>
-                    <li>Fully Responsive Design</li>
-                    <li>Mobile, Tablet &amp; Desktop Optimization</li>
-                    <li>Conversion-Focused Layout</li>
-                    <li>Hero Banner / Main Offer Section</li>
-                    <li>Strong Call-to-Action Sections</li>
-                    <li>Service / Product Presentation</li>
-                    <li>Benefits &amp; Key Features Section</li>
-                    <li>Lead Generation Form</li>
-                    <li>WhatsApp Integration</li>
-                    <li>Click-to-Call Button</li>
-                    <li>Testimonials / Reviews</li>
-                    <li>FAQ Section</li>
-                    <li>Google Maps, where required</li>
-                    <li>Social Media Links</li>
-                    <li>Basic SEO Setup</li>
-                    <li>Google Analytics</li>
-                    <li>Google Search Console</li>
-                    <li>SSL &amp; Basic Security</li>
-                    <li>Basic Speed Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Landing Page UI/UX Design</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Fully Responsive Design</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile, Tablet &amp; Desktop Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion-Focused Layout</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hero Banner / Main Offer Section</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Strong Call-to-Action Sections</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Product Presentation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Benefits &amp; Key Features Section</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Generation Form</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Click-to-Call Button</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testimonials / Reviews</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>FAQ Section</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Maps, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Links</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic SEO Setup</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL &amp; Basic Security</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Speed Optimization</li>
                   </ul>
 
                   {/* 3. LANDING PAGE STRUCTURE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. LANDING PAGE STRUCTURE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -2454,113 +2454,113 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hero Section</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Main headline, offer/value proposition and primary CTA</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>About / Introduction</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Brief company, brand, product or service introduction</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Services / Product</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Present the primary offering clearly</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Key Benefits</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Explain why the visitor should choose the offer</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Features / Highlights</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Show important features, inclusions or differentiators</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Portfolio / Results</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Previous work, achievements, case studies or results, where applicable</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Testimonials</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Build trust using customer reviews and feedback</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Offer / Pricing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Display package, pricing or promotional offer, where required</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>FAQ</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Answer common customer questions</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Lead Form</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Capture visitor information and requirements</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Final CTA</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Encourage visitors to submit an enquiry, call or contact the business</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hero Section</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Main headline, offer/value proposition and primary CTA</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>About / Introduction</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brief company, brand, product or service introduction</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services / Product</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Present the primary offering clearly</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Key Benefits</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Explain why the visitor should choose the offer</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features / Highlights</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Show important features, inclusions or differentiators</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Portfolio / Results</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Previous work, achievements, case studies or results, where applicable</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testimonials</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Build trust using customer reviews and feedback</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Pricing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Display package, pricing or promotional offer, where required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>FAQ</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Answer common customer questions</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Form</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Capture visitor information and requirements</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Final CTA</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Encourage visitors to submit an enquiry, call or contact the business</td></tr>
                     </tbody>
                   </table>
 
                   {/* 4. LEAD GENERATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. LEAD GENERATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Lead Capture Forms</li>
-                    <li>Request a Quote</li>
-                    <li>Book a Consultation</li>
-                    <li>Get Started CTA</li>
-                    <li>Call Now Button</li>
-                    <li>WhatsApp Enquiry</li>
-                    <li>Email Enquiry</li>
-                    <li>Campaign-Specific CTAs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Capture Forms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Request a Quote</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Book a Consultation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Get Started CTA</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call Now Button</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign-Specific CTAs</li>
                   </ul>
 
                   {/* 5. FORM & ENQUIRY MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. FORM &amp; ENQUIRY MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Name</li>
-                    <li>Mobile Number</li>
-                    <li>Email Address</li>
-                    <li>Service / Product Required</li>
-                    <li>Location</li>
-                    <li>Message / Requirement</li>
-                    <li>Other campaign-specific fields</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Name</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Number</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Address</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Product Required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Message / Requirement</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other campaign-specific fields</li>
                   </ul>
                   <p style={{ fontSize: 13, color: '#334155', margin: '0 0 20px 0' }}>
                     Enquiries can be configured to reach the client's designated email and/or communication channel, subject to the approved setup.
                   </p>
 
                   {/* 6. WHATSAPP & COMMUNICATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. WHATSAPP &amp; COMMUNICATION
                   </div>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Floating WhatsApp Button</li>
-                    <li>Pre-filled WhatsApp Message</li>
-                    <li>Click-to-Call</li>
-                    <li>Email CTA</li>
-                    <li>Social Media Links</li>
-                    <li>Google Maps, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Floating WhatsApp Button</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Pre-filled WhatsApp Message</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Click-to-Call</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email CTA</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Links</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Maps, where required</li>
                   </ul>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> WhatsApp Business API, SMS, CRM or other third-party service charges are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 7. ADVERTISING CAMPAIGN SUPPORT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. ADVERTISING CAMPAIGN SUPPORT
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The landing page can be structured specifically for paid advertising campaigns such as:
                   </p>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Google Ads</li>
-                    <li>Facebook / Instagram Ads</li>
-                    <li>LinkedIn Ads</li>
-                    <li>Other approved advertising campaigns</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other approved advertising campaigns</li>
                   </ul>
                   <p style={{ fontSize: 13, color: '#334155', margin: '0 0 20px 0' }}>
                     Campaign-specific landing pages can be created with focused messaging, relevant CTAs and lead forms. Advertising management and advertising budgets are separate services unless included in the quotation.
                   </p>
 
                   {/* 8. SEO & PERFORMANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. SEO &amp; PERFORMANCE
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>SEO-Friendly Page Structure</li>
-                    <li>Meta Title</li>
-                    <li>Meta Description</li>
-                    <li>Heading Structure</li>
-                    <li>Image ALT Tags</li>
-                    <li>Mobile Optimization</li>
-                    <li>Basic Speed Optimization</li>
-                    <li>Google Analytics</li>
-                    <li>Google Search Console</li>
-                    <li>SSL Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO-Friendly Page Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Title</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Description</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Heading Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Image ALT Tags</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Speed Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL Configuration</li>
                   </ul>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}><strong>Note:</strong> Ongoing SEO and ranking services are available separately.</p>
 
                   {/* 9. TECHNOLOGY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. TECHNOLOGY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The landing page technology will be selected according to project requirements and may include HTML5, CSS3, JavaScript, React.js, Next.js, PHP, WordPress or another suitable technology.
                   </p>
 
                   {/* 10. TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2571,19 +2571,19 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Requirement Gathering &amp; Planning</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Content &amp; Page Structure</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>UI/UX Design</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1–2 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Landing Page Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1–2 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Form &amp; Integration Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Testing &amp; Deployment</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Requirement Gathering &amp; Planning</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content &amp; Page Structure</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UI/UX Design</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–2 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–2 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Form &amp; Integration Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testing &amp; Deployment</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 13.5, color: '#334155', margin: '0 0 6px 0' }}><strong>Estimated Delivery:</strong> 3–7 Working Days.</p>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>Timeline starts after advance payment and receipt of all required content, images and campaign information.</p>
 
                   {/* 11. HOSTING & SUPPORT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. HOSTING &amp; SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2594,68 +2594,68 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hosting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Year*</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>SSL</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical Support</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Package</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Bug Fixes</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>30 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Where Applicable</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hosting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Year*</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical Support</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Package</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bug Fixes</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>30 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Where Applicable</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package.</p>
 
                   {/* 12. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'portfolio_website' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to design and develop a professional, responsive and modern <strong>showcase website</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The website will be customized according to the client's business and can be used to showcase products, services, portfolio/projects, achievements, testimonials, gallery and business information.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build a professional digital presence focused on <strong>brand presentation, product/service showcasing and lead generation.</strong>
                   </div>
 
                   {/* 2. KEY FEATURES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. KEY FEATURES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Professional UI/UX Design</li>
-                    <li>Fully Responsive Website</li>
-                    <li>Mobile, Tablet &amp; Desktop Optimization</li>
-                    <li>Product Showcase</li>
-                    <li>Service Showcase</li>
-                    <li>Portfolio / Project Showcase</li>
-                    <li>Product &amp; Service Detail Pages</li>
-                    <li>Product Categories, where required</li>
-                    <li>Contact / Enquiry Forms</li>
-                    <li>Product &amp; Service Enquiry</li>
-                    <li>WhatsApp Integration</li>
-                    <li>Click-to-Call</li>
-                    <li>Google Maps</li>
-                    <li>Social Media Integration</li>
-                    <li>Testimonials &amp; Gallery</li>
-                    <li>Basic Blog Section</li>
-                    <li>Basic SEO Setup</li>
-                    <li>Google Analytics &amp; Search Console</li>
-                    <li>SSL &amp; Basic Security</li>
-                    <li>Basic Speed Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional UI/UX Design</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Fully Responsive Website</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile, Tablet &amp; Desktop Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Showcase</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service Showcase</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Portfolio / Project Showcase</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product &amp; Service Detail Pages</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Categories, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact / Enquiry Forms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product &amp; Service Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Click-to-Call</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Maps</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testimonials &amp; Gallery</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Blog Section</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic SEO Setup</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics &amp; Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL &amp; Basic Security</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Speed Optimization</li>
                   </ul>
 
                   {/* 3. WEBSITE STRUCTURE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. WEBSITE STRUCTURE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The final website structure will be customized according to the client's requirements.
                   </p>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -2666,129 +2666,129 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Home</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Brand introduction, key services/products and primary call-to-actions</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>About</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Company, founder, professional or brand information</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Services</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Service categories and detailed service information</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Products</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Product categories and catalogue-style showcase</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Portfolio / Projects</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Completed projects, previous work and case studies</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Testimonials</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Customer reviews and feedback</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Gallery</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Business, product, project and work images</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Blog / Insights</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Articles, updates and SEO content, if required</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>FAQ</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Frequently asked questions, if required</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Contact</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Contact information, enquiry form, map and communication options</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Home</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand introduction, key services/products and primary call-to-actions</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>About</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Company, founder, professional or brand information</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service categories and detailed service information</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Products</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product categories and catalogue-style showcase</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Portfolio / Projects</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Completed projects, previous work and case studies</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testimonials</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer reviews and feedback</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Gallery</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business, product, project and work images</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Blog / Insights</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Articles, updates and SEO content, if required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>FAQ</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Frequently asked questions, if required</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact information, enquiry form, map and communication options</td></tr>
                     </tbody>
                   </table>
 
                   {/* 4. PRODUCT SHOWCASE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. PRODUCT SHOWCASE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     For product-based businesses, the website can display:
                   </p>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Product Categories</li>
-                    <li>Product Images</li>
-                    <li>Product Description</li>
-                    <li>Features &amp; Specifications</li>
-                    <li>Applications</li>
-                    <li>Product Enquiry</li>
-                    <li>Request a Quote</li>
-                    <li>WhatsApp Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Categories</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Images</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Description</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features &amp; Specifications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Applications</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Request a Quote</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Enquiry</li>
                   </ul>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> This is a product showcase/catalogue, not an e-commerce store. Online payment, cart, checkout and order management are separate requirements.
                   </div>
 
                   {/* 5. SERVICE SHOWCASE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. SERVICE SHOWCASE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     For service-based businesses, the website can display:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Service Categories</li>
-                    <li>Service Details</li>
-                    <li>Features &amp; Benefits</li>
-                    <li>Process / Workflow</li>
-                    <li>Related Projects</li>
-                    <li>Service Enquiry</li>
-                    <li>WhatsApp / Call CTA</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service Categories</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features &amp; Benefits</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Process / Workflow</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Related Projects</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp / Call CTA</li>
                   </ul>
 
                   {/* 6. PORTFOLIO / PROJECT SHOWCASE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. PORTFOLIO / PROJECT SHOWCASE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The website can showcase:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Completed Projects</li>
-                    <li>Previous Work</li>
-                    <li>Case Studies</li>
-                    <li>Project Images</li>
-                    <li>Project Details</li>
-                    <li>Client / Location Information</li>
-                    <li>Related Services or Products</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Completed Projects</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Previous Work</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Case Studies</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Project Images</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Project Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Client / Location Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Related Services or Products</li>
                   </ul>
 
                   {/* 7. ADMIN & CONTENT MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. ADMIN &amp; CONTENT MANAGEMENT
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Where applicable, the website will provide admin access to manage:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Products &amp; Product Categories</li>
-                    <li>Services</li>
-                    <li>Portfolio / Projects</li>
-                    <li>Testimonials</li>
-                    <li>Gallery</li>
-                    <li>Blog</li>
-                    <li>Enquiries</li>
-                    <li>Website Content</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Products &amp; Product Categories</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Portfolio / Projects</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testimonials</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Gallery</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Blog</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Enquiries</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Content</li>
                   </ul>
 
                   {/* 8. LEAD GENERATION & COMMUNICATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. LEAD GENERATION &amp; COMMUNICATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Contact Enquiry Forms</li>
-                    <li>Product Enquiry</li>
-                    <li>Service Enquiry</li>
-                    <li>Request a Quote</li>
-                    <li>WhatsApp Enquiry Button</li>
-                    <li>Click-to-Call</li>
-                    <li>Email Enquiry</li>
-                    <li>Social Media Links</li>
-                    <li>Google Maps</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Contact Enquiry Forms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Request a Quote</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Enquiry Button</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Click-to-Call</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Email Enquiry</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Links</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Maps</li>
                   </ul>
 
                   {/* 9. SEO & PERFORMANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. SEO &amp; PERFORMANCE
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>SEO-Friendly URLs</li>
-                    <li>Meta Titles &amp; Descriptions</li>
-                    <li>Heading Structure</li>
-                    <li>Image ALT Tags</li>
-                    <li>XML Sitemap</li>
-                    <li>Robots.txt</li>
-                    <li>Google Analytics</li>
-                    <li>Google Search Console</li>
-                    <li>Mobile Optimization</li>
-                    <li>Basic Speed Optimization</li>
-                    <li>SSL Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO-Friendly URLs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Titles &amp; Descriptions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Heading Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Image ALT Tags</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>XML Sitemap</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Robots.txt</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Speed Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL Configuration</li>
                   </ul>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}><strong>Note:</strong> Ongoing SEO and ranking services are available separately.</p>
 
                   {/* 10. TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2799,20 +2799,20 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Requirement Gathering &amp; Planning</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Sitemap &amp; Content Structure</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>UI/UX Design</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1–2 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Website Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>2–4 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Product / Service / Portfolio Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Testing &amp; Quality Assurance</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Final Corrections &amp; Deployment</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Requirement Gathering &amp; Planning</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sitemap &amp; Content Structure</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UI/UX Design</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1–2 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2–4 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Service / Portfolio Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testing &amp; Quality Assurance</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Final Corrections &amp; Deployment</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Day</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 13.5, color: '#334155', margin: '0 0 6px 0' }}><strong>Estimated Delivery:</strong> 5–10 Working Days.</p>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>Timeline starts after advance payment and receipt of all required content/materials.</p>
 
                   {/* 11. HOSTING & SUPPORT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. HOSTING &amp; SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2823,58 +2823,58 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hosting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>1 Year*</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>SSL</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical Support</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As per Package</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Bug Fixes</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>30 Days</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Admin Handover</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Basic Training</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hosting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1 Year*</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SSL</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical Support</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As per Package</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bug Fixes</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>30 Days</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Admin Handover</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Basic Training</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Included</td></tr>
                     </tbody>
                   </table>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package.</p>
 
                   {/* 12. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'facebook_instagram_ads' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to manage and optimize <strong>Facebook &amp; Instagram advertising campaigns</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The service is designed to help businesses promote their products, services, offers or brand through paid social advertising, with a focus on relevant audience targeting, lead generation, campaign optimization and measurable performance.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Create and manage targeted Facebook &amp; Instagram advertising campaigns focused on <strong>reach, engagement, leads, enquiries, conversions or sales</strong> according to the approved campaign objective.
                   </div>
 
                   {/* 2. CAMPAIGN MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. CAMPAIGN MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Campaign Planning</li>
-                    <li>Campaign Objective Selection</li>
-                    <li>Audience Research</li>
-                    <li>Audience Targeting</li>
-                    <li>Campaign Structure</li>
-                    <li>Ad Set Configuration</li>
-                    <li>Ad Creation / Setup</li>
-                    <li>Placement Selection</li>
-                    <li>Budget Allocation</li>
-                    <li>Campaign Launch</li>
-                    <li>Performance Monitoring</li>
-                    <li>Campaign Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Planning</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Objective Selection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Set Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Creation / Setup</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Placement Selection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Budget Allocation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Launch</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Optimization</li>
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2886,143 +2886,143 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Posts</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>15 per month</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>High-quality images/videos with engaging captions</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Reels</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>5 per month</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Short-form video content (15–30 seconds)</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Stories</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>3–5 per week</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Behind-the-scenes, highlights, offers, updates and audience-focused content</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Engagement</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Daily</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Responding to comments and DMs</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hashtag Strategy</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimized</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Industry-relevant hashtags designed to support maximum reach</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Posts</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>15 per month</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>High-quality images/videos with engaging captions</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reels</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>5 per month</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Short-form video content (15–30 seconds)</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Stories</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3–5 per week</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Behind-the-scenes, highlights, offers, updates and audience-focused content</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Engagement</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Daily</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Responding to comments and DMs</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hashtag Strategy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimized</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Industry-relevant hashtags designed to support maximum reach</td></tr>
                     </tbody>
                   </table>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> These monthly social media deliverables cover organic content and engagement. Paid advertising spend and campaign management are handled separately according to the approved scope.
                   </div>
 
                   {/* 4. FACEBOOK & INSTAGRAM AD FORMATS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. FACEBOOK &amp; INSTAGRAM AD FORMATS
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Depending on the campaign objective, suitable ad formats may include:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Image Ads</li>
-                    <li>Carousel Ads</li>
-                    <li>Video Ads</li>
-                    <li>Reels Ads</li>
-                    <li>Story Ads</li>
-                    <li>Lead Ads</li>
-                    <li>Traffic Ads</li>
-                    <li>Engagement Ads</li>
-                    <li>Conversion / Sales Campaigns</li>
-                    <li>Remarketing Campaigns, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Image Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Carousel Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reels Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Story Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Traffic Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Engagement Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion / Sales Campaigns</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remarketing Campaigns, where applicable</li>
                   </ul>
 
                   {/* 5. TARGETING & AUDIENCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. TARGETING &amp; AUDIENCE
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Location-Based Targeting</li>
-                    <li>Age &amp; Gender Targeting</li>
-                    <li>Interest-Based Targeting</li>
-                    <li>Behavior-Based Targeting</li>
-                    <li>Custom Audiences, where available</li>
-                    <li>Lookalike Audiences, where available</li>
-                    <li>Website Visitors / Remarketing Audiences, where applicable</li>
-                    <li>Customer / Lead-Based Audiences, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location-Based Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Age &amp; Gender Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Interest-Based Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Behavior-Based Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Audiences, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lookalike Audiences, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Visitors / Remarketing Audiences, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer / Lead-Based Audiences, where applicable</li>
                   </ul>
 
                   {/* 6. CREATIVE & AD COPY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CREATIVE &amp; AD COPY
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Ad creatives and copy can be developed according to the approved campaign strategy.
                   </p>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Ad Headline</li>
-                    <li>Primary Ad Copy</li>
-                    <li>Call-to-Action</li>
-                    <li>Static Ad Creatives</li>
-                    <li>Carousel Creative</li>
-                    <li>Short-Form Video / Reel Creative, where included</li>
-                    <li>Offer / Promotional Creative</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Headline</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Primary Ad Copy</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call-to-Action</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Static Ad Creatives</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Carousel Creative</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Short-Form Video / Reel Creative, where included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Promotional Creative</li>
                   </ul>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>
                     The exact number of creatives, videos, revisions and content deliverables will be defined in the final quotation.
                   </p>
 
                   {/* 7. LEAD GENERATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. LEAD GENERATION
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Lead-generation campaigns can be configured using suitable conversion paths.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Facebook / Instagram Lead Forms</li>
-                    <li>Website Lead Forms</li>
-                    <li>WhatsApp Enquiries</li>
-                    <li>Call Enquiries</li>
-                    <li>Landing Page Campaigns</li>
-                    <li>Request-a-Quote Campaigns</li>
-                    <li>Consultation / Appointment Leads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Lead Forms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Lead Forms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Enquiries</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call Enquiries</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Campaigns</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Request-a-Quote Campaigns</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Consultation / Appointment Leads</li>
                   </ul>
 
                   {/* 8. TRACKING & SETUP */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. TRACKING &amp; SETUP
                   </div>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Meta Business / Ads Account Setup Assistance</li>
-                    <li>Facebook Page &amp; Instagram Account Connection</li>
-                    <li>Meta Pixel Setup, where applicable</li>
-                    <li>Conversion Event Setup, where applicable</li>
-                    <li>Domain Verification, where applicable</li>
-                    <li>Campaign Tracking</li>
-                    <li>UTM Tracking, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Business / Ads Account Setup Assistance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook Page &amp; Instagram Account Connection</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Pixel Setup, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Event Setup, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Domain Verification, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UTM Tracking, where required</li>
                   </ul>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Availability of tracking features depends on the client's website, Meta account configuration, permissions and applicable platform requirements.
                   </div>
 
                   {/* 9. CAMPAIGN OPTIMIZATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. CAMPAIGN OPTIMIZATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Performance Monitoring</li>
-                    <li>Audience Optimization</li>
-                    <li>Budget Optimization</li>
-                    <li>Creative Performance Review</li>
-                    <li>Ad Set Optimization</li>
-                    <li>Underperforming Ad Management</li>
-                    <li>Testing of Approved Variations</li>
-                    <li>Scaling of Suitable Campaigns, where appropriate</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Budget Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Creative Performance Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Set Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Underperforming Ad Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Testing of Approved Variations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Scaling of Suitable Campaigns, where appropriate</li>
                   </ul>
 
                   {/* 10. REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. REPORTING
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Performance reporting can include the following metrics, depending on the campaign objective:
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Reach</li>
-                    <li>Impressions</li>
-                    <li>Clicks</li>
-                    <li>CTR</li>
-                    <li>Leads</li>
-                    <li>Cost Per Lead</li>
-                    <li>Engagement</li>
-                    <li>Conversions</li>
-                    <li>Ad Spend</li>
-                    <li>Campaign Performance Summary</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reach</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Impressions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Clicks</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CTR</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Leads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cost Per Lead</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Engagement</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Spend</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Performance Summary</li>
                   </ul>
 
                   {/* 11. CAMPAIGN MANAGEMENT PROCESS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. CAMPAIGN MANAGEMENT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3033,71 +3033,71 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1. Requirement Analysis</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Understand business, offer, target audience and campaign objective</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2. Strategy</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Define audience, campaign structure, messaging and conversion path</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3. Creative Preparation</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Prepare approved ad creatives and copy</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>4. Campaign Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Configure campaigns, audiences, placements and budget</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>5. Launch</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Launch approved campaigns</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>6. Monitoring</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monitor campaign performance and key metrics</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>7. Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize targeting, creatives, budget and campaign structure</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>8. Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Provide performance summary according to the agreed reporting cycle</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1. Requirement Analysis</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Understand business, offer, target audience and campaign objective</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2. Strategy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Define audience, campaign structure, messaging and conversion path</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3. Creative Preparation</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Prepare approved ad creatives and copy</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>4. Campaign Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Configure campaigns, audiences, placements and budget</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>5. Launch</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Launch approved campaigns</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>6. Monitoring</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monitor campaign performance and key metrics</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>7. Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize targeting, creatives, budget and campaign structure</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>8. Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Provide performance summary according to the agreed reporting cycle</td></tr>
                     </tbody>
                   </table>
 
                   {/* 12. CAMPAIGN DURATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. CAMPAIGN DURATION
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Campaign duration will be based on the approved package, advertising strategy and business requirements.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Recommended Approach:</strong> Allow sufficient campaign time and budget for meaningful testing, optimization and performance evaluation. Results vary based on industry, offer, audience, creative quality, competition, landing page experience and advertising budget.
                   </div>
 
                   {/* 13. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'google_ads' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to manage and optimize <strong>Google Ads campaigns</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The service is designed to help businesses reach users actively searching for relevant products or services through paid search and other suitable Google advertising channels, with a focus on qualified traffic, enquiries, leads, conversions and measurable performance.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build and manage targeted Google Ads campaigns focused on <strong>qualified traffic, leads, enquiries, conversions or sales</strong> according to the approved campaign objective.
                   </div>
 
                   {/* 2. GOOGLE ADS CAMPAIGN MANAGEMENT */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. GOOGLE ADS CAMPAIGN MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Campaign Planning &amp; Strategy</li>
-                    <li>Keyword Research</li>
-                    <li>Search Intent Analysis</li>
-                    <li>Campaign Structure</li>
-                    <li>Ad Group Planning</li>
-                    <li>Ad Copy Creation / Setup</li>
-                    <li>Keyword Match-Type Configuration</li>
-                    <li>Negative Keyword Management</li>
-                    <li>Location Targeting</li>
-                    <li>Budget Allocation</li>
-                    <li>Campaign Launch</li>
-                    <li>Performance Monitoring</li>
-                    <li>Campaign Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Planning &amp; Strategy</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Intent Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Group Planning</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Copy Creation / Setup</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Match-Type Configuration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Negative Keyword Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Budget Allocation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Launch</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Optimization</li>
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -3109,145 +3109,145 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Campaign Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monitoring, optimization and management of approved Google Ads campaigns</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Keyword Research</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Research and refinement of relevant search terms and opportunities</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Ad Copy</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Search ad headlines and descriptions based on approved campaign strategy</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Negative Keywords</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ongoing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Identify and add irrelevant search terms to improve traffic quality</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ongoing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Budget, bids, keywords, ads and targeting optimization</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Performance summary with key campaign metrics and observations</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monitoring, optimization and management of approved Google Ads campaigns</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Research and refinement of relevant search terms and opportunities</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Copy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search ad headlines and descriptions based on approved campaign strategy</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Negative Keywords</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Identify and add irrelevant search terms to improve traffic quality</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Budget, bids, keywords, ads and targeting optimization</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary with key campaign metrics and observations</td></tr>
                     </tbody>
                   </table>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> The exact number of campaigns, ad groups, keywords, ads and landing pages will depend on the approved scope and advertising budget.
                   </div>
 
                   {/* 4. GOOGLE ADS CAMPAIGN TYPES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. GOOGLE ADS CAMPAIGN TYPES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Google Search Ads</li>
-                    <li>Display Ads</li>
-                    <li>Remarketing Campaigns</li>
-                    <li>Performance Max Campaigns</li>
-                    <li>Call Campaigns, where available</li>
-                    <li>Shopping Campaigns, where applicable</li>
-                    <li>YouTube Advertising, where specifically included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Display Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remarketing Campaigns</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance Max Campaigns</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call Campaigns, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shopping Campaigns, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>YouTube Advertising, where specifically included</li>
                   </ul>
 
                   {/* 5. KEYWORD & SEARCH STRATEGY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. KEYWORD &amp; SEARCH STRATEGY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Keyword Research</li>
-                    <li>Commercial Intent Analysis</li>
-                    <li>Search Intent Mapping</li>
-                    <li>Keyword Grouping</li>
-                    <li>Match-Type Strategy</li>
-                    <li>Long-Tail Keyword Research</li>
-                    <li>Negative Keyword Research</li>
-                    <li>Search Terms Review</li>
-                    <li>Keyword Performance Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Commercial Intent Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Intent Mapping</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Grouping</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Match-Type Strategy</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Long-Tail Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Negative Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Terms Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Performance Optimization</li>
                   </ul>
 
                   {/* 6. AD COPY & CREATIVE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. AD COPY &amp; CREATIVE
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Search Ad Headlines</li>
-                    <li>Search Ad Descriptions</li>
-                    <li>Call-to-Action Messaging</li>
-                    <li>Offer / Promotional Messaging</li>
-                    <li>Display Creative Coordination, where applicable</li>
-                    <li>Ad Extensions / Assets, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Ad Headlines</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Ad Descriptions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call-to-Action Messaging</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Promotional Messaging</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Display Creative Coordination, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Extensions / Assets, where applicable</li>
                   </ul>
 
                   {/* 7. TARGETING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. TARGETING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Location Targeting</li>
-                    <li>Language Targeting</li>
-                    <li>Audience Signals, where applicable</li>
-                    <li>Device Targeting / Analysis</li>
-                    <li>Schedule / Time-Based Optimization</li>
-                    <li>Search Intent Targeting</li>
-                    <li>Remarketing Audiences, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Language Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Signals, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Device Targeting / Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Schedule / Time-Based Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Intent Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remarketing Audiences, where applicable</li>
                   </ul>
 
                   {/* 8. CONVERSION TRACKING & SETUP */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. CONVERSION TRACKING &amp; SETUP
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Google Ads Account Setup Assistance</li>
-                    <li>Google Analytics Integration, where applicable</li>
-                    <li>Conversion Tracking Setup</li>
-                    <li>Lead Form Tracking</li>
-                    <li>Phone Call Tracking, where applicable</li>
-                    <li>Website Conversion Tracking</li>
-                    <li>Google Tag Manager Setup, where applicable</li>
-                    <li>UTM Tracking, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Account Setup Assistance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics Integration, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Tracking Setup</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Form Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Phone Call Tracking, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Conversion Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Tag Manager Setup, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UTM Tracking, where required</li>
                   </ul>
 
                   {/* 9. LANDING PAGE & CONVERSION EXPERIENCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. LANDING PAGE &amp; CONVERSION EXPERIENCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Google Ads performance depends significantly on the quality and relevance of the landing page. Campaigns can be directed to an existing website, dedicated landing page or separately developed conversion page.
                   </p>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Keyword-to-Landing-Page Relevance</li>
-                    <li>Clear Call-to-Action</li>
-                    <li>Lead Form Optimization</li>
-                    <li>Mobile-Friendly Experience</li>
-                    <li>Page Speed Considerations</li>
-                    <li>Conversion-Focused Content Recommendations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword-to-Landing-Page Relevance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Clear Call-to-Action</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Form Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile-Friendly Experience</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Page Speed Considerations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion-Focused Content Recommendations</li>
                   </ul>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>
                     Landing page design/development is available separately unless specifically included in the quotation.
                   </p>
 
                   {/* 10. CAMPAIGN OPTIMIZATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. CAMPAIGN OPTIMIZATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Keyword Optimization</li>
-                    <li>Negative Keyword Updates</li>
-                    <li>Bid / Budget Optimization</li>
-                    <li>Ad Performance Review</li>
-                    <li>Search Terms Analysis</li>
-                    <li>Location Optimization</li>
-                    <li>Device Performance Analysis</li>
-                    <li>Audience Performance Analysis</li>
-                    <li>Conversion Performance Review</li>
-                    <li>Underperforming Campaign / Ad Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Negative Keyword Updates</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bid / Budget Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Performance Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Terms Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Device Performance Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Performance Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Performance Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Underperforming Campaign / Ad Management</li>
                   </ul>
 
                   {/* 11. REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Impressions</li>
-                    <li>Clicks</li>
-                    <li>CTR</li>
-                    <li>Average CPC</li>
-                    <li>Conversions</li>
-                    <li>Cost Per Conversion / Lead</li>
-                    <li>Conversion Rate</li>
-                    <li>Ad Spend</li>
-                    <li>Search Terms / Keyword Performance</li>
-                    <li>Campaign Performance Summary</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Impressions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Clicks</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CTR</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Average CPC</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cost Per Conversion / Lead</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Rate</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Spend</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Terms / Keyword Performance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Performance Summary</li>
                   </ul>
 
                   {/* 12. CAMPAIGN MANAGEMENT PROCESS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. CAMPAIGN MANAGEMENT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3258,52 +3258,52 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1. Requirement Analysis</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Understand business, services/products, target market and campaign objective</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2. Keyword Research</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Research relevant keywords, search intent and competition</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3. Campaign Planning</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Define campaign, ad group, targeting and budget structure</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>4. Ad Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Create approved ads, assets, keywords and targeting</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>5. Tracking</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Configure approved conversion and analytics tracking</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>6. Launch</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Launch approved campaigns</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>7. Monitoring</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monitor performance and key metrics</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>8. Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize keywords, ads, bids, budget and targeting</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>9. Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Provide performance summary according to the agreed reporting cycle</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1. Requirement Analysis</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Understand business, services/products, target market and campaign objective</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2. Keyword Research</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Research relevant keywords, search intent and competition</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3. Campaign Planning</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Define campaign, ad group, targeting and budget structure</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>4. Ad Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Create approved ads, assets, keywords and targeting</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>5. Tracking</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Configure approved conversion and analytics tracking</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>6. Launch</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Launch approved campaigns</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>7. Monitoring</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monitor performance and key metrics</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>8. Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize keywords, ads, bids, budget and targeting</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>9. Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Provide performance summary according to the agreed reporting cycle</td></tr>
                     </tbody>
                   </table>
 
                   {/* 13. CAMPAIGN DURATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. CAMPAIGN DURATION
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Campaign duration will be based on the approved package, advertising strategy and business requirements.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Recommended Approach:</strong> Allow sufficient campaign time and budget for meaningful testing, optimization and performance evaluation. Results vary based on industry, competition, search demand, offer quality, landing page experience and advertising budget.
                   </div>
 
                   {/* 14. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'multi_platform_ads' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes to plan, manage and optimize <strong>multi-platform paid advertising campaigns</strong> for <strong>{displayClientHeading || '[Client / Company Name]'}</strong>.
                   </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The campaign strategy will use the most relevant advertising platforms according to the client's business objectives, target audience, industry, geography and approved advertising budget.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build an integrated paid advertising strategy focused on <strong>qualified traffic, leads, enquiries, conversions, sales or brand awareness</strong>.
                   </div>
 
                   {/* 2. ADVERTISING PLATFORMS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. ADVERTISING PLATFORMS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3314,15 +3314,15 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Facebook + Instagram</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Meta Ads, Lead Generation, Engagement, Traffic, Conversion &amp; Remarketing</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Google</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Search Ads, Display Ads, Performance Max, Remarketing &amp; Conversion Campaigns</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>LinkedIn</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>B2B Lead Generation, Sponsored Content, Website Traffic &amp; Professional Audience Targeting</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Other Platforms</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advertising campaigns on additional platforms as required by the business</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook + Instagram</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Ads, Lead Generation, Engagement, Traffic, Conversion &amp; Remarketing</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Ads, Display Ads, Performance Max, Remarketing &amp; Conversion Campaigns</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>B2B Lead Generation, Sponsored Content, Website Traffic &amp; Professional Audience Targeting</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other Platforms</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising campaigns on additional platforms as required by the business</td></tr>
                     </tbody>
                   </table>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <p style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a', margin: '0 0 8px 0' }}>Social Media Content</p>
@@ -3335,11 +3335,11 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Posts</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>15 per month</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>High-quality images/videos with engaging captions</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Reels</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>5 per month</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Short-form video content (15–30 seconds)</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Stories</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>3–5 per week</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Behind-the-scenes, class highlights, student spotlights</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Engagement</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Daily</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Responding to comments and DMs</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Hashtag Strategy</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimized</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Industry-relevant hashtags for maximum reach</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Posts</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>15 per month</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>High-quality images/videos with engaging captions</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reels</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>5 per month</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Short-form video content (15–30 seconds)</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Stories</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3–5 per week</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Behind-the-scenes, class highlights, student spotlights</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Engagement</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Daily</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Responding to comments and DMs</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hashtag Strategy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimized</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Industry-relevant hashtags for maximum reach</td></tr>
                     </tbody>
                   </table>
 
@@ -3353,141 +3353,141 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Campaign Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Management and optimization of approved campaigns across selected platforms</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Audience Research</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Audience, market and targeting research based on campaign objectives</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Campaign Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Campaigns, ad sets/ad groups, targeting, budgets and placements</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Ad Copy</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Platform-specific headlines, descriptions and calls-to-action</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Creative Coordination</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ad creative planning and coordination according to the approved scope</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ongoing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Budget, audience, keyword, creative and campaign optimization</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Performance summary with key metrics and recommendations</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Management and optimization of approved campaigns across selected platforms</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Research</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience, market and targeting research based on campaign objectives</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaigns, ad sets/ad groups, targeting, budgets and placements</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Copy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Platform-specific headlines, descriptions and calls-to-action</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Creative Coordination</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad creative planning and coordination according to the approved scope</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Budget, audience, keyword, creative and campaign optimization</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary with key metrics and recommendations</td></tr>
                     </tbody>
                   </table>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> The exact number of campaigns, ad sets/ad groups, creatives, keywords, audiences and platforms will depend on the approved scope and advertising budget.
                   </div>
 
                   {/* 4. CAMPAIGN OBJECTIVES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. CAMPAIGN OBJECTIVES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Lead Generation</li>
-                    <li>Website Traffic</li>
-                    <li>Conversions</li>
-                    <li>Online Sales</li>
-                    <li>Brand Awareness</li>
-                    <li>Engagement</li>
-                    <li>App Promotion, where applicable</li>
-                    <li>Remarketing</li>
-                    <li>Enquiry Generation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Generation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Traffic</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Online Sales</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand Awareness</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Engagement</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>App Promotion, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remarketing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Enquiry Generation</li>
                   </ul>
 
                   {/* 5. AUDIENCE & TARGETING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. AUDIENCE &amp; TARGETING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Location-Based Targeting</li>
-                    <li>Age &amp; Demographic Targeting</li>
-                    <li>Interest-Based Targeting</li>
-                    <li>Behavior-Based Targeting</li>
-                    <li>Keyword / Search Intent Targeting</li>
-                    <li>Professional / Industry Targeting</li>
-                    <li>Custom Audiences, where available</li>
-                    <li>Lookalike Audiences, where available</li>
-                    <li>Website Visitor Audiences</li>
-                    <li>Remarketing Audiences</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location-Based Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Age &amp; Demographic Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Interest-Based Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Behavior-Based Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword / Search Intent Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional / Industry Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Audiences, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lookalike Audiences, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Visitor Audiences</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remarketing Audiences</li>
                   </ul>
 
                   {/* 6. CREATIVE & AD COPY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CREATIVE &amp; AD COPY
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Static Image Ads</li>
-                    <li>Carousel Ads</li>
-                    <li>Video Ads</li>
-                    <li>Reels / Short-Form Ads</li>
-                    <li>Story Ads</li>
-                    <li>Search Ad Copy</li>
-                    <li>Sponsored Content</li>
-                    <li>Headlines &amp; Descriptions</li>
-                    <li>Call-to-Action Messaging</li>
-                    <li>Offer / Promotional Messaging</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Static Image Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Carousel Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reels / Short-Form Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Story Ads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Ad Copy</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Sponsored Content</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Headlines &amp; Descriptions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call-to-Action Messaging</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Promotional Messaging</li>
                   </ul>
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>
                     The exact number of creatives, videos, revisions and content deliverables will be finalized in the quotation.
                   </p>
 
                   {/* 7. TRACKING & CONVERSION SETUP */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. TRACKING &amp; CONVERSION SETUP
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Meta Pixel / Conversion Tracking, where applicable</li>
-                    <li>Google Ads Conversion Tracking</li>
-                    <li>Google Analytics Integration</li>
-                    <li>Google Tag Manager, where applicable</li>
-                    <li>LinkedIn Insight Tag, where applicable</li>
-                    <li>Lead Form Tracking</li>
-                    <li>Website Conversion Tracking</li>
-                    <li>Phone Call Tracking, where applicable</li>
-                    <li>UTM Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Pixel / Conversion Tracking, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Conversion Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Tag Manager, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Insight Tag, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Form Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Conversion Tracking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Phone Call Tracking, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UTM Tracking</li>
                   </ul>
 
                   {/* 8. CAMPAIGN OPTIMIZATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. CAMPAIGN OPTIMIZATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Budget Optimization</li>
-                    <li>Audience Optimization</li>
-                    <li>Keyword Optimization</li>
-                    <li>Creative Performance Analysis</li>
-                    <li>Ad Performance Review</li>
-                    <li>Search Terms Analysis</li>
-                    <li>Placement Optimization</li>
-                    <li>Location Optimization</li>
-                    <li>Device Performance Analysis</li>
-                    <li>Conversion Performance Review</li>
-                    <li>Underperforming Campaign Management</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Budget Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Audience Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Creative Performance Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ad Performance Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Terms Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Placement Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Device Performance Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Performance Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Underperforming Campaign Management</li>
                   </ul>
 
                   {/* 9. REMARKETING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. REMARKETING
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Remarketing campaigns can be implemented where suitable audiences and tracking data are available.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Website Visitor Remarketing</li>
-                    <li>Engaged Audience Remarketing</li>
-                    <li>Customer / Lead Remarketing</li>
-                    <li>Product / Service Remarketing, where applicable</li>
-                    <li>Cross-Platform Remarketing Strategy, where supported</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Visitor Remarketing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Engaged Audience Remarketing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Customer / Lead Remarketing</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Service Remarketing, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cross-Platform Remarketing Strategy, where supported</li>
                   </ul>
 
                   {/* 10. REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Reach</li>
-                    <li>Impressions</li>
-                    <li>Clicks</li>
-                    <li>CTR</li>
-                    <li>CPC</li>
-                    <li>Leads</li>
-                    <li>Cost Per Lead</li>
-                    <li>Conversions</li>
-                    <li>Conversion Rate</li>
-                    <li>Advertising Spend</li>
-                    <li>Campaign Performance Summary</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reach</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Impressions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Clicks</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CTR</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CPC</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Leads</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cost Per Lead</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Rate</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising Spend</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Performance Summary</li>
                   </ul>
 
                   {/* 11. CAMPAIGN MANAGEMENT PROCESS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. CAMPAIGN MANAGEMENT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3498,67 +3498,67 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>1. Requirement Analysis</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Understand business, offer, target audience and campaign objectives</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>2. Strategy</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Select suitable platforms, audiences, campaign types and conversion paths</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>3. Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Configure campaigns, targeting, budgets, tracking and creatives</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>4. Launch</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Launch approved campaigns across selected platforms</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>5. Monitoring</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monitor campaign performance and key metrics</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>6. Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize budgets, targeting, creatives and campaign structure</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>7. Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Provide performance summary and recommendations</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>1. Requirement Analysis</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Understand business, offer, target audience and campaign objectives</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>2. Strategy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Select suitable platforms, audiences, campaign types and conversion paths</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>3. Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Configure campaigns, targeting, budgets, tracking and creatives</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>4. Launch</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Launch approved campaigns across selected platforms</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>5. Monitoring</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monitor campaign performance and key metrics</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>6. Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize budgets, targeting, creatives and campaign structure</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>7. Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Provide performance summary and recommendations</td></tr>
                     </tbody>
                   </table>
 
                   {/* 12. CAMPAIGN DURATION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. CAMPAIGN DURATION
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Campaign duration will be based on the approved package, advertising strategy, campaign objective and business requirements.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Recommended Approach:</strong> Allow sufficient campaign time and budget for testing, optimization and performance evaluation. Results vary based on industry, competition, audience, offer quality, creative quality, landing page experience and advertising budget.
                   </div>
 
                   {/* 13. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'seo_local_lead_gen' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes a comprehensive <strong>SEO, Local SEO &amp; Lead Generation</strong> program for <strong>{displayClientHeading || '[Client / Company Name]'}</strong> to improve organic visibility, relevant traffic, local search presence, enquiries and long-term search performance.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build sustainable organic growth through technical SEO, keyword strategy, content optimization, local search optimization, authority building and conversion-focused lead generation.
                   </div>
 
                   {/* 2. SEO & GROWTH STRATEGY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. SEO &amp; GROWTH STRATEGY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Business &amp; Competitor Analysis</li>
-                    <li>Keyword Research</li>
-                    <li>Search Intent Analysis</li>
-                    <li>On-Page SEO</li>
-                    <li>Technical SEO</li>
-                    <li>Content Optimization</li>
-                    <li>Internal Linking</li>
-                    <li>Off-Page SEO / Authority Building</li>
-                    <li>Local SEO</li>
-                    <li>Commercial-Intent Keyword Targeting</li>
-                    <li>Conversion Optimization</li>
-                    <li>Performance Monitoring</li>
-                    <li>Monthly Reporting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business &amp; Competitor Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Intent Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>On-Page SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Internal Linking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Off-Page SEO / Authority Building</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Commercial-Intent Keyword Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly Reporting</li>
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -3570,193 +3570,193 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Keyword Research</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly / As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Identify relevant primary, secondary, long-tail and commercial-intent keywords.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>On-Page Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ongoing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize titles, descriptions, headings, content, URLs and internal links.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical SEO</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Review crawlability, indexing, site structure, speed and technical issues.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Content Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize existing pages and create/plan SEO content according to the approved scope.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Local SEO</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Improve local keyword targeting, location relevance, local pages and citations.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Off-Page SEO</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Relevant authority-building and link acquisition activities according to the approved strategy.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Lead Generation Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ongoing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Improve commercial pages, calls-to-action, enquiry opportunities and conversion paths.</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Performance summary, keyword movement, traffic, leads and recommendations.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly / As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Identify relevant primary, secondary, long-tail and commercial-intent keywords.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>On-Page Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize titles, descriptions, headings, content, URLs and internal links.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical SEO</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Review crawlability, indexing, site structure, speed and technical issues.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize existing pages and create/plan SEO content according to the approved scope.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local SEO</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Improve local keyword targeting, location relevance, local pages and citations.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Off-Page SEO</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Relevant authority-building and link acquisition activities according to the approved strategy.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Generation Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Improve commercial pages, calls-to-action, enquiry opportunities and conversion paths.</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary, keyword movement, traffic, leads and recommendations.</td></tr>
                     </tbody>
                   </table>
-                  <div style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Exact monthly quantities for keywords, pages, blogs, backlinks and other deliverables will be defined in the final quotation according to the selected package.
                   </div>
 
                   {/* 4. ON-PAGE SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. ON-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Meta Title Optimization</li>
-                    <li>Meta Description Optimization</li>
-                    <li>H1–H6 Heading Structure</li>
-                    <li>Keyword Placement</li>
-                    <li>Content Optimization</li>
-                    <li>Image ALT Text</li>
-                    <li>URL Optimization</li>
-                    <li>Internal Linking</li>
-                    <li>Schema Markup, where applicable</li>
-                    <li>Service / Product Page Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Title Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Description Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>H1–H6 Heading Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Placement</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Image ALT Text</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>URL Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Internal Linking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Schema Markup, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Product Page Optimization</li>
                   </ul>
 
                   {/* 5. TECHNICAL SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. TECHNICAL SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Website Crawl &amp; Indexing Review</li>
-                    <li>XML Sitemap</li>
-                    <li>Robots.txt Review</li>
-                    <li>Canonicalization</li>
-                    <li>404 / Redirect Review</li>
-                    <li>Mobile Optimization</li>
-                    <li>Page Speed Recommendations</li>
-                    <li>Core Web Vitals Review</li>
-                    <li>HTTPS / Security Review</li>
-                    <li>Search Console Monitoring</li>
-                    <li>Technical Error Identification</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Crawl &amp; Indexing Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>XML Sitemap</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Robots.txt Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Canonicalization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>404 / Redirect Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Page Speed Recommendations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Core Web Vitals Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>HTTPS / Security Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Console Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical Error Identification</li>
                   </ul>
 
                   {/* 6. CONTENT & KEYWORD GROWTH */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CONTENT &amp; KEYWORD GROWTH
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Primary &amp; Secondary Keyword Research</li>
-                    <li>Long-Tail Keyword Research</li>
-                    <li>Commercial-Intent Keywords</li>
-                    <li>Topic Clustering</li>
-                    <li>SEO Blog Planning</li>
-                    <li>Service / Product Page Optimization</li>
-                    <li>Local Search Content</li>
-                    <li>Competitor Content Gap Analysis</li>
-                    <li>Content Recommendations Based on Search Intent</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Primary &amp; Secondary Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Long-Tail Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Commercial-Intent Keywords</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Topic Clustering</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Blog Planning</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Product Page Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Search Content</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Competitor Content Gap Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Recommendations Based on Search Intent</li>
                   </ul>
 
                   {/* 7. LOCAL SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. LOCAL SEO
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The local SEO strategy is focused on increasing visibility for location-based searches and connecting the business with customers searching for relevant services in target cities, areas and service locations.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Location-Based Keyword Research</li>
-                    <li>City / Area Landing Pages</li>
-                    <li>Local Search Content Strategy</li>
-                    <li>Local Citation Strategy</li>
-                    <li>Local Directory Optimization</li>
-                    <li>NAP Consistency Review</li>
-                    <li>Local Competitor Analysis</li>
-                    <li>Local Ranking Monitoring</li>
-                    <li>Service Area Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Location-Based Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>City / Area Landing Pages</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Search Content Strategy</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Citation Strategy</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Directory Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>NAP Consistency Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Competitor Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Ranking Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service Area Optimization</li>
                   </ul>
 
                   {/* 8. OFF-PAGE SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. OFF-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Authority Building</li>
-                    <li>Relevant Backlink Opportunities</li>
-                    <li>Business / Industry Citations, where applicable</li>
-                    <li>Brand Mention Opportunities</li>
-                    <li>Competitor Backlink Analysis</li>
-                    <li>Relevant Directory / Industry Listings</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Authority Building</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Relevant Backlink Opportunities</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business / Industry Citations, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand Mention Opportunities</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Competitor Backlink Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Relevant Directory / Industry Listings</li>
                   </ul>
 
                   {/* 9. LEAD GENERATION & CONVERSION */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. LEAD GENERATION &amp; CONVERSION
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The SEO strategy can be connected directly with lead-generation objectives by prioritizing commercial-intent keywords, service pages, landing pages and measurable enquiry actions.
                   </p>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Commercial-Intent Keyword Targeting</li>
-                    <li>Service / Product Page Optimization</li>
-                    <li>Landing Page Recommendations</li>
-                    <li>Lead Form Optimization</li>
-                    <li>Call-to-Action Optimization</li>
-                    <li>WhatsApp / Call Enquiry Opportunities</li>
-                    <li>Quote / Consultation Enquiry Opportunities</li>
-                    <li>Conversion Tracking, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Commercial-Intent Keyword Targeting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Product Page Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Recommendations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Form Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Call-to-Action Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp / Call Enquiry Opportunities</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Quote / Consultation Enquiry Opportunities</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Tracking, where available</li>
                   </ul>
 
                   {/* 10. ANALYTICS & REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. ANALYTICS &amp; REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Google Search Console</li>
-                    <li>Google Analytics</li>
-                    <li>Keyword Rankings</li>
-                    <li>Organic Clicks &amp; Impressions</li>
-                    <li>Organic Traffic</li>
-                    <li>CTR</li>
-                    <li>Conversions / Leads, where tracking is available</li>
-                    <li>Local Search Performance, where applicable</li>
-                    <li>Monthly Recommendations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Rankings</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Organic Clicks &amp; Impressions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Organic Traffic</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CTR</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversions / Leads, where tracking is available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Search Performance, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly Recommendations</li>
                   </ul>
 
                   {/* 11. GROWTH APPROACH */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. GROWTH APPROACH
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The growth program combines technical SEO, content, local search visibility, authority development and conversion-focused optimization. Priority areas can be adjusted based on business goals, competition, search demand and monthly performance.
                   </p>
 
                   {/* 12. PROJECT TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. PROJECT TIMELINE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     SEO is a continuous growth activity. Initial technical and strategic work may be completed during the first month, followed by ongoing optimization, content development, local SEO and authority-building activities.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Estimated Approach:</strong> Final milestones and delivery timelines will be confirmed according to the selected package, website condition, number of pages, target locations and approved scope.
                   </div>
 
                   {/* 13. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'seo_growth_marketing' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes a structured <strong>SEO &amp; Growth Marketing</strong> program for <strong>{displayClientHeading || '[Client / Company Name]'}</strong> to improve organic visibility, relevant traffic, enquiries and long-term search performance.
                   </p>
-                  <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6 }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build sustainable organic growth through technical SEO, keyword strategy, content optimization, authority building and performance monitoring.
                   </div>
 
                   {/* 2. SEO STRATEGY */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. SEO STRATEGY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Business &amp; Competitor Analysis</li>
-                    <li>Keyword Research</li>
-                    <li>Search Intent Analysis</li>
-                    <li>On-Page SEO</li>
-                    <li>Technical SEO</li>
-                    <li>Content Optimization</li>
-                    <li>Internal Linking</li>
-                    <li>Off-Page SEO / Authority Building</li>
-                    <li>Performance Monitoring</li>
-                    <li>Monthly Reporting</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business &amp; Competitor Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Intent Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>On-Page SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Internal Linking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Off-Page SEO / Authority Building</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly Reporting</li>
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3768,107 +3768,107 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Keyword Research</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly / As Required</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Identify relevant keywords and search opportunities</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>On-Page Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Ongoing</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize titles, descriptions, headings, content, URLs and internal links</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Technical SEO</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Review crawlability, indexing, site structure, speed and technical issues</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Content Optimization</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Optimize existing pages and create/plan content according to the approved scope</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Off-Page SEO</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Relevant authority-building and link acquisition activities according to the approved strategy</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Monthly</td><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Performance summary, keyword movement, traffic and recommendations</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Research</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly / As Required</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Identify relevant keywords and search opportunities</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>On-Page Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize titles, descriptions, headings, content, URLs and internal links</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Technical SEO</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Review crawlability, indexing, site structure, speed and technical issues</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Optimization</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimize existing pages and create/plan content according to the approved scope</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Off-Page SEO</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Relevant authority-building and link acquisition activities according to the approved strategy</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary, keyword movement, traffic and recommendations</td></tr>
                     </tbody>
                   </table>
 
                   {/* 4. ON-PAGE SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. ON-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Meta Title Optimization</li>
-                    <li>Meta Description Optimization</li>
-                    <li>H1–H6 Heading Structure</li>
-                    <li>Keyword Placement</li>
-                    <li>Content Optimization</li>
-                    <li>Image ALT Text</li>
-                    <li>URL Optimization</li>
-                    <li>Internal Linking</li>
-                    <li>Schema Markup, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Title Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Meta Description Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>H1–H6 Heading Structure</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Placement</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Content Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Image ALT Text</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>URL Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Internal Linking</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Schema Markup, where applicable</li>
                   </ul>
 
                   {/* 5. TECHNICAL SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. TECHNICAL SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Website Crawl &amp; Indexing Review</li>
-                    <li>XML Sitemap</li>
-                    <li>Robots.txt Review</li>
-                    <li>Canonicalization</li>
-                    <li>404 / Redirect Review</li>
-                    <li>Mobile Optimization</li>
-                    <li>Page Speed Recommendations</li>
-                    <li>Core Web Vitals Review</li>
-                    <li>HTTPS / Security Review</li>
-                    <li>Search Console Monitoring</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Crawl &amp; Indexing Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>XML Sitemap</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Robots.txt Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Canonicalization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>404 / Redirect Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Page Speed Recommendations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Core Web Vitals Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>HTTPS / Security Review</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Search Console Monitoring</li>
                   </ul>
 
                   {/* 6. CONTENT & KEYWORD GROWTH */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CONTENT &amp; KEYWORD GROWTH
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Primary &amp; Secondary Keyword Research</li>
-                    <li>Long-Tail Keyword Research</li>
-                    <li>Topic Clustering</li>
-                    <li>SEO Blog Planning</li>
-                    <li>Service / Product Page Optimization</li>
-                    <li>Local Search Content, where applicable</li>
-                    <li>Competitor Content Gap Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Primary &amp; Secondary Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Long-Tail Keyword Research</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Topic Clustering</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Blog Planning</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Service / Product Page Optimization</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Local Search Content, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Competitor Content Gap Analysis</li>
                   </ul>
 
                   {/* 7. OFF-PAGE SEO */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. OFF-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Authority Building</li>
-                    <li>Relevant Backlink Opportunities</li>
-                    <li>Business / Industry Citations, where applicable</li>
-                    <li>Brand Mention Opportunities</li>
-                    <li>Competitor Backlink Analysis</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Authority Building</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Relevant Backlink Opportunities</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business / Industry Citations, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand Mention Opportunities</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Competitor Backlink Analysis</li>
                   </ul>
 
                   {/* 8. ANALYTICS & REPORTING */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. ANALYTICS &amp; REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Google Search Console</li>
-                    <li>Google Analytics</li>
-                    <li>Keyword Rankings</li>
-                    <li>Organic Clicks &amp; Impressions</li>
-                    <li>Organic Traffic</li>
-                    <li>CTR</li>
-                    <li>Conversions / Leads, where tracking is available</li>
-                    <li>Monthly Recommendations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Keyword Rankings</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Organic Clicks &amp; Impressions</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Organic Traffic</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CTR</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversions / Leads, where tracking is available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly Recommendations</li>
                   </ul>
 
                   {/* 9. GROWTH APPROACH */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. GROWTH APPROACH
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The growth program combines SEO with business-focused content, search visibility and conversion opportunities. Priority areas can be adjusted based on business goals, competition and monthly performance.
                   </p>
 
                   {/* 10. TIMELINE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. TIMELINE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     SEO is a continuous growth activity. Initial technical and strategic work may be completed during the first month, followed by ongoing optimization and content/authority development.
                   </p>
 
                   {/* 11. COMMERCIALS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. COMMERCIALS
                   </div>
                 </>
@@ -4425,7 +4425,7 @@ export default function ProposalCanvasModal({
               {templateType === 'custom_web_app' && (
                 <>
                   {/* 16. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4436,41 +4436,41 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Module</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional User Role</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Reporting Dashboard</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>ERP Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Payment Gateway Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SMS Gateway</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>AI Chatbot / AI Features</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Automation</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Mobile Application</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Cloud Infrastructure / DevOps</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Annual Maintenance Contract</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Module</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional User Role</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Reporting Dashboard</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>ERP Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS Gateway</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>AI Chatbot / AI Features</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Automation</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Application</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cloud Infrastructure / DevOps</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Annual Maintenance Contract</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 17. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Domain Registration/Renewal</li>
-                    <li>Third-Party Software / API Subscription Charges</li>
-                    <li>Payment Gateway Transaction Charges</li>
-                    <li>SMS / WhatsApp Usage Charges</li>
-                    <li>Cloud / Server Usage Charges beyond the approved package</li>
-                    <li>External Software Licensing Costs</li>
-                    <li>Mobile Application Development, unless included</li>
-                    <li>Major Features Added After Scope Approval</li>
-                    <li>Ongoing Maintenance, unless specifically quoted</li>
-                    <li>Features outside the approved technical scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Domain Registration/Renewal</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party Software / API Subscription Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway Transaction Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS / WhatsApp Usage Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cloud / Server Usage Charges beyond the approved package</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>External Software Licensing Costs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Application Development, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Major Features Added After Scope Approval</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing Maintenance, unless specifically quoted</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features outside the approved technical scope</li>
                   </ul>
 
                   {/* 18. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4480,17 +4480,17 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 19. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and technical scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% advance payment</li>
-                    <li>Submission of required business information, content and access credentials, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and technical scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Submission of required business information, content and access credentials, where applicable</li>
                   </ol>
                 </>
               )}
@@ -4499,7 +4499,7 @@ export default function ProposalCanvasModal({
               {templateType === 'ecommerce_website' && (
                 <>
                   {/* 16. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4510,47 +4510,47 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Pages</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Bulk Product Upload</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Product Filters</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Inventory Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Courier / Shipping API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>ERP Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>AI Chatbot</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Analytics</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Facebook / Instagram Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Product Photography</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Product Content Writing</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Pages</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Bulk Product Upload</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Product Filters</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Inventory Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Courier / Shipping API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>ERP Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>AI Chatbot</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Analytics</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Photography</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product Content Writing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 17. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Domain Registration/Renewal</li>
-                    <li>Paid Stock Images</li>
-                    <li>Professional Product Photography</li>
-                    <li>Video Production</li>
-                    <li>Payment Gateway Transaction Charges</li>
-                    <li>Courier / Shipping Charges</li>
-                    <li>Paid Third-Party Plugins/APIs</li>
-                    <li>WhatsApp API Charges</li>
-                    <li>SMS Gateway Charges</li>
-                    <li>Advanced ERP / CRM Integration</li>
-                    <li>Ongoing SEO</li>
-                    <li>Advertising Budget</li>
-                    <li>Features outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Domain Registration/Renewal</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Stock Images</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Product Photography</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video Production</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway Transaction Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Courier / Shipping Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Third-Party Plugins/APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS Gateway Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced ERP / CRM Integration</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising Budget</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features outside the approved scope</li>
                   </ul>
 
                   {/* 18. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4561,17 +4561,17 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 19. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and project scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the applicable advance payment</li>
-                    <li>Submission of required content, product information and branding materials</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and project scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the applicable advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Submission of required content, product information and branding materials</li>
                   </ol>
                 </>
               )}
@@ -4580,7 +4580,7 @@ export default function ProposalCanvasModal({
               {templateType === 'it_software_dev' && (
                 <>
                   {/* 17. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4591,41 +4591,41 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Module</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional User Role</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Dashboard / Reporting</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>ERP Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Payment Gateway</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SMS Gateway</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>AI Features / AI Chatbot</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Automation</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Mobile Application</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Cloud Infrastructure / DevOps</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Annual Maintenance Contract</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Module</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional User Role</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Dashboard / Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>ERP Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS Gateway</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>AI Features / AI Chatbot</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Automation</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Application</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cloud Infrastructure / DevOps</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Annual Maintenance Contract</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 18. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Domain Registration/Renewal</li>
-                    <li>Third-Party Software / API Subscription Charges</li>
-                    <li>Payment Gateway Transaction Charges</li>
-                    <li>SMS / WhatsApp Usage Charges</li>
-                    <li>Cloud / Server Usage Charges beyond the approved package</li>
-                    <li>External Software Licensing Costs</li>
-                    <li>Mobile Application Development, unless included</li>
-                    <li>Major Features Added After Scope Approval</li>
-                    <li>Ongoing Maintenance, unless specifically quoted</li>
-                    <li>Features outside the approved technical scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Domain Registration/Renewal</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party Software / API Subscription Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway Transaction Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SMS / WhatsApp Usage Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cloud / Server Usage Charges beyond the approved package</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>External Software Licensing Costs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Mobile Application Development, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Major Features Added After Scope Approval</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing Maintenance, unless specifically quoted</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features outside the approved technical scope</li>
                   </ul>
 
                   {/* 19. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4635,17 +4635,17 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 20. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     20. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and technical scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% advance payment</li>
-                    <li>Submission of required business information, content and access credentials, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and technical scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Submission of required business information, content and access credentials, where applicable</li>
                   </ol>
                 </>
               )}
@@ -4654,7 +4654,7 @@ export default function ProposalCanvasModal({
               {templateType === 'landing_page' && (
                 <>
                   {/* 13. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4665,41 +4665,41 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Landing Page</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Sections</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Lead Form</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>AI Chatbot</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Facebook / Instagram Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Copywriting</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Professional Photography / Video</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Landing Page</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Sections</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Lead Form</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>AI Chatbot</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Copywriting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography / Video</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 14. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Domain Registration/Renewal</li>
-                    <li>Paid Stock Images</li>
-                    <li>Professional Photography</li>
-                    <li>Video Production</li>
-                    <li>Paid Third-Party Plugins/APIs</li>
-                    <li>WhatsApp API Charges</li>
-                    <li>CRM / Automation Charges</li>
-                    <li>Advertising Budget</li>
-                    <li>Ongoing SEO</li>
-                    <li>Advertising Management, unless quoted separately</li>
-                    <li>Features outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Domain Registration/Renewal</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Stock Images</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video Production</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Third-Party Plugins/APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM / Automation Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising Budget</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising Management, unless quoted separately</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features outside the approved scope</li>
                   </ul>
 
                   {/* 15. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4709,17 +4709,17 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 16. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and project scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% advance payment</li>
-                    <li>Submission of required content, images and campaign information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and project scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Submission of required content, images and campaign information</li>
                   </ol>
                 </>
               )}
@@ -4728,7 +4728,7 @@ export default function ProposalCanvasModal({
               {templateType === 'portfolio_website' && (
                 <>
                   {/* 13. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4739,44 +4739,44 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Pages</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Products / Services</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>AI Chatbot</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Payment Gateway</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>E-Commerce Functionality</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Appointment Booking</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Advanced Admin Panel</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google / Facebook / LinkedIn Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Logo Design</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Company Profile</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Photography / Video Production</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Pages</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Products / Services</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>AI Chatbot</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>E-Commerce Functionality</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Appointment Booking</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced Admin Panel</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google / Facebook / LinkedIn Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Logo Design</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Company Profile</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Photography / Video Production</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 14. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Domain Registration/Renewal</li>
-                    <li>Paid Stock Images</li>
-                    <li>Professional Photography</li>
-                    <li>Video Production</li>
-                    <li>Paid Third-Party Plugins/APIs</li>
-                    <li>WhatsApp API Charges</li>
-                    <li>E-Commerce Functionality</li>
-                    <li>Payment Gateway Charges</li>
-                    <li>Advanced CRM/Automation</li>
-                    <li>Ongoing SEO</li>
-                    <li>Advertising Budget</li>
-                    <li>Features outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Domain Registration/Renewal</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Stock Images</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video Production</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Third-Party Plugins/APIs</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>E-Commerce Functionality</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Payment Gateway Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advanced CRM/Automation</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Ongoing SEO</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising Budget</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Features outside the approved scope</li>
                   </ul>
 
                   {/* 15. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4786,17 +4786,17 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 16. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal/scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the applicable advance payment</li>
-                    <li>Submission of required content and materials</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal/scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the applicable advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Submission of required content and materials</li>
                   </ol>
                 </>
               )}
@@ -4805,7 +4805,7 @@ export default function ProposalCanvasModal({
               {templateType === 'facebook_instagram_ads' && (
                 <>
                   {/* 14. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4816,41 +4816,41 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Ad Creatives</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Video / Reel Production</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Landing Page Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Website Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Lead Management / CRM</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Social Media Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Professional Photography</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Ad Creatives</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video / Reel Production</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Management / CRM</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 15. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Facebook / Instagram Advertising Spend</li>
-                    <li>Third-Party Platform Charges</li>
-                    <li>Professional Photography</li>
-                    <li>Professional Video Production, unless included</li>
-                    <li>Landing Page Development, unless included</li>
-                    <li>CRM / Automation Charges</li>
-                    <li>WhatsApp API Charges</li>
-                    <li>Influencer / Creator Fees</li>
-                    <li>Website Development</li>
-                    <li>Guaranteed Leads, Sales or Revenue</li>
-                    <li>Services outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Advertising Spend</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party Platform Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Video Production, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM / Automation Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Influencer / Creator Fees</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guaranteed Leads, Sales or Revenue</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services outside the approved scope</li>
                   </ul>
 
                   {/* 16. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4860,34 +4860,34 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 17. CLIENT REQUIREMENTS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Access to Meta Business / Ads Manager, where required</li>
-                    <li>Facebook Page &amp; Instagram Account Access</li>
-                    <li>Business Information</li>
-                    <li>Product / Service Information</li>
-                    <li>Offer / Pricing Details</li>
-                    <li>Target Location &amp; Audience Information</li>
-                    <li>Brand Logo &amp; Approved Brand Assets</li>
-                    <li>Website / Landing Page Access, where applicable</li>
-                    <li>Required approvals and campaign feedback</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Access to Meta Business / Ads Manager, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook Page &amp; Instagram Account Access</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Service Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Pricing Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Target Location &amp; Audience Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand Logo &amp; Approved Brand Assets</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website / Landing Page Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Required approvals and campaign feedback</li>
                   </ul>
 
                   {/* 18. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The campaign will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and campaign scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% management fee advance</li>
-                    <li>Availability of required account access, business information and creative assets</li>
-                    <li>Availability of the approved advertising budget in the client's Meta advertising account</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and campaign scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% management fee advance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of required account access, business information and creative assets</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of the approved advertising budget in the client's Meta advertising account</li>
                   </ol>
                 </>
               )}
@@ -4896,7 +4896,7 @@ export default function ProposalCanvasModal({
               {templateType === 'google_ads' && (
                 <>
                   {/* 15. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4907,41 +4907,41 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Campaigns</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Landing Page</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Landing Page Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Analytics Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Tag Manager Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Conversion Tracking</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Remarketing Setup</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Display Advertising</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>YouTube Advertising</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Facebook / Instagram Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Campaigns</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Landing Page</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Tag Manager Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Conversion Tracking</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Remarketing Setup</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Display Advertising</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>YouTube Advertising</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 16. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Google Ads Advertising Spend</li>
-                    <li>Third-Party Platform Charges</li>
-                    <li>Landing Page Development, unless included</li>
-                    <li>Professional Photography / Video Production</li>
-                    <li>CRM / Automation Charges</li>
-                    <li>Third-Party Tracking Tools</li>
-                    <li>Website Development</li>
-                    <li>Guaranteed Leads, Sales or Revenue</li>
-                    <li>Guaranteed Search Position</li>
-                    <li>Services outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Advertising Spend</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party Platform Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography / Video Production</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM / Automation Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party Tracking Tools</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guaranteed Leads, Sales or Revenue</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guaranteed Search Position</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services outside the approved scope</li>
                   </ul>
 
                   {/* 17. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4951,34 +4951,34 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 18. CLIENT REQUIREMENTS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Access to Google Ads Account, where required</li>
-                    <li>Google Analytics / Tag Manager Access, where applicable</li>
-                    <li>Business Information</li>
-                    <li>Product / Service Information</li>
-                    <li>Offer / Pricing Details</li>
-                    <li>Target Location &amp; Audience Information</li>
-                    <li>Website / Landing Page Access, where applicable</li>
-                    <li>Required approvals and campaign feedback</li>
-                    <li>Approved advertising budget in the client's Google Ads account</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Access to Google Ads Account, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics / Tag Manager Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Service Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Pricing Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Target Location &amp; Audience Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website / Landing Page Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Required approvals and campaign feedback</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approved advertising budget in the client's Google Ads account</li>
                   </ul>
 
                   {/* 19. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The campaign will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and campaign scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% management fee advance</li>
-                    <li>Availability of required account access, business information and campaign assets</li>
-                    <li>Availability of the approved advertising budget in the client's Google Ads account</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and campaign scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% management fee advance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of required account access, business information and campaign assets</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of the approved advertising budget in the client's Google Ads account</li>
                   </ol>
                 </>
               )}
@@ -4987,7 +4987,7 @@ export default function ProposalCanvasModal({
               {templateType === 'multi_platform_ads' && (
                 <>
                   {/* 14. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4998,41 +4998,41 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Ad Creatives</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Video / Reel Production</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Landing Page Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Website Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Lead Management System</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Ads Management Only</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Facebook / Instagram Ads Management Only</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads Management Only</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Social Media Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Ad Creatives</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Video / Reel Production</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Lead Management System</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Management Only</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads Management Only</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads Management Only</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 15. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Advertising Spend / Media Budget</li>
-                    <li>Third-Party Platform Charges</li>
-                    <li>Professional Photography</li>
-                    <li>Professional Video Production, unless included</li>
-                    <li>Landing Page Development, unless included</li>
-                    <li>CRM / Automation Charges</li>
-                    <li>WhatsApp API Charges</li>
-                    <li>Influencer / Creator Fees</li>
-                    <li>Website Development, unless included</li>
-                    <li>Guaranteed Leads, Sales or Revenue</li>
-                    <li>Services outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Advertising Spend / Media Budget</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Third-Party Platform Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Video Production, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM / Automation Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Influencer / Creator Fees</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development, unless included</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guaranteed Leads, Sales or Revenue</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services outside the approved scope</li>
                   </ul>
 
                   {/* 16. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -5042,37 +5042,37 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 17. CLIENT REQUIREMENTS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Required advertising account access</li>
-                    <li>Facebook Page &amp; Instagram Account Access, where applicable</li>
-                    <li>Google Ads Account Access, where applicable</li>
-                    <li>LinkedIn Campaign Manager Access, where applicable</li>
-                    <li>Business Information</li>
-                    <li>Product / Service Information</li>
-                    <li>Offer / Pricing Details</li>
-                    <li>Target Location &amp; Audience Information</li>
-                    <li>Website / Landing Page Access, where applicable</li>
-                    <li>Brand Logo &amp; Approved Brand Assets</li>
-                    <li>Required approvals and campaign feedback</li>
-                    <li>Approved advertising budget on selected platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Required advertising account access</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook Page &amp; Instagram Account Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Account Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Campaign Manager Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Product / Service Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Offer / Pricing Details</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Target Location &amp; Audience Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website / Landing Page Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand Logo &amp; Approved Brand Assets</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Required approvals and campaign feedback</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approved advertising budget on selected platforms</li>
                   </ul>
 
                   {/* 18. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The campaign will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and campaign scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% management fee advance</li>
-                    <li>Availability of required account access and campaign assets</li>
-                    <li>Availability of the approved advertising budget on selected platforms</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and campaign scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% management fee advance</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of required account access and campaign assets</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of the approved advertising budget on selected platforms</li>
                   </ol>
                 </>
               )}
@@ -5081,7 +5081,7 @@ export default function ProposalCanvasModal({
               {templateType === 'seo_local_lead_gen' && (
                 <>
                   {/* 14. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -5092,37 +5092,37 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional SEO Pages</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Blog Writing</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional Location Pages</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Landing Page Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Website Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Facebook / Instagram Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Social Media Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>CRM Integration</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>WhatsApp API / Automation</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional SEO Pages</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Blog Writing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional Location Pages</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>CRM Integration</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp API / Automation</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 15. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Paid Advertising Budget</li>
-                    <li>Paid Third-Party Tools / Software</li>
-                    <li>Major Website Development</li>
-                    <li>Professional Photography / Video</li>
-                    <li>Paid API / Automation Charges</li>
-                    <li>Guaranteed Rankings, Leads or Revenue</li>
-                    <li>Major website redesign unless specifically quoted</li>
-                    <li>Services outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Advertising Budget</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Third-Party Tools / Software</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Major Website Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography / Video</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid API / Automation Charges</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guaranteed Rankings, Leads or Revenue</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Major website redesign unless specifically quoted</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services outside the approved scope</li>
                   </ul>
 
                   {/* 16. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -5132,34 +5132,34 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 17. CLIENT REQUIREMENTS */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Website / CMS Access, where required</li>
-                    <li>Google Search Console Access</li>
-                    <li>Google Analytics Access, where applicable</li>
-                    <li>Business Information</li>
-                    <li>Products / Services Information</li>
-                    <li>Target Locations</li>
-                    <li>Competitor Information, where available</li>
-                    <li>Brand Assets and Approved Content</li>
-                    <li>Required approvals and feedback</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website / CMS Access, where required</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Search Console Access</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Analytics Access, where applicable</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Business Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Products / Services Information</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Target Locations</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Competitor Information, where available</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Brand Assets and Approved Content</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Required approvals and feedback</li>
                   </ul>
 
                   {/* 18. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. ACCEPTANCE
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0' }}>
+                  <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The SEO project will be considered confirmed upon:
                   </p>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% advance payment</li>
-                    <li>Availability of required website, analytics and business access</li>
-                    <li>Submission of required business information and content</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of required website, analytics and business access</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Submission of required business information and content</li>
                   </ol>
                 </>
               )}
@@ -5168,7 +5168,7 @@ export default function ProposalCanvasModal({
               {templateType === 'seo_growth_marketing' && (
                 <>
                   {/* 12. OPTIONAL SERVICES */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -5179,32 +5179,32 @@ export default function ProposalCanvasModal({
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Additional SEO Pages</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>SEO Blog Writing</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Landing Page Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Website Development</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Google Ads Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Facebook / Instagram Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>LinkedIn Ads</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
-                      <tr><td style={{ border: '1px solid #198754', padding: '8px 12px' }}>Social Media Management</td><td style={{ border: '1px solid #198754', padding: '8px 12px', fontWeight: 600 }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Additional SEO Pages</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>SEO Blog Writing</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Landing Page Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Website Development</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Ads Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Facebook / Instagram Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>LinkedIn Ads</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
+                      <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Management</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Custom Quote</td></tr>
                     </tbody>
                   </table>
 
                   {/* 13. NOT INCLUDED */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Paid Advertising Budget</li>
-                    <li>Paid Third-Party Tools / Software</li>
-                    <li>Major Website Development</li>
-                    <li>Professional Photography / Video</li>
-                    <li>Guaranteed Rankings, Leads or Revenue</li>
-                    <li>Services outside the approved scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Advertising Budget</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Paid Third-Party Tools / Software</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Major Website Development</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Professional Photography / Video</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Guaranteed Rankings, Leads or Revenue</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Services outside the approved scope</li>
                   </ul>
 
                   {/* 14. IMPORTANT NOTE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -5212,14 +5212,14 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 15. ACCEPTANCE */}
-                  <div style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. ACCEPTANCE
                   </div>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
-                    <li>Approval of the proposal and scope</li>
-                    <li>Confirmation through Email, WhatsApp or other official communication</li>
-                    <li>Receipt of the 100% advance payment</li>
-                    <li>Availability of required website, analytics and business access</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Approval of the proposal and scope</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Confirmation through Email, WhatsApp or other official communication</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Receipt of the 100% advance payment</li>
+                    <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Availability of required website, analytics and business access</li>
                   </ol>
                 </>
               )}

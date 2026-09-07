@@ -35,6 +35,7 @@ export const leadsAPI = {
   getUpcomingReminders: () => api.get('/leads/upcoming-reminders'),
   logReminderOutcome: (id, data) => api.post(`/leads/${id}/reminder-outcome`, data),
   importLeads: (leads) => api.post('/leads/import', { leads }),
+  bulkDelete: (ids) => api.post('/leads/bulk-delete', { ids }),
 };
 
 // Clients
@@ -58,6 +59,7 @@ export const quotationsAPI = {
   reject: (id, reason) => api.post(`/quotations/${id}/reject`, { reason }),
   sendEmail: (id) => api.post(`/quotations/${id}/send-email`),
   delete: (id) => api.delete(`/quotations/${id}`),
+  bulkDelete: (ids) => api.post('/quotations/bulk-delete', { ids }),
 };
 
 // Projects

@@ -45,12 +45,12 @@ const getDateRange = (type) => {
 };
 
 const normalizeMeetingMode = (mode) => {
-  if (!mode) return 'call';
+  if (!mode) return '';
   const m = String(mode).toLowerCase().trim();
   if (m.includes('call') || m.includes('phone')) return 'call';
   if (m.includes('offline')) return 'offline';
   if (m.includes('online')) return 'online';
-  return 'call';
+  return '';
 };
 
 const extractMeetingMode = (lead) => {
@@ -101,6 +101,8 @@ export default function LeadsPage() {
   });
   const [limit, setLimit] = useState(20);
 
+  const [selectedLeadIds, setSelectedLeadIds] = useState([]);
+
   useEffect(() => {
     sessionStorage.setItem('leads_statusTab', statusTab);
     sessionStorage.setItem('leads_search', search);
@@ -109,6 +111,7 @@ export default function LeadsPage() {
     sessionStorage.setItem('leads_assignedFilter', assignedFilter);
     sessionStorage.setItem('leads_dateFilter', dateFilter);
     sessionStorage.setItem('leads_page', page.toString());
+    setSelectedLeadIds([]);
   }, [statusTab, search, sourceFilter, meetingModeFilter, assignedFilter, dateFilter, page]);
 
   // Create / Edit Modal State
@@ -526,6 +529,64 @@ export default function LeadsPage() {
     }
   };
 
+  const handleSelectAllLeads = (e) => {
+    if (e.target.checked) {
+      setSelectedLeadIds(leads.map(l => l._id));
+    } else {
+      setSelectedLeadIds([]);
+    }
+  };
+
+  const handleSelectOneLead = (id, e) => {
+    if (e) e.stopPropagation();
+    setSelectedLeadIds(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleBulkDeleteLeads = async () => {
+    if (!selectedLeadIds.length) return;
+    const res = await Swal.fire({
+      title: `Delete ${selectedLeadIds.length} Selected Leads?`,
+      text: 'Are you sure you want to delete these leads permanently? This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#DC2626',
+      cancelButtonColor: '#6B7280',
+      confirmButtonText: `Yes, Delete ${selectedLeadIds.length} Leads`,
+      cancelButtonText: 'Cancel'
+    });
+
+    if (res.isConfirmed) {
+      Swal.fire({
+        title: 'Deleting Leads...',
+        text: 'Please wait while selected leads are being removed...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        await leadsAPI.bulkDelete(selectedLeadIds);
+        Swal.fire({
+          icon: 'success',
+          title: 'Leads Deleted!',
+          text: `${selectedLeadIds.length} leads have been removed successfully.`,
+          timer: 1500,
+          showConfirmButton: false
+        });
+        setSelectedLeadIds([]);
+        fetchLeads();
+      } catch (err) {
+        console.error('Bulk delete failed:', err);
+        Swal.fire({
+          icon: 'error',
+          title: 'Bulk Delete Failed',
+          text: err.response?.data?.message || 'Could not delete selected leads'
+        });
+      }
+    }
+  };
+
   const handleConvertToClient = async (leadItem, e) => {
     if (e) e.stopPropagation();
     const res = await Swal.fire({
@@ -605,6 +666,26 @@ export default function LeadsPage() {
             <FileSpreadsheet size={16} color="#016139" />
             {exporting ? 'Exporting Excel...' : 'Export Excel'}
           </button>
+          {selectedLeadIds.length > 0 && (
+            <button
+              className="btn"
+              style={{
+                background: '#DC2626',
+                color: '#FFFFFF',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '8px 14px',
+                borderRadius: 8,
+                border: 'none',
+                cursor: 'pointer'
+              }}
+              onClick={handleBulkDeleteLeads}
+            >
+              <Trash2 size={16} /> Delete Selected ({selectedLeadIds.length})
+            </button>
+          )}
           <button className="btn btn-primary" onClick={handleOpenCreate}>
             <Plus size={16} /> Add Lead
           </button>
@@ -795,6 +876,14 @@ export default function LeadsPage() {
               <table className="table">
                 <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
+                    <th style={{ width: 38, textAlign: 'center' }}>
+                      <input
+                        type="checkbox"
+                        checked={leads.length > 0 && selectedLeadIds.length === leads.length}
+                        onChange={handleSelectAllLeads}
+                        style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                      />
+                    </th>
                     <th>Lead ID & Date</th>
                     <th>Name / Company</th>
                     <th>Contact</th>
@@ -809,6 +898,14 @@ export default function LeadsPage() {
                 <tbody>
                   {leads.map((lead) => (
                     <tr key={lead._id} onClick={() => navigate(`/leads/${lead._id}`)}>
+                      <td style={{ textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          checked={selectedLeadIds.includes(lead._id)}
+                          onChange={(e) => handleSelectOneLead(lead._id, e)}
+                          style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                        />
+                      </td>
                       <td>
                         <div style={{ fontWeight: 600, color: 'var(--primary)' }}>{lead.leadId}</div>
                         <div style={{ fontSize: 11, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 3, marginTop: 2 }}>
@@ -849,11 +946,14 @@ export default function LeadsPage() {
                               </span>
                             );
                           }
-                          return (
-                            <span className="badge" style={{ background: '#f0f9ff', color: '#0369a1', border: '1px solid #e0f2fe', fontWeight: 600, fontSize: 10.5, padding: '2px 8px' }}>
-                              Online Meeting
-                            </span>
-                          );
+                          if (m === 'online') {
+                            return (
+                              <span className="badge" style={{ background: '#f0f9ff', color: '#0369a1', border: '1px solid #e0f2fe', fontWeight: 600, fontSize: 10.5, padding: '2px 8px' }}>
+                                Online Meeting
+                              </span>
+                            );
+                          }
+                          return <span style={{ color: '#9ca3af', fontSize: 12, fontWeight: 500 }}>-</span>;
                         })()}
                       </td>
                       <td>

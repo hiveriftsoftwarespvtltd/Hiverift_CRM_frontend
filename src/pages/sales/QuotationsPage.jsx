@@ -26,10 +26,13 @@ export default function QuotationsPage() {
   const [leads, setLeads] = useState([]);
   const [clients, setClients] = useState([]);
 
+  const [selectedQuotationIds, setSelectedQuotationIds] = useState([]);
+
   useEffect(() => {
     sessionStorage.setItem('quotations_statusTab', statusTab);
     sessionStorage.setItem('quotations_search', search);
     sessionStorage.setItem('quotations_page', quotationPage.toString());
+    setSelectedQuotationIds([]);
   }, [statusTab, search, quotationPage]);
 
   // Proposal Canvas Modal State
@@ -246,6 +249,64 @@ export default function QuotationsPage() {
     }
   };
 
+  const handleSelectAllQuotations = (e) => {
+    if (e.target.checked) {
+      setSelectedQuotationIds(filteredQuotations.map(q => q._id));
+    } else {
+      setSelectedQuotationIds([]);
+    }
+  };
+
+  const handleSelectOneQuotation = (id, e) => {
+    if (e) e.stopPropagation();
+    setSelectedQuotationIds(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleBulkDeleteQuotations = async () => {
+    if (!selectedQuotationIds.length) return;
+    const res = await Swal.fire({
+      title: `Delete ${selectedQuotationIds.length} Selected Quotations?`,
+      text: 'Are you sure you want to delete these commercial proposals permanently? This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#DC2626',
+      cancelButtonColor: '#6B7280',
+      confirmButtonText: `Yes, Delete ${selectedQuotationIds.length} Quotations`,
+      cancelButtonText: 'Cancel'
+    });
+
+    if (res.isConfirmed) {
+      Swal.fire({
+        title: 'Deleting Quotations...',
+        text: 'Please wait while proposals are being removed...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        await quotationsAPI.bulkDelete(selectedQuotationIds);
+        Swal.fire({
+          icon: 'success',
+          title: 'Quotations Deleted!',
+          text: `${selectedQuotationIds.length} commercial proposals removed successfully.`,
+          timer: 1500,
+          showConfirmButton: false
+        });
+        setSelectedQuotationIds([]);
+        fetchQuotations();
+      } catch (err) {
+        console.error('Bulk delete failed:', err);
+        Swal.fire({
+          icon: 'error',
+          title: 'Bulk Delete Failed',
+          text: err.response?.data?.message || 'Could not delete selected quotations'
+        });
+      }
+    }
+  };
+
   const handleSendEmail = async (q) => {
     const isSales = user?.role === 'sales';
     if (isSales && q.status !== 'approved' && q.status !== 'sent' && q.status !== 'viewed' && q.status !== 'accepted') {
@@ -384,9 +445,31 @@ export default function QuotationsPage() {
               : 'Generate proposals, request SuperAdmin approval, and track client dispatches'}
           </p>
         </div>
-        <button className="btn btn-primary" onClick={handleOpenNew}>
-          <Plus size={16} /> Generate New Quotation
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          {selectedQuotationIds.length > 0 && (
+            <button
+              className="btn"
+              style={{
+                background: '#DC2626',
+                color: '#FFFFFF',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '8px 14px',
+                borderRadius: 8,
+                border: 'none',
+                cursor: 'pointer'
+              }}
+              onClick={handleBulkDeleteQuotations}
+            >
+              <Trash2 size={16} /> Delete Selected ({selectedQuotationIds.length})
+            </button>
+          )}
+          <button className="btn btn-primary" onClick={handleOpenNew}>
+            <Plus size={16} /> Generate New Quotation
+          </button>
+        </div>
       </div>
 
       {/* Status Tabs */}
@@ -436,6 +519,14 @@ export default function QuotationsPage() {
               <table className="table">
                 <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
+                    <th style={{ width: 38, textAlign: 'center' }}>
+                      <input
+                        type="checkbox"
+                        checked={filteredQuotations.length > 0 && selectedQuotationIds.length === filteredQuotations.length}
+                        onChange={handleSelectAllQuotations}
+                        style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                      />
+                    </th>
                     <th>Quotation #</th>
                     <th>Target Lead / Client</th>
                     {isAdminOrManager && <th>Created By</th>}
@@ -451,6 +542,14 @@ export default function QuotationsPage() {
                     .slice((quotationPage - 1) * 7, quotationPage * 7)
                     .map(q => (
                     <tr key={q._id}>
+                      <td style={{ textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          checked={selectedQuotationIds.includes(q._id)}
+                          onChange={(e) => handleSelectOneQuotation(q._id, e)}
+                          style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                        />
+                      </td>
                       <td>
                         <div style={{ fontWeight: 800, color: 'var(--primary)', fontSize: 13.5 }}>
                           {q.quotationNo}

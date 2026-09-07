@@ -100,7 +100,7 @@ export default function PaymentsPage() {
         invoiceAmount: finalInvoiceAmount,
         receivedAmount: finalReceivedAmount,
       };
-
+      
       Object.keys(payload).forEach(k => {
         if (payload[k] === '' || payload[k] === null || payload[k] === undefined) delete payload[k];
       });
@@ -124,7 +124,7 @@ export default function PaymentsPage() {
           showConfirmButton: false
         });
       }
-
+    
       setShowModal(false);
       setEditPayment(null);
       setAdditionalInstallment('');
@@ -149,7 +149,7 @@ export default function PaymentsPage() {
     });
     setShowModal(true);
   };
-
+  
   const handleOpenEdit = (p) => {
     setEditPayment(p);
     setUpdateMode('installment');
