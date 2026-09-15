@@ -206,7 +206,7 @@ export default function Sidebar({ isOpen, onClose }) {
                 onClick={() => {
                   if (window.innerWidth < 1024 && onClose) onClose();
                 }}
-              >
+              > 
                 {item.icon}
                 <span>{item.label}</span>
               </NavLink>

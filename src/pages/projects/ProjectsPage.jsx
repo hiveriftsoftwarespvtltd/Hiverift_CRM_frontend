@@ -77,8 +77,8 @@ export default function ProjectsPage() {
   const fetchClientsAndUsers = async () => {
     try {
       const [cRes, uRes] = await Promise.all([
-        clientsAPI.getAll({ limit: 100 }),
-        usersAPI.getAll({ limit: 100 }),
+        clientsAPI.getAll({ limit: 10000 }),
+        usersAPI.getAll({ limit: 10000 }),
       ]);
       setClients(cRes.data.data.clients || []);
       const allUsers = uRes.data.data.users || [];

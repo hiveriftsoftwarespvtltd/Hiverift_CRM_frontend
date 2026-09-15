@@ -70,7 +70,7 @@ export default function PaymentsPage() {
 
   const fetchClients = async () => {
     try {
-      const { data } = await clientsAPI.getAll({ limit: 100 });
+      const { data } = await clientsAPI.getAll({ limit: 10000 });
       setClients(data.data.clients || []);
     } catch { }
   };

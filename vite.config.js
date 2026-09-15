@@ -11,8 +11,8 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
-        // target: 'https://hiveriftdesk.online/hiveriftCRM-backend',
+        // target: 'http://localhost:5000',
+        target: 'https://hiveriftdesk.online/hiveriftCRM-backend',
         changeOrigin: true,
       }
     }

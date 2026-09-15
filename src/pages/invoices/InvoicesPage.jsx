@@ -55,7 +55,7 @@ export default function InvoicesPage() {
       const [invRes, statsRes, clientRes] = await Promise.all([
         invoicesAPI.getAll({ search, status: statusFilter, limit: 100 }),
         invoicesAPI.getStats(),
-        clientsAPI.getAll({ limit: 200 }),
+        clientsAPI.getAll({ limit: 10000 }),
       ]);
       setInvoices(invRes.data?.data?.invoices || []);
       setStats(statsRes.data?.data || null);

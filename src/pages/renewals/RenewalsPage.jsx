@@ -62,7 +62,7 @@ export default function RenewalsPage() {
 
   const fetchClients = async () => {
     try {
-      const { data } = await clientsAPI.getAll({ limit: 100 });
+      const { data } = await clientsAPI.getAll({ limit: 10000 });
       setClients(data.data.clients || []);
     } catch (err) {
       console.error('Error fetching clients:', err);

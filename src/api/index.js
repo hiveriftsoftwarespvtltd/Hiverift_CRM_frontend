@@ -207,5 +207,11 @@ export const monitoringAPI = {
   deleteReport: (id) => api.delete(`/monitoring/reports/${id}`),
 };
 
+// System Settings
+export const settingsAPI = {
+  get: () => api.get('/settings'),
+  update: (data) => api.put('/settings', data),
+};
+
 export default api;
 

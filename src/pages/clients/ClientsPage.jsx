@@ -75,7 +75,7 @@ export default function ClientsPage() {
 
   const fetchLeads = async () => {
     try {
-      const { data } = await leadsAPI.getAll({ limit: 100 });
+      const { data } = await leadsAPI.getAll({ limit: 10000 });
       setLeads(data.data.leads || []);
     } catch (err) {
       console.error('Error fetching leads for client autofill:', err);

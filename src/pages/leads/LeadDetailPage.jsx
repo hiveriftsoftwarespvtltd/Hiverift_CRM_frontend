@@ -6,7 +6,7 @@ import { Phone, Mail, MessageSquare, Calendar, Clock, User, FileText, ArrowLeft,
 import Swal from 'sweetalert2';
 
 const LEAD_STATUSES = ['new', 'assigned', 'not_connected', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
-const LEAD_SOURCES = ['facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+const LEAD_SOURCES = ['META', 'facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
 
 const normalizeMeetingMode = (mode) => {
   if (!mode) return 'online';
@@ -471,6 +471,54 @@ export default function LeadDetailPage() {
                 {cleanRequirementText(lead.requirement) || 'No detailed requirements provided yet.'}
               </div>
             </div>
+
+            {(lead.metaLeadId || lead.source === 'META') && (
+              <div style={{
+                marginTop: 12,
+                padding: 12,
+                borderRadius: 8,
+                background: 'linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%)',
+                border: '1px solid #bfdbfe',
+              }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#1e40af', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span>📣 Meta Lead Ad Attribution</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 12 }}>
+                  <div>
+                    <span style={{ color: '#4b5563', display: 'block' }}>Platform</span>
+                    <strong style={{ color: '#1e3a8a' }}>{lead.platform || 'Meta Lead Ad'}</strong>
+                  </div>
+                  <div>
+                    <span style={{ color: '#4b5563', display: 'block' }}>Meta Lead ID</span>
+                    <strong style={{ color: '#1e3a8a' }}>{lead.metaLeadId || '-'}</strong>
+                  </div>
+                  {lead.campaignName && (
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <span style={{ color: '#4b5563', display: 'block' }}>Campaign</span>
+                      <strong style={{ color: '#1e3a8a' }}>{lead.campaignName}</strong>
+                    </div>
+                  )}
+                  {lead.adSetName && (
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <span style={{ color: '#4b5563', display: 'block' }}>Ad Set</span>
+                      <strong style={{ color: '#1e3a8a' }}>{lead.adSetName}</strong>
+                    </div>
+                  )}
+                  {lead.adName && (
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <span style={{ color: '#4b5563', display: 'block' }}>Ad Name</span>
+                      <strong style={{ color: '#1e3a8a' }}>{lead.adName}</strong>
+                    </div>
+                  )}
+                  {lead.formName && (
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <span style={{ color: '#4b5563', display: 'block' }}>Form</span>
+                      <strong style={{ color: '#1e3a8a' }}>{lead.formName}</strong>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

@@ -5,6 +5,7 @@ import {
 import { quotationsAPI } from '../../api';
 import Swal from 'sweetalert2';
 import { HIVERIFT_LOGO_BASE64 } from '../../assets/logoBase64';
+import SearchableSelect from '../../components/common/SearchableSelect';
 
 export const PROPOSAL_CATEGORIES = [
   {
@@ -1399,53 +1400,25 @@ export default function ProposalCanvasModal({
                             </label>
                           </div>
 
-                          {/* Select Dropdown */}
+                          {/* Searchable Select Dropdown */}
                           {targetType === 'lead' ? (
-                            <select
+                            <SearchableSelect
+                              options={leads}
                               value={selectedLeadId}
-                              onChange={(e) => setSelectedLeadId(e.target.value)}
-                              style={{
-                                width: '100%',
-                                padding: '6px 10px',
-                                border: '1px solid #cbd5e1',
-                                borderRadius: 6,
-                                fontSize: 13,
-                                outline: 'none',
-                                background: '#f8fafc',
-                                color: '#0f172a',
-                                fontWeight: 600,
-                              }}
-                            >
-                              <option value="">-- Select Sales Lead --</option>
-                              {leads.map(l => (
-                                <option key={l._id} value={l._id}>
-                                  {l.name} {l.company ? `(${l.company})` : ''} - {l.email || l.phone || ''}
-                                </option>
-                              ))}
-                            </select>
+                              onChange={(id) => setSelectedLeadId(id)}
+                              placeholder="-- Search & Select Sales Lead --"
+                              searchPlaceholder="Search lead by name, phone, email or company..."
+                              emptyMessage="No matching sales lead found"
+                            />
                           ) : (
-                            <select
+                            <SearchableSelect
+                              options={clients}
                               value={selectedClientId}
-                              onChange={(e) => setSelectedClientId(e.target.value)}
-                              style={{
-                                width: '100%',
-                                padding: '6px 10px',
-                                border: '1px solid #cbd5e1',
-                                borderRadius: 6,
-                                fontSize: 13,
-                                outline: 'none',
-                                background: '#f8fafc',
-                                color: '#0f172a',
-                                fontWeight: 600,
-                              }}
-                            >
-                              <option value="">-- Select Converted Client --</option>
-                              {clients.map(c => (
-                                <option key={c._id} value={c._id}>
-                                  {c.name} {c.company ? `(${c.company})` : ''} - {c.email || c.phone || ''}
-                                </option>
-                              ))}
-                            </select>
+                              onChange={(id) => setSelectedClientId(id)}
+                              placeholder="-- Search & Select Converted Client --"
+                              searchPlaceholder="Search client by name, phone, email or company..."
+                              emptyMessage="No matching client profile found"
+                            />
                           )}
 
                           {/* Live Target Summary Preview */}

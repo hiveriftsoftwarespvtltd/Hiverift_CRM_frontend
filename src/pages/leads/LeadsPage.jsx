@@ -12,7 +12,7 @@ import * as XLSX from 'xlsx';
 import LeadImportModal from '../../components/leads/LeadImportModal';
 
 const LEAD_STATUSES = ['all', 'new', 'assigned', 'not_connected', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
-const LEAD_SOURCES = ['facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+const LEAD_SOURCES = ['META', 'facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
 
 const getDateRange = (type) => {
   const now = new Date();

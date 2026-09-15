@@ -70,8 +70,8 @@ export default function QuotationsPage() {
   const fetchLeadsAndClients = async () => {
     try {
       const [lRes, cRes] = await Promise.all([
-        leadsAPI.getAll({ limit: 100 }),
-        clientsAPI.getAll({ limit: 100 }),
+        leadsAPI.getAll({ limit: 10000 }),
+        clientsAPI.getAll({ limit: 10000 }),
       ]);
       setLeads(lRes.data.data.leads || []);
       setClients(cRes.data.data.clients || []);
@@ -123,7 +123,7 @@ export default function QuotationsPage() {
       Swal.fire({ icon: 'error', title: 'Failed', text: 'Status update failed' });
     }
   };
-
+  
   const handleApprove = async (id) => {
     try {
       await quotationsAPI.approve(id);
