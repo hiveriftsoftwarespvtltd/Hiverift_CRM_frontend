@@ -15,6 +15,7 @@ import CallingPage from './pages/calling/CallingPage';
 // Sales & CRM
 import LeadsPage from './pages/leads/LeadsPage';
 import LeadDetailPage from './pages/leads/LeadDetailPage';
+import WhatsAppInboxPage from './pages/whatsapp/WhatsAppInboxPage';
 import ClientsPage from './pages/clients/ClientsPage';
 import ClientDetailPage from './pages/clients/ClientDetailPage';
 import QuotationsPage from './pages/sales/QuotationsPage';
@@ -62,6 +63,7 @@ export default function App() {
                 <Route path="/calling" element={<CallingPage />} />
                 <Route path="/leads" element={<LeadsPage />} />
                 <Route path="/leads/:id" element={<LeadDetailPage />} />
+                <Route path="/whatsapp-inbox" element={<WhatsAppInboxPage />} />
                 <Route path="/clients" element={<ClientsPage />} />
                 <Route path="/clients/:id" element={<ClientDetailPage />} />
                 <Route path="/quotations" element={<QuotationsPage />} />

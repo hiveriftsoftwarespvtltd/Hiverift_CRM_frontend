@@ -19,6 +19,7 @@ import {
   Zap,
   Receipt,
   Laptop,
+  MessageSquare,
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -37,6 +38,7 @@ export default function Sidebar({ isOpen, onClose }) {
           title: 'SALES',
           items: [
             { label: 'Leads', path: '/leads', icon: <UserCheck size={18} /> },
+            { label: 'WhatsApp Inbox', path: '/whatsapp-inbox', icon: <MessageSquare size={18} /> },
             { label: 'Telecalling', path: '/calling', icon: <PhoneCall size={18} /> },
             { label: 'Quotations', path: '/quotations', icon: <FileText size={18} /> },
             { label: 'Clients', path: '/clients', icon: <Users size={18} /> },
@@ -113,6 +115,7 @@ export default function Sidebar({ isOpen, onClose }) {
           title: 'SALES',
           items: [
             { label: 'Leads', path: '/leads', icon: <UserCheck size={18} /> },
+            { label: 'WhatsApp Inbox', path: '/whatsapp-inbox', icon: <MessageSquare size={18} /> },
             { label: 'Telecalling', path: '/calling', icon: <PhoneCall size={18} /> },
             { label: 'Quotations', path: '/quotations', icon: <FileText size={18} /> },
             { label: 'Invoices', path: '/invoices', icon: <Receipt size={18} /> },

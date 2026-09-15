@@ -213,5 +213,11 @@ export const settingsAPI = {
   update: (data) => api.put('/settings', data),
 };
 
+// Meta WhatsApp Cloud API
+export const metaAPI = {
+  sendWhatsAppMessage: (data) => api.post('/meta/whatsapp/send-message', data),
+  getWhatsAppConversations: () => api.get('/meta/whatsapp/conversations'),
+};
+
 export default api;
 
