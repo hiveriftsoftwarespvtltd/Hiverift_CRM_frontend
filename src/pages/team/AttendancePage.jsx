@@ -186,6 +186,12 @@ export default function AttendancePage() {
     }
   };
 
+  const refreshAllData = () => {
+    fetchDailyAttendance();
+    if (viewMode === 'monthly') fetchMonthlyReport();
+    if (selectedEmployee) fetchEmployeeMonthLogs(selectedEmployee._id || selectedEmployee.id);
+  };
+
   const handleSelectEmployeeDrilldown = (emp) => {
     setSelectedEmployee(emp);
   };
@@ -207,7 +213,12 @@ export default function AttendancePage() {
   };
 
   const calcPunctuality = (a) => {
-    if (!a?.checkIn) return { isLate: false, label: 'Not Checked In', status: 'ABSENT', badgeClass: 'badge-lost', color: 'var(--text-muted)' };
+    if (a?.status === 'absent') {
+      return { isLate: false, label: 'No Check-In', status: 'ABSENT', badgeClass: 'badge-lost', color: '#DC2626' };
+    }
+    if (a?.status === 'pending' || (!a?.checkIn && a?.status !== 'absent')) {
+      return { isLate: false, label: 'Not Checked In', status: 'CHECK-IN PENDING', badgeClass: 'badge-contacted', color: '#D97706' };
+    }
 
     const checkInDate = new Date(a.checkIn);
     const hours = checkInDate.getHours();
@@ -275,7 +286,7 @@ export default function AttendancePage() {
           showConfirmButton: false,
           iconColor: '#016139',
         });
-        fetchData();
+        refreshAllData();
         if (selectedEmployee) {
           fetchEmployeeMonthLogs(selectedEmployee._id || selectedEmployee.id);
         }
@@ -347,7 +358,14 @@ export default function AttendancePage() {
       // Save & Recalculate
       const { checkInTime, checkOutTime, status } = result.value;
       try {
-        await attendanceAPI.editTime(att._id, { checkInTime, checkOutTime, status });
+        const empId = att.employee?._id || att.employee?.id || (typeof att.employee === 'string' ? att.employee : null);
+        await attendanceAPI.editTime(att._id, {
+          checkInTime,
+          checkOutTime,
+          status,
+          employeeId: empId,
+          date: att.date,
+        });
         Swal.fire({
           icon: 'success',
           title: 'Attendance Saved & Recalculated!',
@@ -356,10 +374,12 @@ export default function AttendancePage() {
           showConfirmButton: false,
           iconColor: '#016139',
         });
-        fetchData();
+        refreshAllData();
         if (selectedEmployee) fetchEmployeeMonthLogs(selectedEmployee._id || selectedEmployee.id);
       } catch (err) {
-        Swal.fire('Error', err.response?.data?.message || 'Failed to save attendance', 'error');
+        console.error('Error saving attendance override:', err);
+        const errorMsg = err.response?.data?.message || err.message || 'Failed to save attendance';
+        Swal.fire('Error', errorMsg, 'error');
       }
     } else if (result.isDenied) {
       // Reset & Delete Log
@@ -374,7 +394,8 @@ export default function AttendancePage() {
 
       if (confirmReset.isConfirmed) {
         try {
-          await attendanceAPI.resetRecord(att._id);
+          const empId = att.employee?._id || att.employee?.id || (typeof att.employee === 'string' ? att.employee : null);
+          await attendanceAPI.resetRecord(att._id, { employeeId: empId, date: att.date });
           Swal.fire({
             icon: 'success',
             title: 'Log Reset Successfully',
@@ -382,10 +403,12 @@ export default function AttendancePage() {
             timer: 1600,
             showConfirmButton: false,
           });
-          fetchData();
+          refreshAllData();
           if (selectedEmployee) fetchEmployeeMonthLogs(selectedEmployee._id || selectedEmployee.id);
         } catch (err) {
-          Swal.fire('Error', err.response?.data?.message || 'Failed to reset attendance log', 'error');
+          console.error('Error resetting attendance log:', err);
+          const errorMsg = err.response?.data?.message || err.message || 'Failed to reset attendance log';
+          Swal.fire('Error', errorMsg, 'error');
         }
       }
     }
@@ -750,7 +773,7 @@ export default function AttendancePage() {
 
       {/* Top KPI Cards for HR / Super Admin (When not drilled into single employee) */}
       {isManagementOrHR && !selectedEmployee && (
-        <div className="grid-3" style={{ flexShrink: 0, marginBottom: 16 }}>
+        <div className="grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, flexShrink: 0, marginBottom: 16 }}>
           <div className="kpi-card">
             <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
               <CheckCircle2 size={22} />
@@ -774,12 +797,39 @@ export default function AttendancePage() {
           </div>
 
           <div className="kpi-card">
+            <div
+              className="kpi-icon"
+              style={
+                (todaySummary?.pending || 0) > 0
+                  ? { background: '#FFF7DD', color: '#D97706' }
+                  : { background: '#FEF2F2', color: '#DC2626' }
+              }
+            >
+              {(todaySummary?.pending || 0) > 0 ? <Clock size={22} /> : <ShieldAlert size={22} />}
+            </div>
+            <div>
+              <div
+                className="kpi-value"
+                style={{ color: (todaySummary?.pending || 0) > 0 ? '#D97706' : '#B91C1C' }}
+              >
+                {(todaySummary?.pending || 0) > 0 ? getStatusCount('pending') : getStatusCount('absent')}
+              </div>
+              <div className="kpi-label">
+                {(todaySummary?.pending || 0) > 0 ? 'Check-In Pending' : 'Absent Today'}
+              </div>
+              <div className="kpi-growth negative">
+                {(todaySummary?.pending || 0) > 0 ? 'Shift ends at 07:00 PM IST' : 'No check-in by 07:00 PM IST'}
+              </div>
+            </div>
+          </div>
+
+          <div className="kpi-card">
             <div className="kpi-icon" style={{ background: '#EAF3FF', color: '#2563EB' }}>
               <Users size={22} />
             </div>
             <div>
-              <div className="kpi-value" style={{ color: '#1E40AF' }}>{attendances.length}</div>
-              <div className="kpi-label">Total Logs Recorded</div>
+              <div className="kpi-value" style={{ color: '#1E40AF' }}>{getStatusCount('total')}</div>
+              <div className="kpi-label">Total Active Staff</div>
               <div className="kpi-growth positive">Date: {new Date(selectedDate).toLocaleDateString()}</div>
             </div>
           </div>
@@ -1098,36 +1148,40 @@ export default function AttendancePage() {
                             {checkInFormatted}
                           </td>
                           <td>
-                            {punctuality.isLate ? (
-                              <span style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 4,
-                                padding: '3px 8px',
-                                background: '#FFF7ED',
-                                color: '#C2410C',
-                                border: '1px solid #FFEDD5',
-                                borderRadius: 6,
-                                fontSize: 11,
-                                fontWeight: 700,
-                              }}>
-                                <Clock size={11} /> {punctuality.label}
-                              </span>
+                            {a.checkIn ? (
+                              punctuality.isLate ? (
+                                <span style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 4,
+                                  padding: '3px 8px',
+                                  background: '#FFF7ED',
+                                  color: '#C2410C',
+                                  border: '1px solid #FFEDD5',
+                                  borderRadius: 6,
+                                  fontSize: 11,
+                                  fontWeight: 700,
+                                }}>
+                                  <Clock size={11} /> {punctuality.label}
+                                </span>
+                              ) : (
+                                <span style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 4,
+                                  padding: '3px 8px',
+                                  background: '#E9F8F1',
+                                  color: '#016139',
+                                  border: '1px solid #A3E6C5',
+                                  borderRadius: 6,
+                                  fontSize: 11,
+                                  fontWeight: 700,
+                                }}>
+                                  On Time
+                                </span>
+                              )
                             ) : (
-                              <span style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 4,
-                                padding: '3px 8px',
-                                background: '#E9F8F1',
-                                color: '#016139',
-                                border: '1px solid #A3E6C5',
-                                borderRadius: 6,
-                                fontSize: 11,
-                                fontWeight: 700,
-                              }}>
-                                On Time
-                              </span>
+                              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>-</span>
                             )}
                           </td>
                           <td>
@@ -1299,36 +1353,40 @@ export default function AttendancePage() {
                             {checkInFormatted}
                           </td>
                           <td>
-                            {punctuality.isLate ? (
-                              <span style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 4,
-                                padding: '3px 8px',
-                                background: '#FFF7ED',
-                                color: '#C2410C',
-                                border: '1px solid #FFEDD5',
-                                borderRadius: 6,
-                                fontSize: 11,
-                                fontWeight: 700,
-                              }}>
-                                <Clock size={11} /> {punctuality.label}
-                              </span>
+                            {a.checkIn ? (
+                              punctuality.isLate ? (
+                                <span style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 4,
+                                  padding: '3px 8px',
+                                  background: '#FFF7ED',
+                                  color: '#C2410C',
+                                  border: '1px solid #FFEDD5',
+                                  borderRadius: 6,
+                                  fontSize: 11,
+                                  fontWeight: 700,
+                                }}>
+                                  <Clock size={11} /> {punctuality.label}
+                                </span>
+                              ) : (
+                                <span style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 4,
+                                  padding: '3px 8px',
+                                  background: '#E9F8F1',
+                                  color: '#016139',
+                                  border: '1px solid #A3E6C5',
+                                  borderRadius: 6,
+                                  fontSize: 11,
+                                  fontWeight: 700,
+                                }}>
+                                  On Time
+                                </span>
+                              )
                             ) : (
-                              <span style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 4,
-                                padding: '3px 8px',
-                                background: '#E9F8F1',
-                                color: '#016139',
-                                border: '1px solid #A3E6C5',
-                                borderRadius: 6,
-                                fontSize: 11,
-                                fontWeight: 700,
-                              }}>
-                                On Time
-                              </span>
+                              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>-</span>
                             )}
                           </td>
                           <td>
@@ -1464,6 +1522,7 @@ export default function AttendancePage() {
                         <th>Total Days Present</th>
                         <th>On-Time Days</th>
                         <th>Late Days</th>
+                        <th>Absent Days</th>
                         <th>Total Hours Logged</th>
                         <th>Avg Daily Hours</th>
                         <th>Punctuality Rate</th>
@@ -1498,6 +1557,9 @@ export default function AttendancePage() {
                             <td style={{ color: '#10B981', fontWeight: 700 }}>{m.presentDays} Days</td>
                             <td style={{ color: m.lateDays > 0 ? '#EF4444' : 'var(--text-muted)', fontWeight: 700 }}>
                               {m.lateDays} Days
+                            </td>
+                            <td style={{ color: m.absentDays > 0 ? '#DC2626' : 'var(--text-muted)', fontWeight: 700 }}>
+                              {m.absentDays || 0} Days
                             </td>
                             <td style={{ fontWeight: 700, color: 'var(--text-heading)' }}>{m.totalWorkingHours} hrs</td>
                             <td style={{ fontWeight: 600 }}>{m.avgWorkingHours} hrs/day</td>

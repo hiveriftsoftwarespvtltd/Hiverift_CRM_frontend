@@ -507,6 +507,16 @@ export default function LeadsPage() {
     }
   };
 
+  const handleQuickWhatsApp = (lead, e) => {
+    e?.stopPropagation();
+    const targetId = lead?.leadId || lead?._id;
+    if (targetId) {
+      navigate(`/whatsapp-inbox?leadId=${encodeURIComponent(targetId)}`);
+    } else {
+      navigate('/whatsapp-inbox');
+    }
+  };
+
   const handleDelete = async (id, name, e) => {
     e.stopPropagation();
     const res = await Swal.fire({

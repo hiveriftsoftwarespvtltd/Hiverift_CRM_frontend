@@ -123,7 +123,7 @@ export const attendanceAPI = {
   getMonthlyReport: (params) => api.get('/attendance/monthly-report', { params }),
   updateOvertime: (id, data) => api.put(`/attendance/${id}/overtime`, data),
   editTime: (id, data) => api.put(`/attendance/${id}/edit-time`, data),
-  resetRecord: (id) => api.delete(`/attendance/${id}/reset-record`),
+  resetRecord: (id, data) => api.delete(`/attendance/${id}/reset-record`, { data }),
 };
 
 // Leaves
@@ -217,6 +217,8 @@ export const settingsAPI = {
 export const metaAPI = {
   sendWhatsAppMessage: (data) => api.post('/meta/whatsapp/send-message', data),
   getWhatsAppConversations: () => api.get('/meta/whatsapp/conversations'),
+  deleteMessage: (leadId, messageId) => api.delete(`/meta/whatsapp/messages/${leadId}/${messageId}`),
+  clearConversation: (leadId) => api.delete(`/meta/whatsapp/conversations/${leadId}/clear`),
 };
 
 export default api;

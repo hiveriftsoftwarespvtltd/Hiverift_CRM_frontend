@@ -212,7 +212,7 @@ export default function ReminderAlarmModal() {
           </div>
 
           {/* Lead Details Card */}
-          <div
+          <div 
             style={{
               background: '#F8FAFC',
               border: '1px solid #E2E8F0',
@@ -224,6 +224,7 @@ export default function ReminderAlarmModal() {
             {/* Highlighted Scheduled Date & Time Badge */}
             <div
               style={{
+
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
@@ -254,7 +255,7 @@ export default function ReminderAlarmModal() {
                   color: '#1E40AF',
                   textTransform: 'uppercase',
                 }}
-              >
+              > 
                 {activeLead.status || 'NEW'}
               </span>
             </div>

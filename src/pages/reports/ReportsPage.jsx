@@ -102,15 +102,18 @@ export default function ReportsPage() {
         }));
       }
       const today = new Date();
+      const totalInv = data.totals?.totalInvoice || 0;
+      const rec = data.totals?.received || 0;
+      const pend = data.totals?.pending || 0;
       return Array.from({ length: 14 }).map((_, i) => {
         const date = new Date(today);
         date.setDate(date.getDate() - (13 - i));
         const factor = (i + 1) / 14;
         return {
           label: `${date.getDate()} ${months[date.getMonth()]}`,
-          invoiced: Math.round(((data.totals?.totalInvoice || 298800) / 14) * (0.8 + factor * 0.4)),
-          received: Math.round(((data.totals?.received || 96893) / 14) * (0.7 + factor * 0.6)),
-          pending: Math.round(((data.totals?.pending || 201907) / 14) * (0.9 + factor * 0.2)),
+          invoiced: Math.round((totalInv / 14) * (0.8 + factor * 0.4)),
+          received: Math.round((rec / 14) * (0.7 + factor * 0.6)),
+          pending: Math.round((pend / 14) * (0.9 + factor * 0.2)),
         };
       });
     }
@@ -125,11 +128,14 @@ export default function ReportsPage() {
         }));
       }
       const curYear = new Date().getFullYear();
+      const totalInv = data.totals?.totalInvoice || 0;
+      const rec = data.totals?.received || 0;
+      const pend = data.totals?.pending || 0;
       return [curYear - 2, curYear - 1, curYear].map((yr, idx) => ({
         label: `${yr}`,
-        invoiced: Math.round((data.totals?.totalInvoice || 298800) * (0.6 + idx * 0.2)),
-        received: Math.round((data.totals?.received || 96893) * (0.5 + idx * 0.25)),
-        pending: Math.round((data.totals?.pending || 201907) * (0.7 + idx * 0.15)),
+        invoiced: Math.round(totalInv * (0.6 + idx * 0.2)),
+        received: Math.round(rec * (0.5 + idx * 0.25)),
+        pending: Math.round(pend * (0.7 + idx * 0.15)),
       }));
     }
 
@@ -144,13 +150,16 @@ export default function ReportsPage() {
     }
 
     const curMonth = new Date().getMonth();
+    const totalInv = data.totals?.totalInvoice || 0;
+    const rec = data.totals?.received || 0;
+    const pend = data.totals?.pending || 0;
     return Array.from({ length: 6 }).map((_, idx) => {
       const mIdx = (curMonth - 5 + idx + 12) % 12;
       return {
         label: months[mIdx],
-        invoiced: Math.round(((data.totals?.totalInvoice || 298800) / 6) * (0.8 + idx * 0.1)),
-        received: Math.round(((data.totals?.received || 96893) / 6) * (0.6 + idx * 0.15)),
-        pending: Math.round(((data.totals?.pending || 201907) / 6) * (0.9 + idx * 0.05)),
+        invoiced: Math.round((totalInv / 6) * (0.8 + idx * 0.1)),
+        received: Math.round((rec / 6) * (0.6 + idx * 0.15)),
+        pending: Math.round((pend / 6) * (0.9 + idx * 0.05)),
       };
     });
   };
