@@ -1,19 +1,37 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import HiveRiftLoader from './common/HiveRiftLoader';
+import {
+  useAuth,
+  hasMarketingLeadTrackingAccess,
+  hasTrafficAttributionAccess,
+} from '../context/AuthContext';
 
-export default function ProtectedRoute({ roles }) {
+export default function ProtectedRoute({
+  roles,
+  requireLeadTracking = false,
+  requireAttribution = false,
+}) {
   const { user, loading } = useAuth();
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 16 }}>
-        <div className="loading-spinner" style={{ width: 40, height: 40, borderWidth: 3 }} />
-        <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Loading HiveRift CRM...</p>
-      </div>
+      <HiveRiftLoader
+        fullScreen
+        title="HiveRift Portal"
+        subtitle="Verifying session & loading workspace..."
+      />
     );
   }
 
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/" replace />;
+
+  if (requireLeadTracking && !hasMarketingLeadTrackingAccess(user)) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  if (requireAttribution && !hasTrafficAttributionAccess(user)) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   if (roles && roles.length > 0) {
     const userRole = (user.role || '').toLowerCase().trim();

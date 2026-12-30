@@ -33,7 +33,7 @@ import {
   Area
 } from 'recharts';
 
-const CHART_COLORS = ['#016139', '#3B82F6', '#F59E0B', '#10B981', '#EC4899', '#8B5CF6', '#EF4444', '#06B6D4'];
+const CHART_COLORS = ['#3452FF', '#3B82F6', '#F59E0B', '#3452FF', '#EC4899', '#8B5CF6', '#EF4444', '#06B6D4'];
 
 export default function ReportsPage() {
   const [activeTab, setActiveTab] = useState('sales');
@@ -177,31 +177,84 @@ export default function ReportsPage() {
   });
 
   return (
-    <div style={{ paddingBottom: 40 }}>
-      {/* Top Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+    <div style={{ paddingBottom: 40, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {/* Emerald Hero Header */}
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 16,
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <h1 className="page-title" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <FileSpreadsheet size={26} color="#016139" /> Executive Reports & Analytics
-          </h1>
-          <p className="page-subtitle">
-            Live cross-module business intelligence & analytics directly from MongoDB
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: 10 }}>
+              <FileSpreadsheet size={24} color="#C7D2FE" /> Executive Reports &amp; Analytics
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              LIVE BI &amp; TELEMETRY
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
+            Live cross-module business intelligence &amp; analytics directly from MongoDB
           </p>
         </div>
 
         <button
-          className="btn btn-secondary"
+          className="btn"
           onClick={handleRefresh}
           disabled={loading || refreshing}
-          style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700 }}
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 16px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            fontSize: 13,
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
         >
           <RefreshCw size={15} className={refreshing ? 'spin' : ''} /> {refreshing ? 'Refreshing...' : 'Refresh Data'}
         </button>
       </div>
 
       {/* Tabs Bar */}
-      <div style={{ marginBottom: 24 }}>
-        <div className="status-tabs" style={{ background: '#FFFFFF', padding: 6, borderRadius: 12, border: '1px solid #E2E8F0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+      <div
+        style={{
+          background: '#FFFFFF',
+          padding: 8,
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          overflowX: 'auto',
+        }}
+      >
+        <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
           {[
             { id: 'sales', label: 'Sales & Lead Report', Icon: TrendingUp },
             { id: 'projects', label: 'Projects & Tech Report', Icon: FolderKanban },
@@ -214,20 +267,25 @@ export default function ReportsPage() {
             return (
               <button
                 key={tab.id}
-                className={`status-tab ${isActive ? 'active' : ''}`}
+                type="button"
                 onClick={() => setActiveTab(tab.id)}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 8,
-                  fontWeight: isActive ? 800 : 600,
-                  fontSize: 13,
-                  padding: '10px 16px',
-                  borderRadius: 8,
+                  fontWeight: isActive ? 700 : 600,
+                  fontSize: 12.5,
+                  padding: '9px 15px',
+                  borderRadius: 10,
+                  border: 'none',
+                  background: isActive ? '#3452FF' : '#F8FAFC',
+                  color: isActive ? '#FFFFFF' : '#475569',
+                  whiteSpace: 'nowrap',
+                  cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}
               >
-                <IconComp size={16} />
+                <IconComp size={15} />
                 {tab.label}
               </button>
             );
@@ -263,12 +321,12 @@ export default function ReportsPage() {
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Total registered leads</p>
                 </div>
 
-                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #10B981' }}>
+                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #3452FF' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#64748B' }}>Deals Won</span>
-                    <Award size={20} color="#10B981" />
+                    <Award size={20} color="#3452FF" />
                   </div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: '#047857', marginTop: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: '#2440EB', marginTop: 8 }}>
                     {data?.wonLeads || 0}
                   </div>
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Successfully converted</p>
@@ -285,12 +343,12 @@ export default function ReportsPage() {
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Unqualified / lost deals</p>
                 </div>
 
-                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #016139' }}>
+                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #3452FF' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#64748B' }}>Sales Win Rate</span>
-                    <TrendingUp size={20} color="#016139" />
+                    <TrendingUp size={20} color="#3452FF" />
                   </div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: '#016139', marginTop: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: '#3452FF', marginTop: 8 }}>
                     {data?.conversionRate || 0}%
                   </div>
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Overall conversion rate</p>
@@ -302,7 +360,7 @@ export default function ReportsPage() {
                 {/* Chart 1: Leads by Status */}
                 <div className="card">
                   <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15 }}>
-                    <BarChart3 size={18} color="#016139" /> Leads by Pipeline Status
+                    <BarChart3 size={18} color="#3452FF" /> Leads by Pipeline Status
                   </h3>
                   <div style={{ height: 280, marginTop: 16 }}>
                     {data?.leadsByStatus?.length > 0 ? (
@@ -367,7 +425,7 @@ export default function ReportsPage() {
                 <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                   <div style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
                     <h3 className="card-title" style={{ margin: 0, fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <Users size={18} color="#016139" /> Sales Executive Performance Breakdown
+                      <Users size={18} color="#3452FF" /> Sales Executive Performance Breakdown
                     </h3>
                   </div>
                   <div className="table-responsive">
@@ -391,8 +449,8 @@ export default function ReportsPage() {
                               </td>
                               <td style={{ color: '#64748B' }}>{item.user?.email || 'N/A'}</td>
                               <td style={{ textAlign: 'center', fontWeight: 700 }}>{item.count}</td>
-                              <td style={{ textAlign: 'center', fontWeight: 800, color: '#10B981' }}>{item.won}</td>
-                              <td style={{ textAlign: 'right', fontWeight: 800, color: '#016139' }}>{winRate}%</td>
+                              <td style={{ textAlign: 'center', fontWeight: 800, color: '#3452FF' }}>{item.won}</td>
+                              <td style={{ textAlign: 'right', fontWeight: 800, color: '#3452FF' }}>{winRate}%</td>
                             </tr>
                           );
                         })}
@@ -461,7 +519,7 @@ export default function ReportsPage() {
                         <div style={{ fontSize: 24, fontWeight: 900, color: '#0F172A', marginTop: 6 }}>
                           {statusItem.count}
                         </div>
-                        <div style={{ fontSize: 11, fontWeight: 600, color: '#016139', marginTop: 4 }}>
+                        <div style={{ fontSize: 11, fontWeight: 600, color: '#3452FF', marginTop: 4 }}>
                           {data?.totalProjects > 0 ? Math.round((statusItem.count / data.totalProjects) * 100) : 0}% of Total
                         </div>
                       </div>
@@ -475,7 +533,7 @@ export default function ReportsPage() {
                 {/* Chart 1: Project Status Pipeline */}
                 <div className="card">
                   <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15 }}>
-                    <FolderKanban size={18} color="#016139" /> Project Pipeline Status Breakdown
+                    <FolderKanban size={18} color="#3452FF" /> Project Pipeline Status Breakdown
                   </h3>
                   <div style={{ height: 280, marginTop: 16 }}>
                     {data?.projectsByStatus?.length > 0 ? (
@@ -546,12 +604,12 @@ export default function ReportsPage() {
             <div>
               {/* KPI Cards */}
               <div className="grid-3" style={{ marginBottom: 24 }}>
-                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #016139' }}>
+                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #3452FF' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#64748B' }}>Total Active Employees</span>
-                    <Users size={20} color="#016139" />
+                    <Users size={20} color="#3452FF" />
                   </div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: '#016139', marginTop: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: '#3452FF', marginTop: 8 }}>
                     {data?.totalEmployees || 0}
                   </div>
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Active registered team members</p>
@@ -584,7 +642,7 @@ export default function ReportsPage() {
               <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                 <div style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                   <h3 className="card-title" style={{ margin: 0, fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Users size={18} color="#016139" /> Employee Attendance Summary Breakdown
+                    <Users size={18} color="#3452FF" /> Employee Attendance Summary Breakdown
                   </h3>
 
                   {/* Search Bar Box */}
@@ -618,7 +676,7 @@ export default function ReportsPage() {
                           const status = item._id?.status || 'present';
                           const statusBadgeColor =
                             status === 'present'
-                              ? { bg: '#E9F8F1', text: '#10B981', border: '#A3E6C5' }
+                              ? { bg: '#EEF2FF', text: '#3452FF', border: '#C7D2FE' }
                               : status === 'late'
                                 ? { bg: '#FFF7ED', text: '#EA580C', border: '#FED7AA' }
                                 : { bg: '#FEF2F2', text: '#DC2626', border: '#FECACA' };
@@ -686,12 +744,12 @@ export default function ReportsPage() {
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Total tracked client contracts</p>
                 </div>
 
-                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #10B981' }}>
+                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #3452FF' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#64748B' }}>Renewed Revenue Generated</span>
-                    <DollarSign size={20} color="#10B981" />
+                    <DollarSign size={20} color="#3452FF" />
                   </div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: '#047857', marginTop: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: '#2440EB', marginTop: 8 }}>
                     {formatCurrency(data?.renewalRevenue || 0)}
                   </div>
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Total collected from renewals</p>
@@ -750,12 +808,12 @@ export default function ReportsPage() {
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Cumulative billed invoice value</p>
                 </div>
 
-                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #10B981' }}>
+                <div className="card" style={{ padding: '18px 20px', borderLeft: '4px solid #3452FF' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#64748B' }}>Total Collected / Received</span>
-                    <CheckCircle2 size={20} color="#10B981" />
+                    <CheckCircle2 size={20} color="#3452FF" />
                   </div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: '#047857', marginTop: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: '#2440EB', marginTop: 8 }}>
                     {formatCurrency(data?.totals?.received || 0)}
                   </div>
                   <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>Realized revenue in bank</p>
@@ -778,7 +836,7 @@ export default function ReportsPage() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
                   <div>
                     <h3 className="card-title" style={{ margin: 0, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <TrendingUp size={18} color="#016139" /> Financial Revenue & Collections Trend
+                      <TrendingUp size={18} color="#3452FF" /> Financial Revenue & Collections Trend
                     </h3>
                     <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>
                       Visual comparison of Invoiced Billed Value vs Received Payments vs Pending Collections
@@ -800,12 +858,12 @@ export default function ReportsPage() {
                           borderRadius: 6,
                           fontSize: 12,
                           fontWeight: financeTimeframe === tf.key ? 800 : 600,
-                          background: financeTimeframe === tf.key ? '#016139' : 'transparent',
+                          background: financeTimeframe === tf.key ? '#3452FF' : 'transparent',
                           color: financeTimeframe === tf.key ? '#FFFFFF' : '#475569',
                           border: 'none',
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
-                          boxShadow: financeTimeframe === tf.key ? '0 2px 4px rgba(1,97,57,0.2)' : 'none',
+                          boxShadow: financeTimeframe === tf.key ? '0 2px 4px rgba(52, 82, 255,0.2)' : 'none',
                         }}
                       >
                         {tf.label}
@@ -824,8 +882,8 @@ export default function ReportsPage() {
                           <stop offset="95%" stopColor="#3B82F6" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="colorReceived" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#10B981" stopOpacity={0.4} />
-                          <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
+                          <stop offset="5%" stopColor="#3452FF" stopOpacity={0.4} />
+                          <stop offset="95%" stopColor="#3452FF" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="#EF4444" stopOpacity={0.4} />
@@ -838,7 +896,7 @@ export default function ReportsPage() {
                       <Tooltip formatter={(value) => formatCurrency(value)} />
                       <Legend verticalAlign="top" height={36} />
                       <Area type="monotone" dataKey="invoiced" name="Total Invoiced (₹)" stroke="#3B82F6" strokeWidth={2.5} fillOpacity={1} fill="url(#colorInvoiced)" />
-                      <Area type="monotone" dataKey="received" name="Amount Received (₹)" stroke="#10B981" strokeWidth={2.5} fillOpacity={1} fill="url(#colorReceived)" />
+                      <Area type="monotone" dataKey="received" name="Amount Received (₹)" stroke="#3452FF" strokeWidth={2.5} fillOpacity={1} fill="url(#colorReceived)" />
                       <Area type="monotone" dataKey="pending" name="Pending Balance (₹)" stroke="#EF4444" strokeWidth={2.5} fillOpacity={1} fill="url(#colorPending)" />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -849,7 +907,7 @@ export default function ReportsPage() {
               <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                 <div style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
                   <h3 className="card-title" style={{ margin: 0, fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <DollarSign size={18} color="#016139" /> Financial Payment Status Breakdown
+                    <DollarSign size={18} color="#3452FF" /> Financial Payment Status Breakdown
                   </h3>
                 </div>
                 {data?.summary?.length > 0 ? (
@@ -870,7 +928,7 @@ export default function ReportsPage() {
                               <strong style={{ color: '#0F172A' }}>{formatStatusName(item._id)}</strong>
                             </td>
                             <td style={{ textAlign: 'right', fontWeight: 700 }}>{formatCurrency(item.totalInvoice)}</td>
-                            <td style={{ textAlign: 'right', fontWeight: 800, color: '#10B981' }}>{formatCurrency(item.received)}</td>
+                            <td style={{ textAlign: 'right', fontWeight: 800, color: '#3452FF' }}>{formatCurrency(item.received)}</td>
                             <td style={{ textAlign: 'right', fontWeight: 800, color: '#EF4444' }}>{formatCurrency(item.pending)}</td>
                           </tr>
                         ))}

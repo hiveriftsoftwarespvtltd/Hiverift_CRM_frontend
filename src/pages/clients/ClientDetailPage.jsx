@@ -4,6 +4,7 @@ import { clientsAPI, projectsAPI, paymentsAPI, renewalsAPI } from '../../api';
 import { ArrowLeft, Building, Phone, Mail, FolderKanban, CreditCard, RefreshCw, Plus, FileText, Edit3, ShieldCheck, MapPin, FileCheck, Info } from 'lucide-react';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
+import HiveRiftLoader from '../../components/common/HiveRiftLoader';
 
 export default function ClientDetailPage() {
   const { id } = useParams();
@@ -97,7 +98,7 @@ export default function ClientDetailPage() {
     }
   };
 
-  if (loading) return <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" /></div>;
+  if (loading) return <HiveRiftLoader title="Loading Client 360" subtitle="Fetching client projects, payments & renewals..." />;
   if (!client) return <div>Client not found</div>;
 
   return (
@@ -110,7 +111,7 @@ export default function ClientDetailPage() {
       <div className="card" style={{ marginBottom: 24 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16 }}>
           <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-            <div className="avatar avatar-lg" style={{ background: '#014D3B', color: 'white', fontWeight: 800 }}>
+            <div className="avatar avatar-lg" style={{ background: '#1D35C7', color: 'white', fontWeight: 800 }}>
               {client.name?.charAt(0)}
             </div>
             <div>
@@ -210,7 +211,7 @@ export default function ClientDetailPage() {
         <div className="grid-3" style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
           <div>
             <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Total Business Value</div>
-            <div style={{ fontSize: 20, fontWeight: 700, color: '#10B981' }}>₹{client.totalBusiness?.toLocaleString() || 0}</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#3452FF' }}>₹{client.totalBusiness?.toLocaleString() || 0}</div>
           </div>
           <div>
             <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Pending Payments</div>
@@ -306,7 +307,7 @@ export default function ClientDetailPage() {
                       <tr key={py._id}>
                         <td style={{ fontWeight: 600 }}>{py.paymentNo}</td>
                         <td>₹{py.invoiceAmount?.toLocaleString()}</td>
-                        <td style={{ color: '#10B981', fontWeight: 600 }}>₹{py.receivedAmount?.toLocaleString()}</td>
+                        <td style={{ color: '#3452FF', fontWeight: 600 }}>₹{py.receivedAmount?.toLocaleString()}</td>
                         <td style={{ color: '#EF4444', fontWeight: 600 }}>₹{py.pendingAmount?.toLocaleString()}</td>
                         <td><span className={`badge badge-${py.status}`}>{py.status.toUpperCase()}</span></td>
                       </tr>

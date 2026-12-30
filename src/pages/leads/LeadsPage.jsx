@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { leadsAPI, usersAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
 import {
   Plus, Search, Filter, Phone, Mail, MessageSquare, UserPlus,
   MoreVertical, Eye, Edit3, Trash2, Calendar, RotateCcw, X, ShieldCheck, UserCheck,
-  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, FileSpreadsheet, Download, Clock, Upload
+  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, FileSpreadsheet, Download, Clock, Upload, FileText
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -12,34 +12,35 @@ import * as XLSX from 'xlsx';
 import LeadImportModal from '../../components/leads/LeadImportModal';
 
 const LEAD_STATUSES = ['all', 'new', 'assigned', 'not_connected', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
-const LEAD_SOURCES = ['META', 'facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+const LEAD_SOURCES = ['Facebook Ads', 'META', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+
+const formatIstYmd = (date = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(date);
+
+const shiftIstYmd = (ymd, deltaDays) => {
+  const [y, m, d] = ymd.split('-').map(Number);
+  const shifted = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return shifted.toISOString().slice(0, 10);
+};
 
 const getDateRange = (type) => {
-  const now = new Date();
-  const todayStr = now.toISOString().split('T')[0];
+  const todayStr = formatIstYmd(new Date());
 
   if (type === 'today') {
     return { startDate: todayStr, endDate: todayStr };
   }
   if (type === 'yesterday') {
-    const y = new Date();
-    y.setDate(y.getDate() - 1);
-    const yStr = y.toISOString().split('T')[0];
+    const yStr = shiftIstYmd(todayStr, -1);
     return { startDate: yStr, endDate: yStr };
   }
   if (type === 'last_7_days') {
-    const d = new Date();
-    d.setDate(d.getDate() - 7);
-    return { startDate: d.toISOString().split('T')[0], endDate: todayStr };
+    return { startDate: shiftIstYmd(todayStr, -7), endDate: todayStr };
   }
   if (type === 'last_30_days') {
-    const d = new Date();
-    d.setDate(d.getDate() - 30);
-    return { startDate: d.toISOString().split('T')[0], endDate: todayStr };
+    return { startDate: shiftIstYmd(todayStr, -30), endDate: todayStr };
   }
   if (type === 'this_month') {
-    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    return { startDate: startOfMonth.toISOString().split('T')[0], endDate: todayStr };
+    return { startDate: `${todayStr.slice(0, 8)}01`, endDate: todayStr };
   }
   return { startDate: '', endDate: '' };
 };
@@ -76,18 +77,38 @@ export default function LeadsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlFollowupParam = searchParams.get('followup') || '';
+  const urlStatusParam = searchParams.get('status') || '';
+  const urlAssignedParam = searchParams.get('assignedTo') || '';
+  const urlDateParam = searchParams.get('date') || '';
+  const urlResetParam = searchParams.get('reset') || '';
+  const hasUrlFilter = Boolean(urlFollowupParam || urlStatusParam || urlAssignedParam || urlDateParam || urlResetParam);
+
   const { user } = useAuth();
-  const isAdminOrManager = user?.role === 'admin' || user?.role === 'management';
+  const isAdminOrManager = ['admin', 'management', 'superadmin', 'super_admin'].includes(
+    (user?.role || '').toLowerCase().trim(),
+  );
 
   const [leads, setLeads] = useState([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('leads_statusTab') || 'all');
-  const [search, setSearch] = useState(() => sessionStorage.getItem('leads_search') || '');
-  const [sourceFilter, setSourceFilter] = useState(() => sessionStorage.getItem('leads_sourceFilter') || '');
-  const [meetingModeFilter, setMeetingModeFilter] = useState(() => sessionStorage.getItem('leads_meetingModeFilter') || '');
-  const [assignedFilter, setAssignedFilter] = useState(() => sessionStorage.getItem('leads_assignedFilter') || '');
-  const [dateFilter, setDateFilter] = useState(() => sessionStorage.getItem('leads_dateFilter') || 'all');
+  const [statusTab, setStatusTab] = useState(() => {
+    if (urlStatusParam && LEAD_STATUSES.includes(urlStatusParam)) return urlStatusParam;
+    if (hasUrlFilter) return 'all';
+    return sessionStorage.getItem('leads_statusTab') || 'all';
+  });
+  const [search, setSearch] = useState(() => (hasUrlFilter ? '' : (sessionStorage.getItem('leads_search') || '')));
+  const [sourceFilter, setSourceFilter] = useState(() => (hasUrlFilter ? '' : (sessionStorage.getItem('leads_sourceFilter') || '')));
+  const [meetingModeFilter, setMeetingModeFilter] = useState(() => (hasUrlFilter ? '' : (sessionStorage.getItem('leads_meetingModeFilter') || '')));
+  const [assignedFilter, setAssignedFilter] = useState(() => {
+    if (urlAssignedParam) return urlAssignedParam;
+    if (hasUrlFilter) return '';
+    return sessionStorage.getItem('leads_assignedFilter') || '';
+  });
+  const [dateFilter, setDateFilter] = useState(() => {
+    if (urlDateParam) return urlDateParam;
+    if (hasUrlFilter) return 'all';
+    return sessionStorage.getItem('leads_dateFilter') || 'all';
+  });
   const [customStartDate, setCustomStartDate] = useState('');
   const [customEndDate, setCustomEndDate] = useState('');
   const [salesUsers, setSalesUsers] = useState([]);
@@ -96,12 +117,35 @@ export default function LeadsPage() {
 
   // Pagination State
   const [page, setPage] = useState(() => {
+    if (hasUrlFilter) return 1;
     const saved = sessionStorage.getItem('leads_page');
     return saved ? parseInt(saved, 10) : 1;
   });
   const [limit, setLimit] = useState(20);
 
   const [selectedLeadIds, setSelectedLeadIds] = useState([]);
+
+  const lastUrlKeyRef = useRef(searchParams.toString());
+
+  useEffect(() => {
+    const currentKey = searchParams.toString();
+    if (currentKey === lastUrlKeyRef.current) return;
+    lastUrlKeyRef.current = currentKey;
+    if (!hasUrlFilter) return;
+    if (urlStatusParam && LEAD_STATUSES.includes(urlStatusParam)) {
+      setStatusTab(urlStatusParam);
+    } else {
+      setStatusTab('all');
+    }
+    setSearch('');
+    setSourceFilter('');
+    setMeetingModeFilter('');
+    setAssignedFilter(urlAssignedParam || '');
+    setDateFilter(urlDateParam || 'all');
+    setCustomStartDate('');
+    setCustomEndDate('');
+    setPage(1);
+  }, [searchParams, hasUrlFilter, urlStatusParam, urlFollowupParam, urlAssignedParam, urlDateParam, urlResetParam]);
 
   useEffect(() => {
     sessionStorage.setItem('leads_statusTab', statusTab);
@@ -209,7 +253,7 @@ export default function LeadsPage() {
           icon: 'info',
           title: 'No Data to Export',
           text: 'There are no lead records matching your current filter criteria.',
-          confirmButtonColor: '#016139'
+          confirmButtonColor: '#3452FF'
         });
         return;
       }
@@ -221,7 +265,7 @@ export default function LeadsPage() {
           'S.No': index + 1,
           'Lead ID': l.leadNo || `LEAD-${String(index + 1).padStart(4, '0')}`,
           'Created Date': l.createdAt ? new Date(l.createdAt).toLocaleDateString() : '',
-          'Client Name': l.name || '',
+          'Lead Name': l.name || '',
           'Company Name': l.company || '',
           'Phone': l.phone || '',
           'WhatsApp': l.whatsapp || l.phone || '',
@@ -286,6 +330,7 @@ export default function LeadsPage() {
   };
 
   const handleResetFilters = () => {
+    setStatusTab('all');
     setSearch('');
     setSourceFilter('');
     setMeetingModeFilter('');
@@ -294,11 +339,22 @@ export default function LeadsPage() {
     setCustomStartDate('');
     setCustomEndDate('');
     setPage(1);
+    if (hasUrlFilter) {
+      lastUrlKeyRef.current = '';
+      setSearchParams({}, { replace: true });
+    }
   };
 
   const handleStatusChange = (status) => {
     setStatusTab(status);
     setPage(1);
+    if (urlStatusParam || urlResetParam) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('status');
+      next.delete('reset');
+      lastUrlKeyRef.current = next.toString();
+      setSearchParams(next, { replace: true });
+    }
   };
 
   const handleSearchChange = (val) => {
@@ -342,7 +398,7 @@ export default function LeadsPage() {
   const handleOpenCreate = () => {
     setEditLead(null);
     setFormData({
-      name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'call', estimatedValue: '',
+      name: '', company: '', phone: '', whatsapp: '', email: '', city: '', requirement: '', source: 'website', meetingMode: 'call', status: 'new', estimatedValue: '',
       assignedTo: isAdminOrManager ? '' : (user?._id || ''),
       nextFollowup: ''
     });
@@ -402,7 +458,7 @@ export default function LeadsPage() {
           icon: 'warning',
           title: 'Invalid Phone Number',
           text: 'Phone number must be exactly 10 digits (e.g. 9876543210).',
-          confirmButtonColor: '#016139'
+          confirmButtonColor: '#3452FF'
         });
         return;
       }
@@ -414,7 +470,7 @@ export default function LeadsPage() {
             icon: 'warning',
             title: 'Invalid WhatsApp Number',
             text: 'WhatsApp number must be exactly 10 digits if provided.',
-            confirmButtonColor: '#016139'
+            confirmButtonColor: '#3452FF'
           });
           return;
         }
@@ -502,16 +558,24 @@ export default function LeadsPage() {
         icon: isDuplicate ? 'warning' : 'error',
         title: isDuplicate ? 'Duplicate Lead Error' : 'Error',
         text: errMsg,
-        confirmButtonColor: isDuplicate ? '#d33' : '#016139'
+        confirmButtonColor: isDuplicate ? '#d33' : '#3452FF'
       });
     }
   };
 
   const handleQuickWhatsApp = (lead, e) => {
     e?.stopPropagation();
-    const targetId = lead?.leadId || lead?._id;
-    if (targetId) {
-      navigate(`/whatsapp-inbox?leadId=${encodeURIComponent(targetId)}`);
+    const phone = lead?.whatsapp || lead?.phone || '';
+    const leadMongoId = lead?._id || '';
+    const leadCustomId = lead?.leadId || '';
+    const leadName = lead?.name || '';
+    if (leadMongoId || leadCustomId || phone) {
+      const q = new URLSearchParams();
+      if (leadMongoId) q.set('leadId', leadMongoId);
+      if (leadCustomId) q.set('crmLeadId', leadCustomId);
+      if (phone) q.set('phone', phone);
+      if (leadName) q.set('name', leadName);
+      navigate(`/whatsapp-inbox?${q.toString()}`);
     } else {
       navigate('/whatsapp-inbox');
     }
@@ -525,7 +589,7 @@ export default function LeadsPage() {
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#EF4444',
-      cancelButtonColor: '#9AA7A3',
+      cancelButtonColor: '#64748B',
       confirmButtonText: 'Yes, Delete',
     });
     if (res.isConfirmed) {
@@ -604,7 +668,7 @@ export default function LeadsPage() {
       text: `Are you sure you want to mark "${leadItem.name}" as WON? This will automatically create an active client profile.`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#10B981',
+      confirmButtonColor: '#3452FF',
       confirmButtonText: 'Yes, Convert to Client',
     });
     if (res.isConfirmed) {
@@ -624,80 +688,233 @@ export default function LeadsPage() {
     }
   };
 
-  const isFiltered = search || sourceFilter || dateFilter !== 'all' || customStartDate || customEndDate;
+  const handleQuickStatusChange = async (leadItem, newStatus, e) => {
+    e?.stopPropagation();
+    if (!newStatus || newStatus === leadItem.status) return;
+
+    if (newStatus === 'won') {
+      return handleConvertToClient(leadItem, e);
+    }
+
+    if (newStatus === 'lost') {
+      const { value: formValues } = await Swal.fire({
+        title: 'Mark Deal as Closed Lost',
+        html: `
+          <div style="text-align: left; font-size: 13px;">
+            <label style="font-weight: 600; display: block; margin-bottom: 6px; color: #374151;">Select Reason for Loss *</label>
+            <select id="swal-lost-reason-list" class="swal2-input" style="width: 100%; margin: 0 0 14px 0; font-size: 13px; height: 42px; border: 1px solid #d1d5db; border-radius: 6px;">
+              <option value="">-- Choose Reason --</option>
+              <option value="Price / Budget Constraint">Price / Budget Constraint</option>
+              <option value="Chose Competitor">Chose Competitor</option>
+              <option value="Scope / Requirement Not Matching">Scope / Requirement Not Matching</option>
+              <option value="Project Postponed / Client Not Ready">Project Postponed / Client Not Ready</option>
+              <option value="Unreachable / No Response After Multiple Attempts">Unreachable / No Response After Multiple Attempts</option>
+              <option value="Invalid / Fake Inquiry">Invalid / Fake Inquiry</option>
+              <option value="Other">Other Reason</option>
+            </select>
+            <label style="font-weight: 600; display: block; margin-bottom: 6px; color: #374151;">Additional Notes</label>
+            <textarea id="swal-lost-notes-list" class="swal2-textarea" style="width: 100%; margin: 0; font-size: 13px; height: 75px; border: 1px solid #d1d5db; border-radius: 6px;" placeholder="Optional context..."></textarea>
+          </div>
+        `,
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: 'Confirm Closed Lost',
+        confirmButtonColor: '#DC2626',
+        preConfirm: () => {
+          const reason = document.getElementById('swal-lost-reason-list').value;
+          const notes = document.getElementById('swal-lost-notes-list').value;
+          if (!reason) {
+            Swal.showValidationMessage('Please select a reason');
+            return false;
+          }
+          return notes ? `${reason} - ${notes}` : reason;
+        }
+      });
+
+      if (formValues) {
+        try {
+          await leadsAPI.updateStatus(leadItem._id, 'lost', formValues);
+          Swal.fire({ icon: 'info', title: 'Opportunity Marked Lost', timer: 1500, showConfirmButton: false });
+          fetchLeads();
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'Failed', text: 'Status update failed' });
+        }
+      }
+      return;
+    }
+
+    try {
+      await leadsAPI.updateStatus(leadItem._id, newStatus);
+      Swal.fire({ icon: 'success', title: `Stage: ${newStatus.replace('_', ' ').toUpperCase()}`, timer: 1200, showConfirmButton: false });
+      fetchLeads();
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Failed', text: 'Status update failed' });
+    }
+  };
+
+  const handleQuickAssign = async (leadId, newAssigneeId) => {
+    try {
+      await leadsAPI.assign(leadId, newAssigneeId);
+      const assigneeName = salesUsers.find(u => u._id === newAssigneeId)?.name;
+      Swal.fire({
+        icon: 'success',
+        title: assigneeName ? `Assigned to ${assigneeName}` : 'Lead Unassigned',
+        timer: 1200,
+        showConfirmButton: false
+      });
+      fetchLeads();
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Failed', text: err.response?.data?.message || 'Lead reassignment failed' });
+    }
+  };
+
+  const isFiltered =
+    search ||
+    sourceFilter ||
+    assignedFilter ||
+    meetingModeFilter ||
+    dateFilter !== 'all' ||
+    customStartDate ||
+    customEndDate;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      {/* Header */}
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box', gap: 14 }}>
+      {/* Emerald Hero Header */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '16px 22px',
+          color: '#FFFFFF',
+          boxShadow: '0 6px 20px rgba(52, 82, 255, 0.16)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 14,
+        }}
+      >
         <div>
-          <h1 className="page-title">Sales Leads</h1>
-          <p className="page-subtitle">Track, assign, edit, and nurture prospective business inquiries ({total} total)</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <span
+              style={{
+                fontSize: 10,
+                fontWeight: 800,
+                letterSpacing: '0.07em',
+                textTransform: 'uppercase',
+                background: 'rgba(255, 255, 255, 0.16)',
+                border: '1px solid rgba(255, 255, 255, 0.24)',
+                color: '#EEF2FF',
+                padding: '2px 9px',
+                borderRadius: 999,
+              }}
+            >
+              SALES PIPELINE
+            </span>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                color: '#C7D2FE',
+              }}
+            >
+              {total.toLocaleString('en-IN')} Total Leads
+            </span>
+          </div>
+          <h1 style={{ margin: 0, fontSize: 21, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+            Sales Leads
+          </h1>
+          <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'rgba(238, 242, 255, 0.88)' }}>
+            Track, assign, edit, and nurture prospective business inquiries across all lead channels.
+          </p>
         </div>
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <button
-            className="btn btn-secondary"
+            type="button"
             onClick={() => setShowImportModal(true)}
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
               fontWeight: 700,
-              border: '1.5px solid #016139',
-              color: '#016139',
-              background: '#F2FAF7',
-              padding: '8px 14px',
-              borderRadius: 8,
-              cursor: 'pointer'
+              fontSize: 12.5,
+              border: '1px solid rgba(255, 255, 255, 0.28)',
+              color: '#FFFFFF',
+              background: 'rgba(255, 255, 255, 0.14)',
+              padding: '8px 13px',
+              borderRadius: 9,
+              cursor: 'pointer',
             }}
             title="Import leads from Excel spreadsheet (.xlsx, .xls) or CSV file"
           >
-            <Upload size={16} color="#016139" />
+            <Upload size={15} />
             Import Excel / CSV
           </button>
           <button
-            className="btn btn-secondary"
+            type="button"
             onClick={handleExportExcel}
             disabled={exporting}
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
               fontWeight: 700,
-              border: '1.5px solid #10B981',
-              color: '#016139',
-              background: '#ECFDF5',
-              padding: '8px 14px',
-              borderRadius: 8,
-              cursor: exporting ? 'not-allowed' : 'pointer'
+              fontSize: 12.5,
+              border: '1px solid rgba(255, 255, 255, 0.28)',
+              color: '#FFFFFF',
+              background: 'rgba(255, 255, 255, 0.14)',
+              padding: '8px 13px',
+              borderRadius: 9,
+              cursor: exporting ? 'not-allowed' : 'pointer',
+              opacity: exporting ? 0.65 : 1,
             }}
             title="Export full leads database / filtered leads to Excel spreadsheet (.xlsx)"
           >
-            <FileSpreadsheet size={16} color="#016139" />
-            {exporting ? 'Exporting Excel...' : 'Export Excel'}
+            <FileSpreadsheet size={15} />
+            {exporting ? 'Exporting...' : 'Export Excel'}
           </button>
           {selectedLeadIds.length > 0 && (
             <button
-              className="btn"
+              type="button"
               style={{
                 background: '#DC2626',
                 color: '#FFFFFF',
                 fontWeight: 700,
-                display: 'flex',
+                fontSize: 12.5,
+                display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                padding: '8px 14px',
-                borderRadius: 8,
-                border: 'none',
-                cursor: 'pointer'
+                padding: '8px 13px',
+                borderRadius: 9,
+                border: '1px solid #FCA5A5',
+                cursor: 'pointer',
               }}
               onClick={handleBulkDeleteLeads}
             >
-              <Trash2 size={16} /> Delete Selected ({selectedLeadIds.length})
+              <Trash2 size={15} /> Delete Selected ({selectedLeadIds.length})
             </button>
           )}
-          <button className="btn btn-primary" onClick={handleOpenCreate}>
-            <Plus size={16} /> Add Lead
+          <button
+            type="button"
+            onClick={handleOpenCreate}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontWeight: 800,
+              fontSize: 12.5,
+              border: 'none',
+              color: '#1D35C7',
+              background: '#FFFFFF',
+              padding: '9px 15px',
+              borderRadius: 9,
+              cursor: 'pointer',
+              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.12)',
+            }}
+          >
+            <Plus size={15} /> Add Lead
           </button>
         </div>
       </div>
@@ -708,21 +925,22 @@ export default function LeadsPage() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '12px 18px',
+          padding: '10px 16px',
           borderRadius: 10,
-          marginBottom: 16,
           flexShrink: 0,
-          background: urlFollowupParam === 'overdue' ? '#FEF2F2' : '#EFF6FF',
-          border: urlFollowupParam === 'overdue' ? '1px solid #FCA5A5' : '1px solid #BFDBFE',
-          color: urlFollowupParam === 'overdue' ? '#991B1B' : '#1E40AF',
+          background: urlFollowupParam === 'overdue' ? '#FEF2F2' : urlFollowupParam === 'upcoming' ? '#EEF2FF' : '#EFF6FF',
+          border: urlFollowupParam === 'overdue' ? '1px solid #FCA5A5' : urlFollowupParam === 'upcoming' ? '1px solid #C7D2FE' : '1px solid #BFDBFE',
+          color: urlFollowupParam === 'overdue' ? '#991B1B' : urlFollowupParam === 'upcoming' ? '#1D35C7' : '#1E40AF',
           fontWeight: 700,
-          fontSize: 14
+          fontSize: 13.5
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span>
               {urlFollowupParam === 'overdue'
                 ? 'Showing Overdue Follow-up Leads (Requires Immediate Action)'
-                : 'Showing Today\'s Scheduled Follow-up Leads'}
+                : urlFollowupParam === 'upcoming'
+                  ? 'Showing Upcoming Scheduled Follow-up Leads (Future Dates)'
+                  : 'Showing Today\'s Scheduled Follow-up Leads'}
             </span>
           </div>
           <button
@@ -738,30 +956,69 @@ export default function LeadsPage() {
         </div>
       )}
 
-      {/* Status Tabs */}
-      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
-        <div className="status-tabs">
-          {LEAD_STATUSES.map(s => (
-            <button
-              key={s}
-              className={`status-tab ${statusTab === s ? 'active' : ''}`}
-              onClick={() => handleStatusChange(s)}
-            >
-              {s.toUpperCase()}
-            </button>
-          ))}
+      {/* Status Tabs Pill Strip */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          borderRadius: 12,
+          padding: '6px 8px',
+          overflowX: 'auto',
+          boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 'max-content' }}>
+          {LEAD_STATUSES.map((s) => {
+            const isActive = statusTab === s;
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => handleStatusChange(s)}
+                style={{
+                  border: 'none',
+                  borderRadius: 8,
+                  padding: '7px 13px',
+                  fontSize: 11.5,
+                  fontWeight: isActive ? 800 : 600,
+                  letterSpacing: '0.03em',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                  background: isActive ? '#3452FF' : 'transparent',
+                  color: isActive ? '#FFFFFF' : '#475569',
+                  boxShadow: isActive ? '0 2px 6px rgba(52, 82, 255, 0.25)' : 'none',
+                }}
+              >
+                {s.replace(/_/g, ' ').toUpperCase()}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Card Wrapper containing Filters, Table and Pagination */}
-      <div className="card" style={{ padding: 0, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', borderRadius: 12, border: '1px solid var(--border)' }}>
-        {/* Filters Bar with Date-Wise & Assigned Staff Filtering */}
-        <div className="filters-bar" style={{ borderRadius: '12px 12px 0 0', borderBottom: '1px solid var(--border)', display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', flexShrink: 0 }}>
-          <div className="search-box" style={{ minWidth: 240, flex: 1 }}>
+      <div className="card" style={{ padding: 0, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden', borderRadius: 14, border: '1px solid #E2E8F0', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' }}>
+        {/* Clean Filters Bar without clipped dropdown text */}
+        <div
+          className="filters-bar"
+          style={{
+            borderRadius: '14px 14px 0 0',
+            borderBottom: '1px solid #E2E8F0',
+            background: '#F8FAFC',
+            padding: '12px 16px',
+            display: 'flex',
+            gap: 10,
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <div className="search-box" style={{ minWidth: 250, flex: '1 1 280px', background: '#FFFFFF' }}>
             <Search />
             <input
               className="search-input"
-              placeholder="Search by name, company, phone, email, or assigned staff (e.g. Harsh)..."
+              placeholder="Search by name, company, phone, email, or assigned staff..."
               value={search}
               onChange={e => handleSearchChange(e.target.value)}
             />
@@ -771,7 +1028,14 @@ export default function LeadsPage() {
           {isAdminOrManager && (
             <select
               className="form-select"
-              style={{ maxWidth: 170, fontWeight: assignedFilter ? 700 : 400, borderColor: assignedFilter ? 'var(--primary)' : 'var(--border)' }}
+              style={{
+                width: 'auto',
+                minWidth: 175,
+                fontSize: 13,
+                background: '#FFFFFF',
+                fontWeight: assignedFilter ? 700 : 500,
+                borderColor: assignedFilter ? '#3452FF' : '#CBD5E1',
+              }}
               value={assignedFilter}
               onChange={e => handleAssignedChange(e.target.value)}
             >
@@ -785,7 +1049,14 @@ export default function LeadsPage() {
           {/* Source Filter */}
           <select
             className="form-select"
-            style={{ maxWidth: 140 }}
+            style={{
+              width: 'auto',
+              minWidth: 140,
+              fontSize: 13,
+              background: '#FFFFFF',
+              fontWeight: sourceFilter ? 700 : 500,
+              borderColor: sourceFilter ? '#3452FF' : '#CBD5E1',
+            }}
             value={sourceFilter}
             onChange={e => handleSourceChange(e.target.value)}
           >
@@ -798,7 +1069,14 @@ export default function LeadsPage() {
           {/* Meeting Mode Filter */}
           <select
             className="form-select"
-            style={{ maxWidth: 160, fontWeight: meetingModeFilter ? 700 : 400, borderColor: meetingModeFilter ? 'var(--primary)' : 'var(--border)' }}
+            style={{
+              width: 'auto',
+              minWidth: 185,
+              fontSize: 13,
+              background: '#FFFFFF',
+              fontWeight: meetingModeFilter ? 700 : 500,
+              borderColor: meetingModeFilter ? '#3452FF' : '#CBD5E1',
+            }}
             value={meetingModeFilter}
             onChange={e => { setMeetingModeFilter(e.target.value); setPage(1); }}
           >
@@ -809,26 +1087,31 @@ export default function LeadsPage() {
           </select>
 
           {/* Date Filter Dropdown */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <select
-              className="form-select"
-              style={{ minWidth: 150, fontWeight: dateFilter !== 'all' ? 700 : 400, borderColor: dateFilter !== 'all' ? 'var(--primary)' : 'var(--border)' }}
-              value={dateFilter}
-              onChange={e => handleDateFilterChange(e.target.value)}
-            >
-              <option value="all">All Dates</option>
-              <option value="today">Today</option>
-              <option value="yesterday">Yesterday</option>
-              <option value="last_7_days">Last 7 Days</option>
-              <option value="last_30_days">Last 30 Days</option>
-              <option value="this_month">This Month</option>
-              <option value="custom">Custom Date Range...</option>
-            </select>
-          </div>
+          <select
+            className="form-select"
+            style={{
+              width: 'auto',
+              minWidth: 160,
+              fontSize: 13,
+              background: '#FFFFFF',
+              fontWeight: dateFilter !== 'all' ? 700 : 500,
+              borderColor: dateFilter !== 'all' ? '#3452FF' : '#CBD5E1',
+            }}
+            value={dateFilter}
+            onChange={e => handleDateFilterChange(e.target.value)}
+          >
+            <option value="all">All Dates</option>
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="last_7_days">Last 7 Days</option>
+            <option value="last_30_days">Last 30 Days</option>
+            <option value="this_month">This Month</option>
+            <option value="custom">Custom Date Range...</option>
+          </select>
 
           {/* Custom Date Pickers */}
           {dateFilter === 'custom' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '4px 8px', borderRadius: 8, border: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#FFFFFF', padding: '4px 8px', borderRadius: 8, border: '1px solid #CBD5E1' }}>
               <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)' }}>From:</span>
               <input
                 type="date"
@@ -851,8 +1134,9 @@ export default function LeadsPage() {
           {/* Reset Filters Quick Button */}
           {isFiltered && (
             <button
+              type="button"
               className="btn btn-secondary btn-sm"
-              style={{ padding: '6px 12px', fontSize: 12, fontWeight: 600, color: '#DC2626', borderColor: '#FECACA' }}
+              style={{ padding: '7px 12px', fontSize: 12, fontWeight: 700, color: '#DC2626', borderColor: '#FECACA', background: '#FEF2F2' }}
               onClick={handleResetFilters}
             >
               <RotateCcw size={12} /> Clear Filters
@@ -891,7 +1175,7 @@ export default function LeadsPage() {
                         type="checkbox"
                         checked={leads.length > 0 && selectedLeadIds.length === leads.length}
                         onChange={handleSelectAllLeads}
-                        style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                        style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#3452FF' }}
                       />
                     </th>
                     <th>Lead ID & Date</th>
@@ -913,7 +1197,7 @@ export default function LeadsPage() {
                           type="checkbox"
                           checked={selectedLeadIds.includes(lead._id)}
                           onChange={(e) => handleSelectOneLead(lead._id, e)}
-                          style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                          style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#3452FF' }}
                         />
                       </td>
                       <td>
@@ -951,7 +1235,7 @@ export default function LeadsPage() {
                           }
                           if (m === 'call') {
                             return (
-                              <span className="badge" style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 600, fontSize: 10.5, padding: '2px 8px' }}>
+                              <span className="badge" style={{ background: '#EEF2FF', color: '#2440EB', border: '1px solid #C7D2FE', fontWeight: 600, fontSize: 10.5, padding: '2px 8px' }}>
                                 Phone Call
                               </span>
                             );
@@ -968,14 +1252,37 @@ export default function LeadsPage() {
                       </td>
                       <td>
                         <span className="badge badge-secondary" style={{ textTransform: 'uppercase', fontSize: 10 }}>
-                          {lead.source}
+                          {lead.source && (lead.source.toUpperCase() === 'FACEBOOK' || lead.source.toUpperCase() === 'META') ? 'META' : lead.source}
                         </span>
                       </td>
                       <td style={{ fontWeight: 600 }}>
                         {lead.estimatedValue ? `₹${Number(lead.estimatedValue).toLocaleString('en-IN')}` : '₹0'}
                       </td>
-                      <td>
-                        {lead.assignedTo ? (
+                      <td onClick={e => e.stopPropagation()}>
+                        {isAdminOrManager ? (
+                          <select
+                            className="form-select"
+                            style={{
+                              fontSize: 12,
+                              padding: '4px 8px',
+                              minWidth: 135,
+                              height: 30,
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                              borderColor: lead.assignedTo ? 'var(--border)' : '#fca5a5',
+                              color: lead.assignedTo ? 'var(--text-primary)' : '#b91c1c',
+                            }}
+                            value={lead.assignedTo?._id || lead.assignedTo || ''}
+                            onChange={e => handleQuickAssign(lead._id, e.target.value)}
+                          >
+                            <option value="">Unassigned</option>
+                            {salesUsers.map(u => (
+                              <option key={u._id} value={u._id}>
+                                {u.name}
+                              </option>
+                            ))}
+                          </select>
+                        ) : lead.assignedTo ? (
                           <div>
                             <div style={{ fontWeight: 600, fontSize: 12 }}>{lead.assignedTo.name}</div>
                             <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lead.assignedTo.role}</div>
@@ -984,29 +1291,63 @@ export default function LeadsPage() {
                           <span style={{ color: 'var(--text-muted)', fontSize: 12, fontStyle: 'italic' }}>Unassigned</span>
                         )}
                       </td>
-                      <td>
-                        <span className={`badge badge-${lead.status}`}>
-                          {lead.status.toUpperCase()}
-                        </span>
+                      <td onClick={e => e.stopPropagation()}>
+                        <select
+                          className={`badge badge-${lead.status}`}
+                          style={{
+                            cursor: 'pointer',
+                            outline: 'none',
+                            fontWeight: 700,
+                            padding: '3px 8px',
+                            borderRadius: 6,
+                            textTransform: 'uppercase',
+                            fontSize: 11,
+                            border: '1px solid var(--border)'
+                          }}
+                          value={lead.status}
+                          onChange={(e) => handleQuickStatusChange(lead, e.target.value, e)}
+                          title="Click to progress pipeline stage"
+                        >
+                          <option value="new">NEW</option>
+                          <option value="assigned">ASSIGNED</option>
+                          <option value="not_connected">NOT CONNECTED</option>
+                          <option value="contacted">CONTACTED</option>
+                          <option value="interested">INTERESTED</option>
+                          <option value="requirement">REQUIREMENT</option>
+                          <option value="quotation">QUOTATION</option>
+                          <option value="negotiation">NEGOTIATION</option>
+                          <option value="won">WON (CLIENT)</option>
+                          <option value="lost">LOST</option>
+                        </select>
                       </td>
                       <td>
                         <div className="table-actions" onClick={e => e.stopPropagation()} style={{ display: 'flex', gap: 4 }}>
                           <button
                             className="btn btn-ghost btn-sm"
-                            style={{ color: '#25D366', padding: '4px 6px' }}
+                            style={{ color: '#3452FF', padding: '4px 6px' }}
+                            onClick={(e) => { e.stopPropagation(); navigate(`/quotations?lead=${lead._id}`); }}
+                            title="Create / View Quotation"
+                          >
+                            <FileText size={15} />
+                          </button>
+                          <button
+                            className="btn btn-ghost btn-sm"
+                            style={{ color: '#3452FF', padding: '4px 6px' }}
                             onClick={(e) => handleQuickWhatsApp(lead, e)}
                             title="Chat on WhatsApp"
                           >
                             <MessageSquare size={15} />
                           </button>
-                          <button
-                            className="btn btn-ghost btn-sm"
-                            style={{ color: '#016139', padding: '4px 6px' }}
-                            onClick={(e) => handleConvertToClient(lead, e)}
-                            title="Convert directly to Client"
-                          >
-                            <UserCheck size={15} />
-                          </button>
+                          {lead.status === 'won' && (
+                            <button
+                              className="btn btn-ghost btn-sm"
+                              style={{ color: '#3452FF', padding: '4px 6px' }}
+                              onClick={(e) => { e.stopPropagation(); navigate('/clients'); }}
+                              title="Deal Won - View in Client Directory"
+                            >
+                              <UserCheck size={15} />
+                            </button>
+                          )}
                           <button
                             className="btn btn-ghost btn-sm"
                             onClick={(e) => { e.stopPropagation(); navigate(`/leads/${lead._id}`); }}
@@ -1286,16 +1627,16 @@ export default function LeadsPage() {
                   {(() => {
                     const currentMode = normalizeMeetingMode(formData.meetingMode);
                     return (
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+                      <div className="crm-grid-3-responsive" style={{ gap: 10 }}>
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, meetingMode: 'call' })}
                           style={{
                             padding: '8px 12px',
                             borderRadius: 6,
-                            border: currentMode === 'call' ? '1.5px solid #059669' : '1px solid #cbd5e1',
-                            background: currentMode === 'call' ? '#ecfdf5' : '#ffffff',
-                            color: currentMode === 'call' ? '#047857' : '#475569',
+                            border: currentMode === 'call' ? '1.5px solid #3452FF' : '1px solid #cbd5e1',
+                            background: currentMode === 'call' ? '#EEF2FF' : '#ffffff',
+                            color: currentMode === 'call' ? '#2440EB' : '#475569',
                             fontWeight: 600,
                             fontSize: 12,
                             cursor: 'pointer',
@@ -1397,7 +1738,7 @@ export default function LeadsPage() {
                         className="form-input"
                         disabled
                         value={`${user?.name || 'You'} (${user?.role?.toUpperCase() || 'Sales'})`}
-                        style={{ background: '#f8fafc', color: '#016139', fontWeight: 700, borderColor: '#a7f3d0' }}
+                        style={{ background: '#f8fafc', color: '#3452FF', fontWeight: 700, borderColor: '#C7D2FE' }}
                       />
                     </div>
                   )}
@@ -1413,7 +1754,7 @@ export default function LeadsPage() {
                         onChange={e => setFormData({ ...formData, status: e.target.value })}
                         style={{
                           fontWeight: 700,
-                          color: formData.status === 'won' ? '#016139' : formData.status === 'lost' ? '#DC2626' : 'var(--text-heading)'
+                          color: formData.status === 'won' ? '#3452FF' : formData.status === 'lost' ? '#DC2626' : 'var(--text-heading)'
                         }}
                       >
                         {LEAD_STATUSES.filter(s => s !== 'all').map(s => (
@@ -1474,8 +1815,8 @@ export default function LeadsPage() {
                             fontSize: '12.5px',
                             cursor: 'pointer',
                             flexShrink: 0,
-                            background: formData.followupAmPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
-                            color: formData.followupAmPm === 'PM' ? '#1E40AF' : '#016139',
+                            background: formData.followupAmPm === 'PM' ? '#DBEAFE' : '#EEF2FF',
+                            color: formData.followupAmPm === 'PM' ? '#1E40AF' : '#3452FF',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                           }}
                         >
@@ -1538,8 +1879,8 @@ export default function LeadsPage() {
                             fontSize: '12.5px',
                             cursor: 'pointer',
                             flexShrink: 0,
-                            background: formData.followupAmPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
-                            color: formData.followupAmPm === 'PM' ? '#1E40AF' : '#016139',
+                            background: formData.followupAmPm === 'PM' ? '#DBEAFE' : '#EEF2FF',
+                            color: formData.followupAmPm === 'PM' ? '#1E40AF' : '#3452FF',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                           }}
                         >

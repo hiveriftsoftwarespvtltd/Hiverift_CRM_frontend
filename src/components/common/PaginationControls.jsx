@@ -39,7 +39,7 @@ export default function PaginationControls({ currentPage, totalPages, totalItems
         <strong style={{ color: 'var(--primary)', fontWeight: 800 }}>{totalItems}</strong> entries
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button
           type="button"
           className="btn btn-sm btn-secondary"

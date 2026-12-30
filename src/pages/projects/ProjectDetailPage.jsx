@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { projectsAPI, tasksAPI, usersAPI } from '../../api';
-import { ArrowLeft, CheckSquare, Plus, Calendar, User, FolderKanban, Clock, Send, ShieldCheck, Tag, RefreshCw, CheckCircle2, Paperclip, FileText, UploadCloud, Download, Trash2, X } from 'lucide-react';
+import { ArrowLeft, CheckSquare, Plus, Calendar, User, FolderKanban, Clock, Send, ShieldCheck, Tag, RefreshCw, CheckCircle2, Paperclip, FileText, UploadCloud, Download, Trash2, X, Phone, Mail, MessageSquare, Building, MapPin, Copy, ExternalLink } from 'lucide-react';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
+import HiveRiftLoader from '../../components/common/HiveRiftLoader';
 
 const PROJECT_STATUSES = ['assigned', 'started', 'in_progress', 'review', 'client_review', 'completed', 'on_hold', 'cancelled'];
 const TASK_PRIORITIES = ['low', 'medium', 'high', 'critical'];
@@ -23,9 +24,10 @@ export default function ProjectDetailPage() {
 
   // Create Task Modal
   const [showTaskModal, setShowTaskModal] = useState(false);
-  const [taskData, setTaskData] = useState({
-    title: '', description: '', assignedTo: '', priority: 'medium', dueDate: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0]
-  });
+  const emptyTaskData = {
+    title: '', description: '', assignedTo: '', priority: 'medium', dueDate: ''
+  };
+  const [taskData, setTaskData] = useState(emptyTaskData);
 
   const [noteText, setNoteText] = useState('');
 
@@ -111,7 +113,7 @@ export default function ProjectDetailPage() {
       await tasksAPI.create(payload);
       Swal.fire({ icon: 'success', title: 'Task Created!', timer: 1200, showConfirmButton: false });
       setShowTaskModal(false);
-      setTaskData({ title: '', description: '', assignedTo: '', priority: 'medium', dueDate: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0] });
+      setTaskData(emptyTaskData);
       fetchProjectAndTasks();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || 'Failed to create task' });
@@ -191,7 +193,7 @@ export default function ProjectDetailPage() {
     document.body.removeChild(link);
   };
 
-  if (loading) return <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" /></div>;
+  if (loading) return <HiveRiftLoader title="Loading Project Workspace" subtitle="Fetching tasks, milestones & client files..." />;
   if (!project) return <div>Project not found</div>;
 
   const completedTasksCount = tasks.filter(t => t.status === 'completed').length;
@@ -213,13 +215,37 @@ export default function ProjectDetailPage() {
                 {project.projectId}
               </span>
             </div>
-            <div style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4 }}>
-              Client: <strong>{project.client?.name}</strong> • Department: <strong>{project.department?.replace('_', ' ').toUpperCase()}</strong>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8, fontSize: 13, color: 'var(--text-secondary)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Building size={14} style={{ color: 'var(--primary)' }} />
+                <span>Client: </span>
+                <strong style={{ color: 'var(--text-heading)' }}>{project.client?.name || 'No Client Assigned'}</strong>
+                {project.client?.company && <span>({project.client.company})</span>}
+              </div>
+              {project.client?.phone && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <Phone size={13} style={{ color: '#3452FF' }} />
+                  <a
+                    href={`tel:${project.client.phone}`}
+                    style={{ color: '#3452FF', fontWeight: 700, textDecoration: 'none' }}
+                    title="Call client"
+                  >
+                    {project.client.phone}
+                  </a>
+                </div>
+              )}
+              <div>• Department: <strong>{project.department?.replace('_', ' ').toUpperCase()}</strong></div>
             </div>
           </div>
 
           <div style={{ display: 'flex', gap: 10 }}>
-            <button className="btn btn-primary" onClick={() => setShowTaskModal(true)}>
+            <button
+              className="btn btn-primary"
+              onClick={() => {
+                setTaskData(emptyTaskData);
+                setShowTaskModal(true);
+              }}
+            >
               <Plus size={16} /> Add Task
             </button>
           </div>
@@ -237,7 +263,7 @@ export default function ProjectDetailPage() {
               )}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 18, fontWeight: 800, color: project.progress === 100 ? '#10B981' : 'var(--primary)' }}>
+              <span style={{ fontSize: 18, fontWeight: 800, color: project.progress === 100 ? '#3452FF' : 'var(--primary)' }}>
                 {project.progress}%
               </span>
             </div>
@@ -249,7 +275,7 @@ export default function ProjectDetailPage() {
               className="progress-bar-fill"
               style={{
                 width: `${project.progress}%`,
-                background: project.progress === 100 ? '#10B981' : 'linear-gradient(90deg, #016139 0%, #10B981 100%)',
+                background: project.progress === 100 ? '#3452FF' : 'linear-gradient(90deg, #3452FF 0%, #3452FF 100%)',
                 borderRadius: 6,
                 transition: 'width 0.4s ease',
               }}
@@ -272,7 +298,7 @@ export default function ProjectDetailPage() {
                       fontSize: 11,
                       fontWeight: 700,
                       borderRadius: 6,
-                      background: project.progress === p ? '#016139' : undefined,
+                      background: project.progress === p ? '#3452FF' : undefined,
                     }}
                   >
                     {p}%
@@ -290,7 +316,7 @@ export default function ProjectDetailPage() {
                   step="5"
                   value={project.progress}
                   onChange={e => handleProgressChange(e.target.value)}
-                  style={{ width: 120, cursor: 'pointer', accentColor: '#016139' }}
+                  style={{ width: 120, cursor: 'pointer', accentColor: '#3452FF' }}
                 />
               </div>
             </div>
@@ -317,15 +343,71 @@ export default function ProjectDetailPage() {
         </div>
       </div>
 
-      <div className="grid-3" style={{ gridTemplateColumns: '2fr 1fr' }}>
+      <div className="crm-grid-split-2-1">
         {/* Left column — Tasks & Requirements */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Tasks List */}
           <div className="card">
             <div className="card-header">
               <h3 className="card-title">Project Tasks ({tasks.length})</h3>
-              <button className="btn btn-ghost btn-sm" onClick={() => setShowTaskModal(true)}>+ Add Task</button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigate(`/tasks?project=${id}`)}
+                  title="Open this project in full Task Tracker"
+                  style={{ display: 'flex', alignItems: 'center', gap: 6 }}
+                >
+                  <FolderKanban size={13} style={{ color: 'var(--primary)' }} />
+                  Open in Task Tracker
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    setTaskData(emptyTaskData);
+                    setShowTaskModal(true);
+                  }}
+                >
+                  <Plus size={13} /> Add Task
+                </button>
+              </div>
             </div>
+
+            {/* Project Task Mini Summary Bar */}
+            {tasks.length > 0 && (() => {
+              const completedCount = tasks.filter(t => ['completed', 'done', 'DONE', 'COMPLETED'].includes(t.status)).length;
+              const inProgressCount = tasks.filter(t => ['in_progress', 'IN_PROGRESS'].includes(t.status)).length;
+              const overdueCount = tasks.filter(t => !['completed', 'done', 'DONE', 'COMPLETED'].includes(t.status) && t.dueDate && new Date(t.dueDate) < new Date()).length;
+              const calculatedProgress = Math.round((completedCount / tasks.length) * 100);
+
+              return (
+                <div style={{ padding: '10px 20px', background: '#F8FAFC', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 12 }}>
+                    <span>Total: <strong>{tasks.length}</strong></span>
+                    <span style={{ color: '#1D35C7' }}>Done: <strong>{completedCount}</strong></span>
+                    <span style={{ color: '#2563EB' }}>In Progress: <strong>{inProgressCount}</strong></span>
+                    {overdueCount > 0 && (
+                      <span style={{ color: '#DC2626', fontWeight: 700 }}>Overdue: {overdueCount}</span>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
+                    <span>Task Velocity: <strong>{calculatedProgress}%</strong></span>
+                    {project.progress !== calculatedProgress && (
+                      <button
+                        type="button"
+                        onClick={() => handleProgressChange(calculatedProgress)}
+                        className="btn btn-ghost btn-sm"
+                        style={{ fontSize: 11, padding: '2px 8px', color: 'var(--primary)' }}
+                        title="Sync project progress percentage with task completion"
+                      >
+                        Sync Progress
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
 
             {tasks.length === 0 ? (
               <p style={{ color: 'var(--text-muted)', fontSize: 13, padding: '16px 20px' }}>No tasks created for this project yet.</p>
@@ -347,7 +429,14 @@ export default function ProjectDetailPage() {
                         .slice((taskPage - 1) * 7, taskPage * 7)
                         .map(t => (
                         <tr key={t._id}>
-                          <td style={{ fontWeight: 600 }}>{t.title}</td>
+                          <td style={{ fontWeight: 600 }}>
+                            {t.title}
+                            {t.clientApproved && (
+                              <span style={{ marginLeft: 8, fontSize: 10, background: '#EEF2FF', color: '#2440EB', border: '1px solid #93C5FD', padding: '2px 6px', borderRadius: 4, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                                <CheckCircle2 size={11} /> Client Approved
+                              </span>
+                            )}
+                          </td>
                           <td>{t.assignedTo?.name || 'Unassigned'}</td>
                           <td><span className={`badge badge-${t.priority}`}>{t.priority.toUpperCase()}</span></td>
                           <td style={{ fontSize: 12 }}>{new Date(t.dueDate).toLocaleDateString()}</td>
@@ -355,12 +444,13 @@ export default function ProjectDetailPage() {
                             <select
                               className="form-select"
                               style={{ padding: '3px 8px', fontSize: 12, width: 'auto', fontWeight: 600 }}
-                              value={t.status}
+                              value={t.status?.toLowerCase()}
                               onChange={e => handleTaskStatusChange(t._id, e.target.value)}
                             >
                               <option value="todo">TO DO</option>
                               <option value="in_progress">IN PROGRESS</option>
                               <option value="review">REVIEW</option>
+                              <option value="approved">APPROVED</option>
                               <option value="completed">COMPLETED</option>
                             </select>
                           </td>
@@ -519,6 +609,137 @@ export default function ProjectDetailPage() {
 
         {/* Right column — Details */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          {/* Client & Contact Details Card */}
+          <div className="card" style={{ border: '1px solid #C7D2FE', background: '#F5F7FF' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Building size={18} style={{ color: '#3452FF' }} />
+                <h3 className="card-title" style={{ margin: 0, color: '#3452FF', fontSize: 15 }}>Client & Contact Details</h3>
+              </div>
+              <span className="badge" style={{ background: '#EEF2FF', color: '#3452FF', fontWeight: 700, fontSize: 11 }}>
+                Project Client
+              </span>
+            </div>
+
+            {project.client ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13 }}>
+                <div>
+                  <div style={{ fontSize: 11, color: '#2440EB', fontWeight: 700, textTransform: 'uppercase' }}>Client Name</div>
+                  <div style={{ fontWeight: 800, color: '#1D35C7', fontSize: 15 }}>{project.client.name}</div>
+                  {project.client.company && (
+                    <div style={{ fontSize: 12, color: '#2440EB', fontWeight: 600 }}>{project.client.company}</div>
+                  )}
+                </div>
+
+                {/* Phone / Mobile */}
+                <div style={{ borderTop: '1px solid #C7D2FE', paddingTop: 10 }}>
+                  <div style={{ fontSize: 11, color: '#2440EB', fontWeight: 700, textTransform: 'uppercase', marginBottom: 4 }}>
+                    Mobile / Contact No.
+                  </div>
+                  {project.client.phone ? (
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <a
+                        href={`tel:${project.client.phone}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          fontSize: 14,
+                          fontWeight: 700,
+                          color: '#3452FF',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <Phone size={15} style={{ color: '#3452FF' }} />
+                        {project.client.phone}
+                      </a>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        style={{ padding: '2px 6px', color: '#2440EB' }}
+                        title="Copy Mobile Number"
+                        onClick={() => {
+                          navigator.clipboard.writeText(project.client.phone);
+                          Swal.fire({ icon: 'success', title: 'Copied!', text: `Phone number ${project.client.phone} copied to clipboard`, timer: 1200, showConfirmButton: false });
+                        }}
+                      >
+                        <Copy size={13} />
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>Not provided</div>
+                  )}
+                </div>
+
+                {/* WhatsApp */}
+                {(project.client.whatsapp || project.client.phone) && (
+                  <div style={{ borderTop: '1px solid #C7D2FE', paddingTop: 10 }}>
+                    <div style={{ fontSize: 11, color: '#2440EB', fontWeight: 700, textTransform: 'uppercase', marginBottom: 4 }}>
+                      WhatsApp
+                    </div>
+                    <a
+                      href={`https://wa.me/${(project.client.whatsapp || project.client.phone).replace(/[^0-9]/g, '')}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: '#3452FF',
+                        textDecoration: 'none',
+                        background: '#EEF2FF',
+                        padding: '6px 12px',
+                        borderRadius: 6,
+                        width: 'fit-content',
+                      }}
+                    >
+                      <MessageSquare size={13} />
+                      Chat on WhatsApp ({project.client.whatsapp || project.client.phone})
+                    </a>
+                  </div>
+                )}
+
+                {/* Email */}
+                {project.client.email && (
+                  <div style={{ borderTop: '1px solid #C7D2FE', paddingTop: 10 }}>
+                    <div style={{ fontSize: 11, color: '#2440EB', fontWeight: 700, textTransform: 'uppercase', marginBottom: 4 }}>
+                      Email Address
+                    </div>
+                    <a
+                      href={`mailto:${project.client.email}`}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#3452FF', fontWeight: 600, textDecoration: 'none', wordBreak: 'break-all' }}
+                    >
+                      <Mail size={14} style={{ color: '#3452FF' }} />
+                      {project.client.email}
+                    </a>
+                  </div>
+                )}
+
+                {/* Address / Location */}
+                {(project.client.city || project.client.address) && (
+                  <div style={{ borderTop: '1px solid #C7D2FE', paddingTop: 10 }}>
+                    <div style={{ fontSize: 11, color: '#2440EB', fontWeight: 700, textTransform: 'uppercase', marginBottom: 4 }}>
+                      Location
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 12, color: '#1D35C7' }}>
+                      <MapPin size={14} style={{ color: '#3452FF', flexShrink: 0, marginTop: 2 }} />
+                      <div>
+                        {project.client.address && <div>{project.client.address}</div>}
+                        {project.client.city && <div style={{ fontWeight: 600 }}>{project.client.city}</div>}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>
+                No client details linked to this project.
+              </div>
+            )}
+          </div>
+
           <div className="card">
             <h3 className="card-title" style={{ marginBottom: 16 }}>Project Meta</h3>
 
@@ -537,18 +758,18 @@ export default function ProjectDetailPage() {
                           key={idx}
                           style={{
                             padding: '8px 10px',
-                            background: '#ECFDF5',
-                            border: '1px solid #A7F3D0',
+                            background: '#EEF2FF',
+                            border: '1px solid #C7D2FE',
                             borderRadius: 8,
                           }}
                         >
-                          <div style={{ fontWeight: 700, color: '#016139', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <User size={14} color="#059669" />
+                          <div style={{ fontWeight: 700, color: '#3452FF', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <User size={14} color="#3452FF" />
                             {devName}
-                            <span style={{ fontSize: 11, color: '#047857', fontWeight: 600 }}>({devRole})</span>
+                            <span style={{ fontSize: 11, color: '#2440EB', fontWeight: 600 }}>({devRole})</span>
                           </div>
                           {m.roleTask && (
-                            <div style={{ fontSize: 12, color: '#064E3B', marginTop: 4, fontWeight: 600, paddingLeft: 20 }}>
+                            <div style={{ fontSize: 12, color: '#1D35C7', marginTop: 4, fontWeight: 600, paddingLeft: 20 }}>
                               • {m.roleTask}
                             </div>
                           )}
@@ -591,7 +812,7 @@ export default function ProjectDetailPage() {
           <div className="modal">
             <div className="modal-header">
               <h3 className="modal-title">Create Project Task</h3>
-              <button className="modal-close" onClick={() => setShowTaskModal(false)}>×</button>
+              <button className="modal-close" onClick={() => { setShowTaskModal(false); setTaskData(emptyTaskData); }}>×</button>
             </div>
             <form onSubmit={handleCreateTask}>
               <div className="modal-body">
@@ -605,7 +826,7 @@ export default function ProjectDetailPage() {
                     <label className="form-label required">Assign To</label>
                     <select className="form-select" required value={taskData.assignedTo} onChange={e => setTaskData({ ...taskData, assignedTo: e.target.value })}>
                       <option value="">Select Developer</option>
-                      {users.map(u => <option key={u._id} value={u._id}>{u.name}</option>)}
+                       {users.map(u => <option key={u._id} value={u._id}>{u.name}</option>)}
                     </select>
                   </div>
                   <div className="form-group">
@@ -622,7 +843,7 @@ export default function ProjectDetailPage() {
                 </div>
               </div>
               <div className="modal-footer">
-                <button type="button" className="btn btn-secondary" onClick={() => setShowTaskModal(false)}>Cancel</button>
+                <button type="button" className="btn btn-secondary" onClick={() => { setShowTaskModal(false); setTaskData(emptyTaskData); }}>Cancel</button>
                 <button type="submit" className="btn btn-primary">Create Task</button>
               </div>
             </form>

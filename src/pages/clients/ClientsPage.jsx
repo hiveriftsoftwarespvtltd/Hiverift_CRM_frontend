@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { clientsAPI, leadsAPI } from '../../api';
+import { clientsAPI, leadsAPI, usersAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
-import { UserCheck, Search, Plus, Eye, Edit3, Phone, Mail, Building, Trash2, FolderKanban, FileText, CreditCard, ShieldCheck, Sparkles, CheckCircle, Info } from 'lucide-react';
+import { UserCheck, Search, Plus, Eye, Edit3, Phone, Mail, Building, Trash2, FolderKanban, FileText, CreditCard, ShieldCheck, Sparkles, CheckCircle, Info, Globe } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
@@ -189,35 +189,160 @@ export default function ClientsPage() {
     }
   };
 
+  // Invite Client to Portal — creates a User with role=client & clientRef
+  const handleInviteToPortal = async (client, e) => {
+    e.stopPropagation();
+    const { value: formValues } = await Swal.fire({
+      title: 'Create Portal Login',
+      html: `
+        <p style="font-size:13px;color:#475569;margin-bottom:12px">
+          Create a login for <strong>${client.name}</strong> (${client.company || client.clientId}) so they can access their Client Portal.
+        </p>
+        <input id="swal-email" class="swal2-input" placeholder="Client Email" value="${client.email || ''}" style="font-size:14px" />
+        <input id="swal-password" class="swal2-input" placeholder="Temporary Password (min 6 chars)" type="text" style="font-size:14px" />
+      `,
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Create Portal Login',
+      confirmButtonColor: '#4F46E5',
+      preConfirm: () => {
+        const email = document.getElementById('swal-email').value.trim();
+        const password = document.getElementById('swal-password').value.trim();
+        if (!email) { Swal.showValidationMessage('Email is required'); return false; }
+        if (!password || password.length < 6) { Swal.showValidationMessage('Password must be at least 6 characters'); return false; }
+        return { email, password };
+      },
+    });
+
+    if (formValues) {
+      try {
+        await usersAPI.create({
+          name: client.name,
+          email: formValues.email,
+          password: formValues.password,
+          phone: client.phone || '',
+          role: 'client',
+          department: 'Client',
+          designation: 'Client Representative',
+          clientRef: client._id,
+        });
+        Swal.fire({
+          icon: 'success',
+          title: 'Portal Login Created!',
+          html: `
+            <p><strong>${client.name}</strong> can now login at:</p>
+            <code style="background:#F1F5F9;padding:6px 12px;border-radius:6px;font-size:13px">localhost:5173</code>
+            <br/><br/>
+            <p style="font-size:13px">
+              <strong>Email:</strong> ${formValues.email}<br/>
+              <strong>Password:</strong> ${formValues.password}
+            </p>
+            <p style="font-size:12px;color:#64748B;margin-top:8px">Client will see their projects, deliverables, invoices & support tickets only.</p>
+          `,
+        });
+      } catch (err) {
+        Swal.fire('Error', err.response?.data?.message || 'Failed to create portal login', 'error');
+      }
+    }
+  };
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      {/* Header */}
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <h1 className="page-title">Client Portfolio</h1>
-          <p className="page-subtitle">360° overview of converted business accounts, deliverables, and service contracts</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              Client Portfolio
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              <UserCheck size={12} /> 360° ACCOUNTS
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
+            360° overview of converted business accounts, deliverables, and service contracts
+          </p>
         </div>
-        <button className="btn btn-primary" onClick={handleOpenNew}>
+
+        <button
+          className="btn"
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 16px',
+            fontWeight: 700,
+            fontSize: 13,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
+          onClick={handleOpenNew}
+        >
           <Plus size={16} /> Add New Client
         </button>
       </div>
 
       {/* KPI Summary Cards */}
-      <div className="grid-3" style={{ flexShrink: 0, marginBottom: 16 }}>
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
-            <UserCheck size={22} />
+      <div className="grid-3" style={{ flexShrink: 0, gap: 14 }}>
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #3452FF',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#EEF2FF', color: '#3452FF' }}>
+            <UserCheck size={20} />
           </div>
           <div>
-            <div className="kpi-value" style={{ color: '#016139' }}>{clients.length}</div>
+            <div className="kpi-value" style={{ color: '#2440EB' }}>{clients.length}</div>
             <div className="kpi-label">Active Clients</div>
             <div className="kpi-growth positive">Total Converted Accounts</div>
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#EAF3FF', color: '#2563EB' }}>
-            <Building size={22} />
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #2563EB',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#EFF6FF', color: '#2563EB' }}>
+            <Building size={20} />
           </div>
           <div>
             <div className="kpi-value" style={{ color: '#1E40AF' }}>
@@ -228,9 +353,16 @@ export default function ClientsPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#FEF3C7', color: '#D97706' }}>
-            <CreditCard size={22} />
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #D97706',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#FFFBEB', color: '#D97706' }}>
+            <CreditCard size={20} />
           </div>
           <div>
             <div className="kpi-value" style={{ color: '#B45309' }}>
@@ -242,21 +374,48 @@ export default function ClientsPage() {
         </div>
       </div>
 
-      {/* Filters Bar */}
-      <div className="filters-bar" style={{ flexShrink: 0, borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
-        <div className="search-box" style={{ maxWidth: 360 }}>
-          <Search size={14} />
-          <input
-            className="search-input"
-            placeholder="Search by client name, company, phone, ID..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
+      {/* Unified Card: Search Toolbar + Table */}
+      <div
+        className="table-wrapper"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          background: '#FFFFFF',
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        }}
+      >
+        <div
+          style={{
+            flexShrink: 0,
+            padding: '12px 16px',
+            background: '#F8FAFC',
+            borderBottom: '1px solid #E2E8F0',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          <div className="search-box" style={{ maxWidth: 380, flex: '1 1 240px', background: '#FFFFFF' }}>
+            <Search size={14} />
+            <input
+              className="search-input"
+              placeholder="Search by client name, company, phone, ID..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+            />
+          </div>
+          <span style={{ fontSize: 12, fontWeight: 600, color: '#64748B' }}>
+            Showing {clients.length} client accounts
+          </span>
         </div>
-      </div>
-
-      {/* Table */}
-      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '0 0 12px 12px', border: '1px solid var(--border)', borderTop: 'none' }}>
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -330,6 +489,14 @@ export default function ClientsPage() {
                             title="Generate Quote for Client"
                           >
                             <FileText size={13} /> Quote
+                          </button>
+                          <button
+                            className="btn btn-secondary btn-sm"
+                            style={{ padding: '4px 8px', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, background: '#EEF2FF', color: '#4338CA', border: '1px solid #C7D2FE' }}
+                            onClick={(e) => handleInviteToPortal(c, e)}
+                            title="Create Client Portal Login"
+                          >
+                            <Globe size={13} /> Portal
                           </button>
                           <button
                             className="btn btn-ghost btn-sm"

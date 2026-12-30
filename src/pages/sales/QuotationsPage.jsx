@@ -1,32 +1,63 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { quotationsAPI, leadsAPI, clientsAPI } from '../../api';
-import { Plus, Search, FileText, Send, Eye, Edit3, Trash2, Building, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { Plus, Search, FileText, Send, Eye, Edit3, Trash2, Building, CheckCircle, XCircle, Clock, GitBranch, Share2, History, RotateCcw, Megaphone, Globe } from 'lucide-react';
 import Swal from 'sweetalert2';
 import ProposalCanvasModal from './ProposalCanvasModal';
 import PaginationControls from '../../components/common/PaginationControls';
 
-const QUOTATION_STATUSES = ['all', 'pending_approval', 'approved', 'rejected_approval', 'draft', 'sent', 'viewed', 'negotiation', 'accepted', 'rejected', 'expired'];
+const QUOTATION_STATUSES = ['all', 'pending_approval', 'approved', 'rejected_approval', 'draft', 'sent', 'viewed', 'negotiation', 'accepted', 'rejected', 'expired', 'superseded'];
 
 export default function QuotationsPage() {
   const { user } = useAuth();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const leadIdParam = searchParams.get('lead');
   const clientIdParam = searchParams.get('client');
+  const urlStatusParam = searchParams.get('status') || '';
+  const urlResetParam = searchParams.get('reset') || '';
+  const hasUrlFilter = Boolean((urlStatusParam && QUOTATION_STATUSES.includes(urlStatusParam)) || urlResetParam);
 
   const [quotations, setQuotations] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('quotations_statusTab') || 'all');
-  const [search, setSearch] = useState(() => sessionStorage.getItem('quotations_search') || '');
+  const [statusTab, setStatusTab] = useState(() => {
+    if (urlStatusParam && QUOTATION_STATUSES.includes(urlStatusParam)) return urlStatusParam;
+    if (urlResetParam) return 'all';
+    return sessionStorage.getItem('quotations_statusTab') || 'all';
+  });
+  const [onlyLatest, setOnlyLatest] = useState(true);
+  const [search, setSearch] = useState(() => (hasUrlFilter ? '' : (sessionStorage.getItem('quotations_search') || '')));
   const [quotationPage, setQuotationPage] = useState(() => {
+    if (hasUrlFilter) return 1;
     const saved = sessionStorage.getItem('quotations_page');
     return saved ? parseInt(saved, 10) : 1;
   });
+
+  const lastUrlKeyRef = useRef(searchParams.toString());
+
+  useEffect(() => {
+    const currentKey = searchParams.toString();
+    if (currentKey === lastUrlKeyRef.current) return;
+    lastUrlKeyRef.current = currentKey;
+    if (!hasUrlFilter) return;
+    if (urlStatusParam && QUOTATION_STATUSES.includes(urlStatusParam)) {
+      setStatusTab(urlStatusParam);
+    } else if (urlResetParam) {
+      setStatusTab('all');
+    }
+    setSearch('');
+    setQuotationPage(1);
+  }, [searchParams, hasUrlFilter, urlStatusParam, urlResetParam]);
   const [leads, setLeads] = useState([]);
   const [clients, setClients] = useState([]);
 
   const [selectedQuotationIds, setSelectedQuotationIds] = useState([]);
+
+  // Version History Modal State
+  const [versionModalOpen, setVersionModalOpen] = useState(false);
+  const [versionHistory, setVersionHistory] = useState([]);
+  const [versionTargetQuote, setVersionTargetQuote] = useState(null);
+  const [loadingVersions, setLoadingVersions] = useState(false);
 
   useEffect(() => {
     sessionStorage.setItem('quotations_statusTab', statusTab);
@@ -43,7 +74,7 @@ export default function QuotationsPage() {
   useEffect(() => {
     fetchQuotations();
     fetchLeadsAndClients();
-  }, [statusTab]);
+  }, [statusTab, onlyLatest]);
 
   useEffect(() => {
     if (leadIdParam || clientIdParam) {
@@ -58,6 +89,7 @@ export default function QuotationsPage() {
     try {
       const params = {};
       if (statusTab !== 'all') params.status = statusTab;
+      if (onlyLatest) params.onlyLatest = 'true';
       const { data } = await quotationsAPI.getAll(params);
       setQuotations(data.data.quotations || []);
     } catch (err) {
@@ -113,7 +145,7 @@ export default function QuotationsPage() {
         title: `Status set to ${status.toUpperCase()}`,
         timer: 1200,
         showConfirmButton: false,
-        iconColor: '#016139',
+        iconColor: '#3452FF',
       });
       fetchQuotations();
       if (activeQuotation && activeQuotation._id === id) {
@@ -131,7 +163,7 @@ export default function QuotationsPage() {
         icon: 'success',
         title: 'Quotation Approved!',
         text: 'Proposal has been approved by SuperAdmin and is ready to email to the client.',
-        confirmButtonColor: '#016139',
+        confirmButtonColor: '#3452FF',
         timer: 2000,
       });
       fetchQuotations();
@@ -161,7 +193,7 @@ export default function QuotationsPage() {
           icon: 'info',
           title: 'Quotation Rejected',
           text: 'Sales employee notified to update quotation.',
-          confirmButtonColor: '#016139',
+          confirmButtonColor: '#3452FF',
           timer: 2000,
         });
         fetchQuotations();
@@ -181,7 +213,7 @@ export default function QuotationsPage() {
           icon: 'warning',
           title: 'Permission Denied',
           text: 'Only SuperAdmin / Admin can approve quotations.',
-          confirmButtonColor: '#016139'
+          confirmButtonColor: '#3452FF'
         });
       }
       await quotationsAPI.updateStatus(id, newStatus);
@@ -212,7 +244,7 @@ export default function QuotationsPage() {
         icon: 'success',
         title: 'Approval Requested!',
         text: 'Quotation submitted to SuperAdmin for verification.',
-        confirmButtonColor: '#016139',
+        confirmButtonColor: '#3452FF',
         timer: 2000,
       });
       fetchQuotations();
@@ -237,7 +269,7 @@ export default function QuotationsPage() {
     if (res.isConfirmed) {
       try {
         await quotationsAPI.delete(id);
-        Swal.fire({ icon: 'success', title: 'Deleted', timer: 1200, showConfirmButton: false, iconColor: '#016139' });
+        Swal.fire({ icon: 'success', title: 'Deleted', timer: 1200, showConfirmButton: false, iconColor: '#3452FF' });
         fetchQuotations();
         if (activeQuotation && activeQuotation._id === id) {
           setCanvasModalOpen(false);
@@ -247,6 +279,85 @@ export default function QuotationsPage() {
         Swal.fire({ icon: 'error', title: 'Failed', text: 'Could not delete quotation' });
       }
     }
+  };
+
+  const handleCreateRevision = async (q) => {
+    const nextVer = (q.version || 1) + 1;
+    const { value: revisionReason } = await Swal.fire({
+      title: `Create Revision (V${nextVer})?`,
+      html: `
+        <div style="text-align: left; font-size: 13.5px; color: #374151;">
+          <p>Cloning quotation <strong>${q.quotationNo}</strong> to create <strong>Version ${nextVer}</strong>.</p>
+          <p style="font-size: 12px; color: #64748b;">Previous version will be preserved as read-only history. You can then edit deliverables and negotiated rates on the new version.</p>
+          <label style="display: block; font-weight: 600; margin-top: 10px; margin-bottom: 4px;">Reason for Revision (Optional):</label>
+          <input id="swal-rev-reason" class="swal2-input" style="width: 100%; margin: 0; font-size: 13px;" placeholder="e.g. Applied 10% negotiated discount, adjusted scope" />
+        </div>
+      `,
+      showCancelButton: true,
+      confirmButtonText: `Yes, Create V${nextVer}`,
+      confirmButtonColor: '#3452FF',
+      cancelButtonText: 'Cancel',
+      preConfirm: () => {
+        return (document.getElementById('swal-rev-reason')?.value || '').trim();
+      }
+    });
+
+    if (revisionReason !== undefined) {
+      Swal.fire({
+        title: 'Creating Revision...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        const res = await quotationsAPI.createRevision(q._id, { revisionReason });
+        const newRev = res.data?.data || res.data;
+        Swal.fire({
+          icon: 'success',
+          title: `Revision ${newRev.quotationNo} Created!`,
+          text: 'Opening proposal canvas to adjust scope and pricing.',
+          timer: 1600,
+          showConfirmButton: false
+        });
+        await fetchQuotations();
+        handleOpenEdit(newRev);
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Failed', text: err.response?.data?.message || 'Could not create revision' });
+      }
+    }
+  };
+
+  const handleOpenVersionHistory = async (q) => {
+    setVersionTargetQuote(q);
+    setVersionModalOpen(true);
+    setLoadingVersions(true);
+    try {
+      const res = await quotationsAPI.getVersions(q._id);
+      setVersionHistory(res.data?.data || res.data || []);
+    } catch (err) {
+      console.error(err);
+      setVersionHistory([]);
+    } finally {
+      setLoadingVersions(false);
+    }
+  };
+
+  const handleCopyPublicLink = (q) => {
+    const publicUrl = `${window.location.origin}/proposals/view/${q._id}`;
+    navigator.clipboard.writeText(publicUrl);
+    Swal.fire({
+      icon: 'success',
+      title: 'Client Proposal Link Copied!',
+      html: `
+        <div style="text-align: left; font-size: 13px; color: #374151;">
+          <p>The client portal link has been copied to your clipboard:</p>
+          <input value="${publicUrl}" readonly class="swal2-input" style="width: 100%; margin: 6px 0 14px 0; font-size: 12px;" />
+          <p style="font-size: 12px; color: #64748b;">Clients can view the proposal on any device, print PDF, and click <strong>"Accept & Authorize"</strong>.</p>
+        </div>
+      `,
+      confirmButtonText: 'Got It',
+      confirmButtonColor: '#3452FF'
+    });
   };
 
   const handleSelectAllQuotations = (e) => {
@@ -315,14 +426,14 @@ export default function QuotationsPage() {
           icon: 'warning',
           title: 'Approval Pending',
           text: 'This quotation is currently PENDING SuperAdmin approval. You cannot send it to the client until SuperAdmin approves it.',
-          confirmButtonColor: '#016139'
+          confirmButtonColor: '#3452FF'
         });
       } else if (q.status === 'rejected_approval') {
         return Swal.fire({
           icon: 'error',
           title: 'Approval Rejected',
           text: `SuperAdmin rejected this quotation: "${q.rejectionReason || 'Requires revision'}". Please edit and request approval again.`,
-          confirmButtonColor: '#016139'
+          confirmButtonColor: '#3452FF'
         });
       } else {
         const reqRes = await Swal.fire({
@@ -330,7 +441,7 @@ export default function QuotationsPage() {
           title: 'SuperAdmin Approval Required',
           text: 'This quotation must be approved by SuperAdmin before emailing to client. Submit for approval now?',
           showCancelButton: true,
-          confirmButtonColor: '#016139',
+          confirmButtonColor: '#3452FF',
           confirmButtonText: 'Submit for Approval'
         });
         if (reqRes.isConfirmed) {
@@ -346,13 +457,13 @@ export default function QuotationsPage() {
       html: `
         <div style="text-align: left; font-size: 14px; color: #334155;">
           <p><strong>Quotation:</strong> ${q.quotationNo || 'Proposal'}</p>
-          <p><strong>Recipient:</strong> <span style="color:#016139; font-weight:700;">${recipientEmail || 'Lead / Client Email'}</span></p>
+          <p><strong>Recipient:</strong> <span style="color:#3452FF; font-weight:700;">${recipientEmail || 'Lead / Client Email'}</span></p>
           <p style="font-size: 12px; color: #64748b; margin-top: 8px;">An official proposal with itemized services, pricing breakdown, bank details and terms will be dispatched to their inbox.</p>
         </div>
       `,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#016139',
+      confirmButtonColor: '#3452FF',
       confirmButtonText: 'Yes, Send Email Now',
       cancelButtonText: 'Cancel',
       allowOutsideClick: false,
@@ -372,7 +483,7 @@ export default function QuotationsPage() {
           icon: 'success',
           title: 'Quotation Emailed!',
           text: response.data?.message || `Proposal successfully dispatched to ${recipientEmail}`,
-          confirmButtonColor: '#016139',
+          confirmButtonColor: '#3452FF',
           timer: 2000,
           showConfirmButton: true,
         });
@@ -383,7 +494,7 @@ export default function QuotationsPage() {
           icon: 'error',
           title: 'Email Dispatch Failed',
           text: err.response?.data?.message || 'Could not connect to SMTP server',
-          confirmButtonColor: '#016139',
+          confirmButtonColor: '#3452FF',
         });
       }
     }
@@ -411,7 +522,7 @@ export default function QuotationsPage() {
         );
       case 'approved':
         return (
-          <span style={{ fontSize: 11, fontWeight: 800, padding: '3px 8px', borderRadius: 6, background: '#D1FAE5', color: '#065F46', border: '1px solid #A7F3D0', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span style={{ fontSize: 11, fontWeight: 800, padding: '3px 8px', borderRadius: 6, background: '#DBEAFE', color: '#1D35C7', border: '1px solid #C7D2FE', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             <CheckCircle size={11} /> APPROVED
           </span>
         );
@@ -435,17 +546,53 @@ export default function QuotationsPage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Cobalt & Obsidian Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.22)',
+        }}
+      >
         <div>
-          <h1 className="page-title">Sales Quotations & Proposals</h1>
-          <p className="page-subtitle">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              Sales Quotations & Proposals
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              <FileText size={12} /> PROPOSAL PIPELINE
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#C7D2FE', opacity: 0.95 }}>
             {isAdminOrManager
               ? 'Review, approve, and track commercial proposals created by sales representatives'
               : 'Generate proposals, request SuperAdmin approval, and track client dispatches'}
           </p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           {selectedQuotationIds.length > 0 && (
             <button
               className="btn"
@@ -453,59 +600,162 @@ export default function QuotationsPage() {
                 background: '#DC2626',
                 color: '#FFFFFF',
                 fontWeight: 700,
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                padding: '8px 14px',
-                borderRadius: 8,
-                border: 'none',
-                cursor: 'pointer'
+                padding: '9px 14px',
+                borderRadius: 10,
+                border: '1px solid rgba(255,255,255,0.2)',
+                cursor: 'pointer',
               }}
               onClick={handleBulkDeleteQuotations}
             >
-              <Trash2 size={16} /> Delete Selected ({selectedQuotationIds.length})
+              <Trash2 size={15} /> Delete Selected ({selectedQuotationIds.length})
             </button>
           )}
-          <button className="btn btn-primary" onClick={handleOpenNew}>
+          <button
+            className="btn"
+            style={{
+              background: '#FFFFFF',
+              color: '#1D35C7',
+              border: 'none',
+              borderRadius: 10,
+              padding: '9px 16px',
+              fontWeight: 700,
+              fontSize: 13,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              cursor: 'pointer',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+            }}
+            onClick={handleOpenNew}
+          >
             <Plus size={16} /> Generate New Quotation
           </button>
         </div>
       </div>
 
-      {/* Status Tabs */}
-      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
-        <div className="status-tabs">
-          {QUOTATION_STATUSES.map(s => (
-            <button
-              key={s}
-              className={`status-tab ${statusTab === s ? 'active' : ''}`}
-              onClick={() => setStatusTab(s)}
-            >
-              {s.replace('_', ' ').toUpperCase()}
-            </button>
-          ))}
+      {/* Main Card: Status Tabs + Filter Toolbar + Table */}
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          background: '#FFFFFF',
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Status Tabs Strip */}
+        <div
+          style={{
+            flexShrink: 0,
+            padding: '10px 14px',
+            borderBottom: '1px solid #E2E8F0',
+            background: '#FFFFFF',
+            width: '100%',
+            boxSizing: 'border-box',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            {QUOTATION_STATUSES.map((s) => {
+              const isActive = statusTab === s;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setStatusTab(s);
+                    setQuotationPage(1);
+                    if (urlStatusParam || urlResetParam) {
+                      const next = new URLSearchParams(searchParams);
+                      next.delete('status');
+                      next.delete('reset');
+                      lastUrlKeyRef.current = next.toString();
+                      setSearchParams(next, { replace: true });
+                    }
+                  }}
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                    border: isActive ? '1px solid #3452FF' : '1px solid #E2E8F0',
+                    background: isActive ? '#3452FF' : '#F8FAFC',
+                    color: isActive ? '#FFFFFF' : '#475569',
+                    fontSize: 11.5,
+                    fontWeight: isActive ? 700 : 600,
+                    whiteSpace: 'nowrap',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {s.replace('_', ' ').toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Filters Bar */}
-      <div className="filters-bar" style={{ flexShrink: 0, borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
-        <div className="search-box">
-          <Search size={15} />
-          <input
-            className="search-input"
-            placeholder="Search by quote #, client, lead company, creator..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
+        {/* Search + Latest Toggle Bar */}
+        <div
+          style={{
+            flexShrink: 0,
+            padding: '10px 16px',
+            background: '#F8FAFC',
+            borderBottom: '1px solid #E2E8F0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          <div className="search-box" style={{ maxWidth: 440, flex: '1 1 260px', background: '#FFFFFF' }}>
+            <Search size={15} />
+            <input
+              className="search-input"
+              placeholder="Search by quote #, client, lead company, creator..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              fontSize: 12.5,
+              fontWeight: 700,
+              color: '#334155',
+              cursor: 'pointer',
+              userSelect: 'none',
+              background: '#FFFFFF',
+              padding: '6px 12px',
+              borderRadius: 8,
+              border: '1px solid #CBD5E1',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={onlyLatest}
+              onChange={(e) => setOnlyLatest(e.target.checked)}
+              style={{ width: 15, height: 15, accentColor: '#3452FF', cursor: 'pointer' }}
+            />
+            Latest Revisions Only
+          </label>
         </div>
-      </div>
 
-      {/* Table */}
-      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '0 0 12px 12px', border: '1px solid var(--border)', borderTop: 'none' }}>
         {loading ? (
-          <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" style={{ margin: '0 auto' }} /></div>
+          <div style={{ padding: 48, textAlign: 'center', flex: 1 }}>
+            <div className="loading-spinner" style={{ margin: '0 auto 10px' }} />
+            <div style={{ fontSize: 13, color: '#64748B' }}>Loading quotations...</div>
+          </div>
         ) : filteredQuotations.length === 0 ? (
-          <div className="empty-state">
+          <div className="empty-state" style={{ flex: 1 }}>
             <FileText size={36} />
             <h3>No Quotations Found</h3>
             <p>Generate formal commercial proposals for leads and client accounts.</p>
@@ -516,15 +766,15 @@ export default function QuotationsPage() {
         ) : (
           <>
             <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
-              <table className="table">
-                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
+              <table className="table" style={{ width: '100%' }}>
+                <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#F8FAFC' }}>
                   <tr>
                     <th style={{ width: 38, textAlign: 'center' }}>
                       <input
                         type="checkbox"
                         checked={filteredQuotations.length > 0 && selectedQuotationIds.length === filteredQuotations.length}
                         onChange={handleSelectAllQuotations}
-                        style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                        style={{ cursor: 'pointer', width: 15, height: 15, accentColor: '#3452FF' }}
                       />
                     </th>
                     <th>Quotation #</th>
@@ -534,34 +784,52 @@ export default function QuotationsPage() {
                     <th>Total Value</th>
                     <th>Valid Until</th>
                     <th>Status</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th style={{ textAlign: 'right', minWidth: 280 }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredQuotations
                     .slice((quotationPage - 1) * 7, quotationPage * 7)
-                    .map(q => (
+                    .map((q) => (
                     <tr key={q._id}>
                       <td style={{ textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
                         <input
                           type="checkbox"
                           checked={selectedQuotationIds.includes(q._id)}
                           onChange={(e) => handleSelectOneQuotation(q._id, e)}
-                          style={{ cursor: 'pointer', width: 16, height: 16, accentColor: '#00A66A' }}
+                          style={{ cursor: 'pointer', width: 15, height: 15, accentColor: '#3452FF' }}
                         />
                       </td>
                       <td>
-                        <div style={{ fontWeight: 800, color: 'var(--primary)', fontSize: 13.5 }}>
-                          {q.quotationNo}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                          <span style={{ fontWeight: 800, color: '#2440EB', fontSize: 13 }}>
+                            {q.quotationNo}
+                          </span>
+                          <button
+                            onClick={() => handleOpenVersionHistory(q)}
+                            title="Click to view full revision history"
+                            style={{
+                              background: (q.version || 1) > 1 ? '#F3E8FF' : '#F1F5F9',
+                              color: (q.version || 1) > 1 ? '#7E22CE' : '#475569',
+                              border: '1px solid ' + ((q.version || 1) > 1 ? '#E9D5FF' : '#CBD5E1'),
+                              fontSize: 10,
+                              fontWeight: 800,
+                              padding: '1px 6px',
+                              borderRadius: 4,
+                              cursor: 'pointer'
+                            }}
+                          >
+                            V{q.version || 1}
+                          </button>
                         </div>
                       </td>
                       <td>
                         <div>
-                          <strong style={{ color: 'var(--text-heading)', fontSize: 13.5 }}>
+                          <strong style={{ color: '#0F172A', fontSize: 13 }}>
                             {q.customClientHeading || q.client?.company || q.lead?.company || q.client?.name || q.lead?.name || 'Valued Prospect'}
                           </strong>
                           {(q.client?.email || q.lead?.email) && (
-                            <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                            <div style={{ fontSize: 11, color: '#64748B' }}>
                               {q.client?.email || q.lead?.email}
                             </div>
                           )}
@@ -569,11 +837,9 @@ export default function QuotationsPage() {
                       </td>
                       {isAdminOrManager && (
                         <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--text-heading)' }}>
-                              {q.createdBy?.name || 'Admin'}
-                            </span>
-                          </div>
+                          <span style={{ fontWeight: 600, fontSize: 12.5, color: '#334155' }}>
+                            {q.createdBy?.name || 'Admin'}
+                          </span>
                         </td>
                       )}
                       <td>
@@ -589,19 +855,29 @@ export default function QuotationsPage() {
                               fontWeight: 700,
                               padding: '3px 8px',
                               borderRadius: 6,
-                              background: isAds ? '#EFF6FF' : '#F0FDF4',
-                              color: isAds ? '#1D4ED8' : '#15803D',
-                              border: `1px solid ${isAds ? '#BFDBFE' : '#BBF7D0'}`
+                              background: isAds ? '#EFF6FF' : '#EEF2FF',
+                              color: isAds ? '#1D4ED8' : '#2440EB',
+                              border: `1px solid ${isAds ? '#BFDBFE' : '#C7D2FE'}`
                             }}>
-                              {isAds ? '📣 Social Media & Ads' : '🌐 Web & Software'}
+                              {isAds ? (
+                                <>
+                                  <Megaphone size={12} style={{ marginRight: 4, display: 'inline' }} />
+                                  Social Media & Ads
+                                </>
+                              ) : (
+                                <>
+                                  <Globe size={12} style={{ marginRight: 4, display: 'inline' }} />
+                                  Web & Software
+                                </>
+                              )}
                             </span>
                           );
                         })()}
                       </td>
-                      <td style={{ fontWeight: 700, color: 'var(--text-heading)', fontSize: 14 }}>
+                      <td style={{ fontWeight: 700, color: '#0F172A', fontSize: 13.5, whiteSpace: 'nowrap' }}>
                         ₹{q.totalAmount?.toLocaleString() || 0}
                       </td>
-                      <td style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+                      <td style={{ fontSize: 12.5, color: '#64748B', whiteSpace: 'nowrap' }}>
                         {new Date(q.validUntil).toLocaleDateString()}
                       </td>
                       <td>
@@ -610,27 +886,27 @@ export default function QuotationsPage() {
                           value={q.status || 'draft'}
                           onChange={(e) => handleStatusChange(q._id, e.target.value)}
                           style={{
-                            padding: '5px 10px',
+                            padding: '4px 8px',
                             borderRadius: 6,
-                            fontSize: 11,
+                            fontSize: 10.5,
                             fontWeight: 800,
                             cursor: 'pointer',
                             outline: 'none',
                             textTransform: 'uppercase',
-                            border: q.status === 'approved' ? '1px solid #A7F3D0' :
+                            border: q.status === 'approved' ? '1px solid #C7D2FE' :
                                     q.status === 'pending_approval' ? '1px solid #FDE68A' :
                                     q.status === 'sent' ? '1px solid #BFDBFE' :
-                                    q.status === 'accepted' ? '1px solid #BBF7D0' :
+                                    q.status === 'accepted' ? '1px solid #C7D2FE' :
                                     q.status === 'rejected' || q.status === 'rejected_approval' ? '1px solid #FCA5A5' : '1px solid #CBD5E1',
-                            background: q.status === 'approved' ? '#D1FAE5' :
+                            background: q.status === 'approved' ? '#DBEAFE' :
                                         q.status === 'pending_approval' ? '#FEF3C7' :
                                         q.status === 'sent' ? '#EFF6FF' :
-                                        q.status === 'accepted' ? '#DCFCE7' :
+                                        q.status === 'accepted' ? '#EEF2FF' :
                                         q.status === 'rejected' || q.status === 'rejected_approval' ? '#FEE2E2' : '#F8FAFC',
-                            color: q.status === 'approved' ? '#065F46' :
+                            color: q.status === 'approved' ? '#1D35C7' :
                                    q.status === 'pending_approval' ? '#92400E' :
                                    q.status === 'sent' ? '#1D4ED8' :
-                                   q.status === 'accepted' ? '#15803D' :
+                                   q.status === 'accepted' ? '#2440EB' :
                                    q.status === 'rejected' || q.status === 'rejected_approval' ? '#991B1B' : '#475569',
                           }}
                         >
@@ -647,13 +923,12 @@ export default function QuotationsPage() {
                         </select>
                       </td>
                       <td style={{ textAlign: 'right' }}>
-                        <div style={{ display: 'flex', gap: 5, alignItems: 'center', justifyContent: 'flex-end' }}>
-                          {/* SuperAdmin Approval Buttons for Pending Quotations */}
+                        <div style={{ display: 'flex', gap: 4, alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                           {isAdminOrManager && q.status === 'pending_approval' && (
                             <>
                               <button
                                 className="btn btn-sm"
-                                style={{ background: '#10B981', color: '#ffffff', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 700, fontSize: 11 }}
+                                style={{ background: '#3452FF', color: '#ffffff', padding: '4px 7px', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700, fontSize: 11, borderRadius: 6 }}
                                 onClick={() => handleApprove(q._id)}
                                 title="Approve Quotation"
                               >
@@ -661,7 +936,7 @@ export default function QuotationsPage() {
                               </button>
                               <button
                                 className="btn btn-sm"
-                                style={{ background: '#EF4444', color: '#ffffff', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 700, fontSize: 11 }}
+                                style={{ background: '#EF4444', color: '#ffffff', padding: '4px 7px', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700, fontSize: 11, borderRadius: 6 }}
                                 onClick={() => handleReject(q._id)}
                                 title="Reject Quotation"
                               >
@@ -670,29 +945,29 @@ export default function QuotationsPage() {
                             </>
                           )}
 
-                          {/* Sales Employee Request Approval Button */}
                           {!isAdminOrManager && (q.status === 'draft' || q.status === 'rejected_approval') && (
                             <button
                               className="btn btn-sm"
-                              style={{ background: '#F59E0B', color: '#ffffff', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 700, fontSize: 11 }}
+                              style={{ background: '#F59E0B', color: '#ffffff', padding: '4px 7px', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700, fontSize: 11, borderRadius: 6 }}
                               onClick={() => handleRequestApproval(q._id)}
                               title="Submit to SuperAdmin for Approval"
                             >
-                              <Clock size={12} /> Request Approval
+                              <Clock size={12} /> Request
                             </button>
                           )}
 
-                          {/* Email Action */}
                           <button
                             className="btn btn-sm"
                             style={{
-                              background: q.status === 'approved' || q.status === 'sent' || isAdminOrManager ? '#016139' : '#94a3b8',
+                              background: q.status === 'approved' || q.status === 'sent' || isAdminOrManager ? '#2440EB' : '#94a3b8',
                               color: '#ffffff',
                               padding: '4px 8px',
-                              display: 'flex',
+                              display: 'inline-flex',
                               alignItems: 'center',
                               gap: 4,
                               fontWeight: 600,
+                              fontSize: 11,
+                              borderRadius: 6,
                               cursor: !isAdminOrManager && q.status === 'pending_approval' ? 'not-allowed' : 'pointer'
                             }}
                             onClick={() => handleSendEmail(q)}
@@ -701,31 +976,46 @@ export default function QuotationsPage() {
                             <Send size={12} /> Email
                           </button>
 
-                          {/* Preview / Download Action */}
                           <button
                             className="btn btn-sm"
-                            style={{ background: '#0284C7', color: '#ffffff', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 600 }}
+                            style={{ background: '#7C3AED', color: '#ffffff', padding: '4px 8px', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 700, fontSize: 11, borderRadius: 6 }}
+                            onClick={() => handleCreateRevision(q)}
+                            title={`Create Negotiation Revision V${(q.version || 1) + 1}`}
+                          >
+                            <GitBranch size={12} /> V{(q.version || 1) + 1}
+                          </button>
+
+                          <button
+                            className="btn btn-sm"
+                            style={{ background: '#2440EB', color: '#ffffff', padding: '4px 8px', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600, fontSize: 11, borderRadius: 6 }}
+                            onClick={() => handleCopyPublicLink(q)}
+                            title="Copy Client Proposal Link (View, Print & 1-Click Acceptance)"
+                          >
+                            <Share2 size={12} /> Share
+                          </button>
+
+                          <button
+                            className="btn btn-sm"
+                            style={{ background: '#0284C7', color: '#ffffff', padding: '4px 8px', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600, fontSize: 11, borderRadius: 6 }}
                             onClick={() => handleOpenPreview(q)}
                             title="Download / View Proposal Document"
                           >
-                            <FileText size={13} /> Download / View
+                            <FileText size={12} /> View
                           </button>
 
-                          {/* Edit Action */}
                           <button
                             className="btn btn-secondary btn-sm"
-                            style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 600 }}
+                            style={{ padding: '4px 8px', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600, fontSize: 11, borderRadius: 6 }}
                             onClick={() => handleOpenEdit(q)}
                             title="Edit Quotation in Document Canvas"
                           >
-                            <Edit3 size={13} style={{ color: 'var(--primary)' }} /> Edit
+                            <Edit3 size={12} style={{ color: '#3452FF' }} /> Edit
                           </button>
 
-                          {/* Delete Action */}
                           {isAdminOrManager && (
                             <button
                               className="btn btn-ghost btn-sm"
-                              style={{ color: 'var(--red)', padding: '4px 6px' }}
+                              style={{ color: '#DC2626', padding: '4px 6px' }}
                               onClick={() => handleDelete(q._id, q.quotationNo)}
                               title="Delete Quotation"
                             >
@@ -739,13 +1029,15 @@ export default function QuotationsPage() {
                 </tbody>
               </table>
             </div>
-            <PaginationControls
-              currentPage={quotationPage}
-              totalPages={Math.ceil(filteredQuotations.length / 7) || 1}
-              totalItems={filteredQuotations.length}
-              itemsPerPage={7}
-              onPageChange={setQuotationPage}
-            />
+            <div style={{ flexShrink: 0, borderTop: '1px solid #E2E8F0', background: '#FFFFFF' }}>
+              <PaginationControls
+                currentPage={quotationPage}
+                totalPages={Math.ceil(filteredQuotations.length / 7) || 1}
+                totalItems={filteredQuotations.length}
+                itemsPerPage={7}
+                onPageChange={setQuotationPage}
+              />
+            </div>
           </>
         )}
       </div>
@@ -769,6 +1061,106 @@ export default function QuotationsPage() {
           handleSendEmail(id, quotationNo, recipientEmail);
         }}
       />
+
+      {/* Version History Modal */}
+      {versionModalOpen && (
+        <div className="modal-overlay" style={{ zIndex: 9999 }}>
+          <div className="modal modal-lg" style={{ maxWidth: 720 }}>
+            <div className="modal-header">
+              <div>
+                <h3 className="modal-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <History size={18} color="#3452FF" />
+                  Revision History: {versionTargetQuote?.rootQuotationNo || versionTargetQuote?.quotationNo}
+                </h3>
+                <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)' }}>
+                  Audit trail of all commercial revisions, discounts and negotiations for this account.
+                </p>
+              </div>
+              <button className="modal-close" onClick={() => setVersionModalOpen(false)}>×</button>
+            </div>
+            <div className="modal-body" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+              {loadingVersions ? (
+                <div style={{ padding: 30, textAlign: 'center' }}>
+                  <div className="spinner" style={{ margin: '0 auto' }} />
+                </div>
+              ) : versionHistory.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: 30, color: 'var(--text-muted)' }}>
+                  No previous revisions found for this proposal.
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {versionHistory.map(v => (
+                    <div
+                      key={v._id}
+                      style={{
+                        padding: '12px 16px',
+                        borderRadius: 8,
+                        border: v.isLatest ? '1.5px solid #3452FF' : '1px solid var(--border)',
+                        background: v.isLatest ? '#F5F7FF' : 'var(--bg-secondary)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: 12
+                      }}
+                    >
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ fontWeight: 800, fontSize: 14, color: 'var(--text-heading)' }}>
+                            {v.quotationNo}
+                          </span>
+                          <span className="badge" style={{ background: '#7E22CE', color: '#ffffff', fontWeight: 800, fontSize: 10 }}>
+                            V{v.version || 1}
+                          </span>
+                          {v.isLatest && (
+                            <span className="badge" style={{ background: '#3452FF', color: '#ffffff', fontWeight: 700, fontSize: 10 }}>
+                              Active Version
+                            </span>
+                          )}
+                          <span className={`badge badge-${v.status}`} style={{ textTransform: 'uppercase', fontSize: 10 }}>
+                            {v.status}
+                          </span>
+                        </div>
+                        {v.revisionReason && (
+                          <div style={{ fontSize: 12, color: '#475569', marginTop: 4 }}>
+                            <strong>Revision Note:</strong> {v.revisionReason}
+                          </div>
+                        )}
+                        <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
+                          Created by <strong>{v.createdBy?.name || 'Staff'}</strong> on {new Date(v.createdAt).toLocaleString()}
+                        </div>
+                      </div>
+
+                      <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', gap: 12 }}>
+                        <div>
+                          <div style={{ fontWeight: 900, color: '#3452FF', fontSize: 15 }}>
+                            ₹{(v.totalAmount || 0).toLocaleString('en-IN')}
+                          </div>
+                          {v.discount > 0 && (
+                            <div style={{ fontSize: 11, color: '#DC2626' }}>
+                              Disc: ₹{v.discount.toLocaleString('en-IN')}
+                            </div>
+                          )}
+                        </div>
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          style={{ fontSize: 11, padding: '4px 10px', gap: 4 }}
+                          onClick={() => {
+                            setVersionModalOpen(false);
+                            handleOpenPreview(v);
+                          }}
+                        >
+                          <Eye size={12} /> View
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

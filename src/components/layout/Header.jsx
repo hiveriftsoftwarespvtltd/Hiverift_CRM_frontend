@@ -1,25 +1,61 @@
 import { useState, useEffect, useRef } from 'react';
 import {
-  Bell, Menu, Search, LogOut, User, ChevronDown,
+  Bell, Menu, LogOut, User, ChevronDown,
   FolderKanban, CheckSquare, CreditCard, RefreshCw, CalendarDays, Coffee,
-  Trash2, X
+  Trash2, BellRing
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { notificationsAPI } from '../../api';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 
-export default function Header({ onMenuToggle }) {
+export default function Header({ onMenuToggle, isSidebarCollapsed }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [showNotifs, setShowNotifs] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [todayNewLeadCount, setTodayNewLeadCount] = useState(0);
   const notifsRef = useRef(null);
   const profileRef = useRef(null);
 
   const isAdmin = user?.role === 'admin' || user?.role === 'management' || user?.role === 'super_admin';
+
+  useEffect(() => {
+    const readLeadAlertCount = () => {
+      if (!user?._id) {
+        setTodayNewLeadCount(0);
+        return;
+      }
+      try {
+        const raw = localStorage.getItem(`hiverift_lead_alert_state_v2_${user._id}`);
+        if (!raw) {
+          setTodayNewLeadCount(0);
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        setTodayNewLeadCount(Array.isArray(parsed?.pendingAlerts) ? parsed.pendingAlerts.length : 0);
+      } catch {
+        setTodayNewLeadCount(0);
+      }
+    };
+
+    readLeadAlertCount();
+    const onLeadAlertsUpdated = (e) => {
+      if (e?.detail && typeof e.detail.count === 'number') {
+        setTodayNewLeadCount(e.detail.count);
+      } else {
+        readLeadAlertCount();
+      }
+    };
+    window.addEventListener('hiverift:lead-alerts-updated', onLeadAlertsUpdated);
+    window.addEventListener('storage', readLeadAlertCount);
+    return () => {
+      window.removeEventListener('hiverift:lead-alerts-updated', onLeadAlertsUpdated);
+      window.removeEventListener('storage', readLeadAlertCount);
+    };
+  }, [user?._id]);
 
   useEffect(() => {
     fetchNotifications();
@@ -129,22 +165,58 @@ export default function Header({ onMenuToggle }) {
 
   return (
     <header className="crm-header">
-      {/* Menu toggle (mobile) */}
+      {/* Menu toggle */}
       <button
+        type="button"
         onClick={onMenuToggle}
-        style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center' }}
         className="menu-toggle"
+        title={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-label="Toggle navigation menu"
       >
         <Menu size={22} />
       </button>
 
-      {/* Search */}
-      <div className="search-box" style={{ flex: 1, maxWidth: 340 }}>
-        <Search />
-        <input className="search-input" placeholder="Search leads, clients, projects..." />
-      </div>
-
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+
+        {/* Today New Lead Header Badge (auto-hides when popups are closed) */}
+        {todayNewLeadCount > 0 && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            title={`${todayNewLeadCount} New Lead Alert${todayNewLeadCount > 1 ? 's' : ''} open`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '6px 11px',
+              borderRadius: 999,
+              border: '1px solid #3452FF',
+              background: 'linear-gradient(135deg, #07090F 0%, #1D35C7 100%)',
+              color: '#FFFFFF',
+              fontSize: 11.5,
+              fontWeight: 800,
+              whiteSpace: 'nowrap',
+              boxShadow: '0 4px 12px rgba(52, 82, 255, 0.25)',
+              cursor: 'pointer',
+            }}
+          >
+            <BellRing size={13} color="#C7D2FE" />
+            <span>Today New Lead</span>
+            <span
+              style={{
+                background: '#3452FF',
+                color: '#FFFFFF',
+                fontSize: 10.5,
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: 999,
+                lineHeight: 1.3,
+              }}
+            >
+              {todayNewLeadCount}
+            </span>
+          </button>
+        )}
 
         {/* Notifications */}
         <div ref={notifsRef} style={{ position: 'relative' }}>
@@ -272,20 +344,35 @@ export default function Header({ onMenuToggle }) {
           <button
             onClick={() => setShowProfile(!showProfile)}
             style={{
-              display: 'flex', alignItems: 'center', gap: 8,
-              background: 'none', border: 'none', cursor: 'pointer',
-              padding: '4px 8px', borderRadius: 8,
-              transition: 'background 0.15s'
+              display: 'flex', alignItems: 'center', gap: 9,
+              background: 'white', border: '1px solid var(--border)', cursor: 'pointer',
+              padding: '4px 10px 4px 6px', borderRadius: 10,
+              boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+              transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)'
             }}
-            onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-secondary)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'none'}
+            onMouseEnter={e => {
+              e.currentTarget.style.background = 'var(--bg-secondary)';
+              e.currentTarget.style.borderColor = '#CBD5E1';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = 'white';
+              e.currentTarget.style.borderColor = 'var(--border)';
+            }}
           >
-            <div className="avatar avatar-sm">
-              {user?.name?.charAt(0)?.toUpperCase()}
+            <div className="avatar avatar-sm" style={{ overflow: 'hidden' }}>
+              {user?.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt={user?.name || 'User'}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }}
+                />
+              ) : (
+                user?.name?.charAt(0)?.toUpperCase()
+              )}
             </div>
-            <div style={{ textAlign: 'left' }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-heading)' }}>{user?.name}</div>
-              <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{user?.role?.replace('_', ' ')}</div>
+            <div className="header-profile-meta">
+              <div className="header-profile-name">{user?.name}</div>
+              <div className="header-profile-role">{user?.role?.replace('_', ' ')}</div>
             </div>
             <ChevronDown size={14} color="var(--text-muted)" />
           </button>

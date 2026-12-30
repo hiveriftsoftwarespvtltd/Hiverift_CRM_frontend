@@ -82,8 +82,8 @@ export default function InvoicePrintView({ invoice, onClose }) {
               fontSize: 11,
               fontWeight: 700,
               textTransform: 'uppercase',
-              background: invoice.status === 'paid' ? '#dcfce7' : invoice.status === 'partially_paid' ? '#fef3c7' : '#e2e8f0',
-              color: invoice.status === 'paid' ? '#166534' : invoice.status === 'partially_paid' ? '#b45309' : '#475569',
+              background: invoice.status === 'paid' ? '#EEF2FF' : invoice.status === 'partially_paid' ? '#fef3c7' : '#e2e8f0',
+              color: invoice.status === 'paid' ? '#1D35C7' : invoice.status === 'partially_paid' ? '#b45309' : '#475569',
             }}
           >
             {invoice.status?.replace('_', ' ')}
@@ -96,8 +96,8 @@ export default function InvoicePrintView({ invoice, onClose }) {
             className="btn btn-primary"
             onClick={handlePrint}
             style={{
-              background: '#016139',
-              borderColor: '#016139',
+              background: '#3452FF',
+              borderColor: '#3452FF',
               fontSize: 13,
               padding: '7px 16px',
               display: 'flex',
@@ -147,7 +147,7 @@ export default function InvoicePrintView({ invoice, onClose }) {
               }}
             />
             <div>
-              <div style={{ fontSize: 16, fontWeight: 900, color: '#016139', letterSpacing: '0.5px' }}>HiveRift</div>
+              <div style={{ fontSize: 16, fontWeight: 900, color: '#3452FF', letterSpacing: '0.5px' }}>HiveRift</div>
               <div style={{ fontSize: 13, fontWeight: 700, color: '#475569' }}>HiveRift Softwares Pvt Ltd</div>
             </div>
           </div>
@@ -156,14 +156,14 @@ export default function InvoicePrintView({ invoice, onClose }) {
             <h1 style={{ fontSize: 28, fontWeight: 900, color: '#0f172a', letterSpacing: '1px', margin: 0 }}>
               HIVERIFT INVOICE
             </h1>
-            <div style={{ fontSize: 15, fontWeight: 800, color: '#016139', marginTop: 4 }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: '#3452FF', marginTop: 4 }}>
               # {invoice.invoiceNo}
             </div>
           </div>
         </div>
 
         {/* Sender & Recipient & Metadata Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32, marginBottom: 28 }}>
+        <div className="crm-grid-split-12-10" style={{ marginBottom: 28 }}>
           <div>
             <div style={{ marginBottom: 16 }}>
               <div style={{ fontSize: 11, fontWeight: 800, color: '#64748b', textTransform: 'uppercase', marginBottom: 4 }}>
@@ -208,33 +208,35 @@ export default function InvoicePrintView({ invoice, onClose }) {
         </div>
 
         {/* Items Table */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 28 }}>
-          <thead>
-            <tr style={{ background: '#0f172a', color: '#ffffff' }}>
-              <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'left', borderRadius: '6px 0 0 6px' }}>Item / Service Details</th>
-              <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'center', width: 90 }}>Quantity</th>
-              <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'right', width: 120 }}>Rate</th>
-              <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'right', width: 130, borderRadius: '0 6px 6px 0' }}>Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(invoice.items || []).filter((it) => it.description?.trim()).map((it, idx) => (
-              <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? '#ffffff' : '#fcfcfd' }}>
-                <td style={{ padding: '12px 14px', fontSize: 13, color: '#1e293b', fontWeight: 500 }}>{it.description}</td>
-                <td style={{ padding: '12px 14px', fontSize: 13, color: '#475569', textAlign: 'center' }}>{it.quantity}</td>
-                <td style={{ padding: '12px 14px', fontSize: 13, color: '#475569', textAlign: 'right' }}>
-                  {currency}{Number(it.rate || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                </td>
-                <td style={{ padding: '12px 14px', fontSize: 13, color: '#0f172a', fontWeight: 700, textAlign: 'right' }}>
-                  {currency}{Number(it.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                </td>
+        <div className="table-container" style={{ marginBottom: 28 }}>
+          <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ background: '#0f172a', color: '#ffffff' }}>
+                <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'left', borderRadius: '6px 0 0 6px' }}>Item / Service Details</th>
+                <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'center', width: 90 }}>Quantity</th>
+                <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'right', width: 120 }}>Rate</th>
+                <th style={{ padding: '11px 14px', fontSize: 12, fontWeight: 800, textAlign: 'right', width: 130, borderRadius: '0 6px 6px 0' }}>Amount</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {(invoice.items || []).filter((it) => it.description?.trim()).map((it, idx) => (
+                <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? '#ffffff' : '#fcfcfd' }}>
+                  <td style={{ padding: '12px 14px', fontSize: 13, color: '#1e293b', fontWeight: 500 }}>{it.description}</td>
+                  <td style={{ padding: '12px 14px', fontSize: 13, color: '#475569', textAlign: 'center' }}>{it.quantity}</td>
+                  <td style={{ padding: '12px 14px', fontSize: 13, color: '#475569', textAlign: 'right' }}>
+                    {currency}{Number(it.rate || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                  </td>
+                  <td style={{ padding: '12px 14px', fontSize: 13, color: '#0f172a', fontWeight: 700, textAlign: 'right' }}>
+                    {currency}{Number(it.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         {/* Bottom Section: Notes & Calculations */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32, marginBottom: 28 }}>
+        <div className="crm-grid-split-12-10" style={{ marginBottom: 28 }}>
           <div>
             {displayTerms && (
               <div style={{ marginBottom: 16 }}>
@@ -279,11 +281,11 @@ export default function InvoicePrintView({ invoice, onClose }) {
               <span>Total:</span>
               <span>{currency}{Number(invoice.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#166534', fontWeight: 600 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1D35C7', fontWeight: 600 }}>
               <span>Amount Paid:</span>
               <span>{currency}{Number(invoice.amountPaid || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 18, fontWeight: 900, color: '#016139', borderTop: '2px solid #0f172a', paddingTop: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 18, fontWeight: 900, color: '#3452FF', borderTop: '2px solid #0f172a', paddingTop: 10 }}>
               <span>Balance Due:</span>
               <span>{currency}{Number(invoice.balanceDue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
             </div>
@@ -295,7 +297,7 @@ export default function InvoicePrintView({ invoice, onClose }) {
           <div style={{ color: '#38bdf8', fontWeight: 800, fontSize: 13, marginBottom: 8 }}>
             Official Bank Account Details
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, color: '#cbd5e1' }}>
+          <div className="crm-grid-2-responsive" style={{ gap: 10, color: '#cbd5e1' }}>
             <div>Account Holder: <strong style={{ color: '#ffffff' }}>HiveRift Software's Pvt Ltd</strong></div>
             <div>Account Number: <strong style={{ color: '#ffffff' }}>75560500722</strong></div>
             <div>IFSC Code: <strong style={{ color: '#ffffff' }}>ICIC0007556 (ICICI Bank)</strong></div>
@@ -310,6 +312,11 @@ export default function InvoicePrintView({ invoice, onClose }) {
       </div>
 
       <style>{`
+        @media (max-width: 640px) {
+          .printable-invoice-sheet {
+            padding: 18px !important;
+          }
+        }
         @media print {
           body * {
             visibility: hidden;

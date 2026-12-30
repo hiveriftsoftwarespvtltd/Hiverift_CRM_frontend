@@ -112,7 +112,7 @@ export default function LeavesPage() {
       text: `Approve time off request for ${empName}?`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#10B981',
+      confirmButtonColor: '#3452FF',
       confirmButtonText: 'Yes, Approve',
     });
 
@@ -176,13 +176,46 @@ export default function LeavesPage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <h1 className="page-title">
-            {isManagementOrHR ? 'Leave Approvals Management' : 'My Leave Applications'}
-          </h1>
-          <p className="page-subtitle">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              {isManagementOrHR ? 'Leave Approvals Management' : 'My Leave Applications'}
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              TIME-OFF &amp; APPROVALS
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
             {isManagementOrHR
               ? isSuperAdmin
                 ? 'Master management oversight: review and approve all staff, HR, and manager leave requests'
@@ -190,28 +223,85 @@ export default function LeavesPage() {
               : 'Apply for leaves, select approving authority, and track status'}
           </p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
+
+        <button
+          className="btn"
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 16px',
+            fontWeight: 700,
+            fontSize: 13,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
+          onClick={() => setShowModal(true)}
+        >
           <Plus size={16} /> Apply Leave
         </button>
       </div>
 
-      {/* Status Filter Tabs */}
-      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
-        <div className="status-tabs">
-          {LEAVE_STATUS_TABS.map(s => (
-            <button
-              key={s}
-              className={`status-tab ${statusTab === s ? 'active' : ''}`}
-              onClick={() => setStatusTab(s)}
-            >
-              {s.toUpperCase()}
-            </button>
-          ))}
+      {/* Status Filter Tabs Card */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: '#FFFFFF',
+          borderRadius: 12,
+          border: '1px solid #E2E8F0',
+          padding: '8px 12px',
+          overflowX: 'auto',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+        }}
+      >
+        <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+          {LEAVE_STATUS_TABS.map((s) => {
+            const isActive = statusTab === s;
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setStatusTab(s)}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 8,
+                  border: isActive ? '1px solid #3452FF' : '1px solid transparent',
+                  background: isActive ? '#3452FF' : '#F8FAFC',
+                  color: isActive ? '#FFFFFF' : '#475569',
+                  fontSize: 11.5,
+                  fontWeight: isActive ? 700 : 600,
+                  whiteSpace: 'nowrap',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {s.toUpperCase()}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Table */}
-      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
+      <div
+        className="table-wrapper"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          borderRadius: 14,
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        }}
+      >
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -232,18 +322,18 @@ export default function LeavesPage() {
         ) : (
           <>
             <div className="table-responsive" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto' }}>
-              <table className="table">
+              <table className="table" style={{ width: '100%', minWidth: isManagementOrHR ? 1100 : 960 }}>
                 <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#FAFBFB' }}>
                   <tr>
-                    {isManagementOrHR && <th>Employee</th>}
-                    <th>Leave Type</th>
-                    <th>From Date</th>
-                    <th>To Date</th>
-                    <th>Duration</th>
-                    <th>Reason</th>
-                    <th>Status</th>
-                    <th>Approving Authority</th>
-                    {isManagementOrHR ? <th>Actions</th> : <th>Reviewed By</th>}
+                    {isManagementOrHR && <th style={{ minWidth: 160 }}>Employee</th>}
+                    <th style={{ minWidth: 110 }}>Leave Type</th>
+                    <th style={{ minWidth: 100 }}>From Date</th>
+                    <th style={{ minWidth: 100 }}>To Date</th>
+                    <th style={{ minWidth: 90 }}>Duration</th>
+                    <th style={{ minWidth: 240, maxWidth: 340 }}>Reason</th>
+                    <th style={{ minWidth: 110 }}>Status</th>
+                    <th style={{ minWidth: 170 }}>Approving Authority</th>
+                    {isManagementOrHR ? <th style={{ minWidth: 160 }}>Actions</th> : <th style={{ minWidth: 190 }}>Reviewed By</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -274,10 +364,17 @@ export default function LeavesPage() {
                         <td>{new Date(l.fromDate).toLocaleDateString()}</td>
                         <td>{new Date(l.toDate).toLocaleDateString()}</td>
                         <td style={{ fontWeight: 700, color: 'var(--text-heading)' }}>{l.days} Day(s)</td>
-                        <td style={{ fontSize: 13, maxWidth: 200 }}>
-                          <div>{l.reason}</div>
+                        <td style={{
+                          fontSize: 13,
+                          minWidth: 240,
+                          maxWidth: 340,
+                          whiteSpace: 'normal',
+                          wordBreak: 'break-word',
+                          lineHeight: 1.5,
+                        }}>
+                          <div style={{ color: 'var(--text-heading)', fontWeight: 500 }}>{l.reason || '—'}</div>
                           {l.rejectionReason && (
-                            <div style={{ fontSize: 11, color: 'var(--red)', marginTop: 2 }}>
+                            <div style={{ fontSize: 11, color: 'var(--red)', marginTop: 4, fontWeight: 600 }}>
                               Reason: {l.rejectionReason}
                             </div>
                           )}
@@ -308,7 +405,7 @@ export default function LeavesPage() {
                                 <div style={{ display: 'flex', gap: 6 }}>
                                   <button
                                     className="btn btn-primary btn-sm"
-                                    style={{ background: '#10B981', padding: '5px 10px' }}
+                                    style={{ background: '#3452FF', padding: '5px 10px' }}
                                     title="Approve Leave"
                                     onClick={() => handleApprove(l._id, l.employee?.name || 'Employee')}
                                   >
@@ -338,14 +435,14 @@ export default function LeavesPage() {
                                   alignItems: 'center',
                                   gap: 5,
                                   padding: '4px 10px',
-                                  background: '#E9F8F1',
-                                  color: '#016139',
-                                  border: '1px solid #A3E6C5',
+                                  background: '#EEF2FF',
+                                  color: '#3452FF',
+                                  border: '1px solid #C7D2FE',
                                   borderRadius: 8,
                                   fontWeight: 700,
                                   fontSize: 12,
                                 }}>
-                                  <Check size={13} style={{ color: '#016139', strokeWidth: 2.5 }} />
+                                  <Check size={13} style={{ color: '#3452FF', strokeWidth: 2.5 }} />
                                   <span>Approved by {l.approvedBy?.name || 'Super Admin'}</span>
                                 </span>
                               ) : (
@@ -375,14 +472,14 @@ export default function LeavesPage() {
                                 alignItems: 'center',
                                 gap: 5,
                                 padding: '4px 10px',
-                                background: '#E9F8F1',
-                                color: '#016139',
-                                border: '1px solid #A3E6C5',
+                                background: '#EEF2FF',
+                                color: '#3452FF',
+                                border: '1px solid #C7D2FE',
                                 borderRadius: 8,
                                 fontWeight: 700,
                                 fontSize: 12,
                               }}>
-                                <Check size={13} style={{ color: '#016139', strokeWidth: 2.5 }} />
+                                <Check size={13} style={{ color: '#3452FF', strokeWidth: 2.5 }} />
                                 <span>Approved by {l.approvedBy?.name || 'Super Admin'}</span>
                               </span>
                             ) : l.status === 'rejected' ? (
@@ -458,11 +555,11 @@ export default function LeavesPage() {
                   {isManagerOrHR ? (
                     <div style={{
                       padding: '10px 14px',
-                      background: '#e8f5f0',
-                      border: '1px solid #bce6d2',
+                      background: '#EEF2FF',
+                      border: '1px solid #C7D2FE',
                       borderRadius: 8,
                       fontSize: 13,
-                      color: '#016139',
+                      color: '#3452FF',
                       fontWeight: 600,
                       display: 'flex',
                       alignItems: 'center',

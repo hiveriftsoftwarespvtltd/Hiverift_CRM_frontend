@@ -257,7 +257,7 @@ export default function CallingPage() {
       title: 'Convert to CRM Sales Lead?',
       text: `Promote prospect "${contact.name || contact.phone}" to an official active Sales Lead in CRM pipeline.`,
       showCancelButton: true,
-      confirmButtonColor: '#016139',
+      confirmButtonColor: '#3452FF',
       cancelButtonColor: '#94A3B8',
       confirmButtonText: 'Yes, Convert to Lead',
     });
@@ -462,7 +462,7 @@ export default function CallingPage() {
   const getStatusBadgeStyle = (status) => {
     switch (status) {
       case 'interested':
-        return { bg: '#E9F8F1', color: '#10B981', border: '#A3E6C5', label: 'INTERESTED (HOT)', Icon: Flame };
+        return { bg: '#EEF2FF', color: '#3452FF', border: '#C7D2FE', label: 'INTERESTED (HOT)', Icon: Flame };
       case 'callback':
         return { bg: '#FFF7ED', color: '#EA580C', border: '#FED7AA', label: 'CALLBACK SCHEDULED', Icon: Clock };
       case 'ringing_no_answer':
@@ -481,397 +481,335 @@ export default function CallingPage() {
   };
 
   return (
-    <div style={{ padding: '24px 32px', display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)', maxHeight: 'calc(100vh - 64px)', minHeight: 0, boxSizing: 'border-box', overflow: 'hidden' }}>
-      {/* Top Header */}
-      <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: 20 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box', gap: 14 }}>
+      {/* Emerald Hero Header */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '16px 22px',
+          color: '#FFFFFF',
+          boxShadow: '0 6px 20px rgba(52, 82, 255, 0.16)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 14,
+        }}
+      >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>
-              Telecalling & Lead Pipeline
-            </h1>
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                padding: '3px 8px',
-                borderRadius: 20,
-                background: '#E9F8F1',
-                color: '#016139',
-                border: '1px solid #A3E6C5',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-              }}
-            >
-              <PhoneCall size={12} /> LIVE CRM MODULE
-            </span>
-          </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 4, margin: 0 }}>
-            Bulk upload prospects, auto-distribute numbers equally across sales team, log call feedback, and convert directly to CRM Sales Leads.
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 10,
+              fontWeight: 800,
+              letterSpacing: '0.07em',
+              textTransform: 'uppercase',
+              background: 'rgba(255, 255, 255, 0.16)',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
+              color: '#EEF2FF',
+              padding: '2px 9px',
+              borderRadius: 999,
+              marginBottom: 5,
+            }}
+          >
+            <PhoneCall size={11} /> LIVE CRM MODULE
+          </span>
+          <h1 style={{ fontSize: 21, fontWeight: 800, color: '#FFFFFF', margin: 0, letterSpacing: '-0.02em' }}>
+            Telecalling & Lead Pipeline
+          </h1>
+          <p style={{ color: 'rgba(238, 242, 255, 0.88)', fontSize: 12.5, margin: '3px 0 0' }}>
+            Bulk upload prospects, auto-distribute numbers across your sales team, log feedback & convert directly to CRM Leads.
           </p>
         </div>
 
         {isManagerOrAdmin && (
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap' }}>
             <button
-              className="btn btn-secondary"
-              style={{ borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}
+              type="button"
+              style={{
+                borderRadius: 9,
+                padding: '8px 14px',
+                fontSize: 12.5,
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                border: '1px solid rgba(255, 255, 255, 0.28)',
+                background: 'rgba(255, 255, 255, 0.14)',
+                color: '#FFFFFF',
+                cursor: 'pointer',
+              }}
               onClick={() => setShowReassignModal(true)}
             >
-              <ArrowLeftRight size={15} /> Re-allocate Batches
+              <ArrowLeftRight size={14} /> Re-allocate Batches
             </button>
             <button
-              className="btn btn-primary"
-              style={{ borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}
+              type="button"
+              style={{
+                borderRadius: 9,
+                padding: '9px 15px',
+                fontSize: 12.5,
+                fontWeight: 800,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                border: 'none',
+                background: '#FFFFFF',
+                color: '#1D35C7',
+                cursor: 'pointer',
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.12)',
+              }}
               onClick={() => setShowUploadModal(true)}
             >
-              <Upload size={15} /> Bulk Upload & Auto-Split
+              <Upload size={14} /> Bulk Upload & Auto-Split
             </button>
           </div>
         )}
       </div>
 
-      {/* Top 4 Dynamic KPI Cards */}
-      <div style={{ flexShrink: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 18 }}>
+      {/* Top 4 Dynamic KPI Cards with Accent Top Borders */}
+      <div style={{ flexShrink: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
         {isWorkspaceView ? (
           <>
-            {/* Card 1: My Pending Calls */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 10,
-                  background: '#EAF3FF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#2563EB',
-                  flexShrink: 0,
-                }}
-              >
-                <PhoneCall size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #0284C7', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-heading)', lineHeight: 1 }}>
-                  {workspaceStats.pending || 0}
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  My Pending Queue
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#2563EB', marginTop: 2 }}>
-                  Fresh Numbers to Dial
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>My Pending Queue</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#0F172A', lineHeight: 1.1, marginTop: 4 }}>{workspaceStats.pending || 0}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#0284C7', marginTop: 3 }}>Fresh Numbers to Dial</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0284C7', flexShrink: 0 }}>
+                <PhoneCall size={18} />
               </div>
             </div>
 
-            {/* Card 2: Scheduled Callbacks */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 10,
-                  background: '#FFF0E5',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#F97316',
-                  flexShrink: 0,
-                }}
-              >
-                <Clock size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #D97706', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-heading)', lineHeight: 1 }}>
-                  {workspaceStats.callback || 0}
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Follow-ups / Callbacks
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#F97316', marginTop: 2 }}>
-                  Scheduled Calls
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Follow-ups / Callbacks</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#0F172A', lineHeight: 1.1, marginTop: 4 }}>{workspaceStats.callback || 0}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#D97706', marginTop: 3 }}>Scheduled Calls</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#FFFBEB', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D97706', flexShrink: 0 }}>
+                <Clock size={18} />
               </div>
             </div>
 
-            {/* Card 3: Interested Deals */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 10,
-                  background: '#E9F8F1',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#10B981',
-                  flexShrink: 0,
-                }}
-              >
-                <Award size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #3452FF', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: '#016139', lineHeight: 1 }}>
-                  {workspaceStats.interested || 0}
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Interested Prospects
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#10B981', marginTop: 2 }}>
-                  Ready for Lead Conversion
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Interested Prospects</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#2440EB', lineHeight: 1.1, marginTop: 4 }}>{workspaceStats.interested || 0}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#3452FF', marginTop: 3 }}>Ready for Lead Conversion</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#3452FF', flexShrink: 0 }}>
+                <Award size={18} />
               </div>
             </div>
 
-            {/* Card 4: Queue Progress */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 10,
-                  background: '#EDE9FF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#8B5CF6',
-                  flexShrink: 0,
-                }}
-              >
-                <CheckCircle2 size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #7C3AED', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: '#6D28D9', lineHeight: 1 }}>
-                  {progressPercent}%
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Dialing Progress
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#8B5CF6', marginTop: 2 }}>
-                  {completedCalls} / {totalAssigned} Completed
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Dialing Progress</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#6D28D9', lineHeight: 1.1, marginTop: 4 }}>{progressPercent}%</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#7C3AED', marginTop: 3 }}>{completedCalls} / {totalAssigned} Completed</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#F5F3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#7C3AED', flexShrink: 0 }}>
+                <CheckCircle2 size={18} />
               </div>
             </div>
           </>
         ) : (
           <>
-            {/* Company Overview: Card 1 */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 10, background: '#EAF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB', flexShrink: 0 }}>
-                <Layers size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #0284C7', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-heading)', lineHeight: 1 }}>
-                  {overallStats.overview?.totalContacts || 0}
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Total Number Database
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#2563EB', marginTop: 2 }}>
-                  Across {overallStats.overview?.totalBatches || batches.length} Batches
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Total Number Database</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#0F172A', lineHeight: 1.1, marginTop: 4 }}>{overallStats.overview?.totalContacts || 0}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#0284C7', marginTop: 3 }}>Across {overallStats.overview?.totalBatches || batches.length} Batches</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0284C7', flexShrink: 0 }}>
+                <Layers size={18} />
               </div>
             </div>
 
-            {/* Company Overview: Card 2 */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 10, background: '#E9F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10B981', flexShrink: 0 }}>
-                <PhoneCall size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #3452FF', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: '#016139', lineHeight: 1 }}>
-                  {overallStats.overview?.totalCalled || 0}
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Total Calls Dialed
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#10B981', marginTop: 2 }}>
-                  {overallStats.overview?.totalPending || 0} Pending
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Total Calls Dialed</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#2440EB', lineHeight: 1.1, marginTop: 4 }}>{overallStats.overview?.totalCalled || 0}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#3452FF', marginTop: 3 }}>{overallStats.overview?.totalPending || 0} Pending</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#3452FF', flexShrink: 0 }}>
+                <PhoneCall size={18} />
               </div>
             </div>
 
-            {/* Company Overview: Card 3 */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 10, background: '#FFF0E5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#F97316', flexShrink: 0 }}>
-                <Award size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #D97706', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: '#C2410C', lineHeight: 1 }}>
-                  {overallStats.overview?.totalInterested || 0}
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Hot Converted Deals
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#EA580C', marginTop: 2 }}>
-                  Qualified Opportunities
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Hot Converted Deals</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#B45309', lineHeight: 1.1, marginTop: 4 }}>{overallStats.overview?.totalInterested || 0}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#D97706', marginTop: 3 }}>Qualified Opportunities</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#FFFBEB', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D97706', flexShrink: 0 }}>
+                <Award size={18} />
               </div>
             </div>
 
-            {/* Company Overview: Card 4 */}
-            <div className="card" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 10, background: '#EDE9FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#8B5CF6', flexShrink: 0 }}>
-                <TrendingUp size={20} />
-              </div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderTop: '3px solid #7C3AED', borderRadius: 14, padding: '14px 16px', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: '#6D28D9', lineHeight: 1 }}>
-                  {overallStats.overview?.conversionRate || '0.0'}%
-                </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>
-                  Team Conversion Rate
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#8B5CF6', marginTop: 2 }}>
-                  Calls to Hot Interest
-                </div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Team Conversion Rate</div>
+                <div style={{ fontSize: 23, fontWeight: 800, color: '#6D28D9', lineHeight: 1.1, marginTop: 4 }}>{overallStats.overview?.conversionRate || '0.0'}%</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#7C3AED', marginTop: 3 }}>Calls to Hot Interest</div>
+              </div>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#F5F3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#7C3AED', flexShrink: 0 }}>
+                <TrendingUp size={18} />
               </div>
             </div>
           </>
         )}
       </div>
 
-      {/* Main Tabs (Navigation Pills) */}
-      <div style={{ flexShrink: 0, display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
+      {/* Segmented Main Tabs */}
+      <div
+        style={{
+          flexShrink: 0,
+          display: 'inline-flex',
+          alignSelf: 'flex-start',
+          gap: 6,
+          flexWrap: 'wrap',
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          borderRadius: 12,
+          padding: 5,
+          boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)',
+        }}
+      >
         <button
+          type="button"
           onClick={() => setMainTab('workspace')}
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 8,
-            padding: '9px 20px',
-            borderRadius: 20,
-            fontSize: 13,
+            gap: 7,
+            padding: '8px 16px',
+            borderRadius: 8,
+            fontSize: 12.5,
             fontWeight: 700,
             cursor: 'pointer',
             border: 'none',
-            background: mainTab === 'workspace' ? '#016139' : '#FFFFFF',
-            color: mainTab === 'workspace' ? '#FFFFFF' : '#42524E',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+            background: mainTab === 'workspace' ? '#3452FF' : 'transparent',
+            color: mainTab === 'workspace' ? '#FFFFFF' : '#475569',
+            boxShadow: mainTab === 'workspace' ? '0 2px 6px rgba(52, 82, 255, 0.24)' : 'none',
             transition: 'all 0.15s ease',
           }}
         >
-          <Phone size={15} /> My Calling Workspace ({workspaceStats.total || 0})
+          <Phone size={14} /> My Calling Workspace ({workspaceStats.total || 0})
         </button>
 
         {isManagerOrAdmin && (
           <>
             <button
+              type="button"
               onClick={() => setMainTab('team_tracker')}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 8,
-                padding: '9px 20px',
-                borderRadius: 20,
-                fontSize: 13,
+                gap: 7,
+                padding: '8px 16px',
+                borderRadius: 8,
+                fontSize: 12.5,
                 fontWeight: 700,
                 cursor: 'pointer',
                 border: 'none',
-                background: mainTab === 'team_tracker' ? '#016139' : '#FFFFFF',
-                color: mainTab === 'team_tracker' ? '#FFFFFF' : '#42524E',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                background: mainTab === 'team_tracker' ? '#3452FF' : 'transparent',
+                color: mainTab === 'team_tracker' ? '#FFFFFF' : '#475569',
+                boxShadow: mainTab === 'team_tracker' ? '0 2px 6px rgba(52, 82, 255, 0.24)' : 'none',
                 transition: 'all 0.15s ease',
               }}
             >
-              <Users size={15} /> Team Allocation & Performance Tracker
+              <Users size={14} /> Team Allocation & Performance Tracker
             </button>
 
             <button
+              type="button"
               onClick={() => setMainTab('batches')}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 8,
-                padding: '9px 20px',
-                borderRadius: 20,
-                fontSize: 13,
+                gap: 7,
+                padding: '8px 16px',
+                borderRadius: 8,
+                fontSize: 12.5,
                 fontWeight: 700,
                 cursor: 'pointer',
                 border: 'none',
-                background: mainTab === 'batches' ? '#016139' : '#FFFFFF',
-                color: mainTab === 'batches' ? '#FFFFFF' : '#42524E',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                background: mainTab === 'batches' ? '#3452FF' : 'transparent',
+                color: mainTab === 'batches' ? '#FFFFFF' : '#475569',
+                boxShadow: mainTab === 'batches' ? '0 2px 6px rgba(52, 82, 255, 0.24)' : 'none',
                 transition: 'all 0.15s ease',
               }}
             >
-              <Folder size={15} /> Campaign Batches ({batches.length})
+              <Folder size={14} /> Campaign Batches ({batches.length})
             </button>
           </>
         )}
       </div>
 
-      {/* Sub Filters (Horizontal Caps Bar) */}
-      {mainTab === 'workspace' && (
-        <div style={{ flexShrink: 0, display: 'flex', gap: 14, overflowX: 'auto', borderBottom: '1px solid var(--border)', paddingBottom: 10, marginBottom: 12 }}>
-          {SUB_FILTERS.map((f) => {
-            const isActive = subFilter === f.key;
-            const FilterIcon = f.Icon;
-            return (
-              <button
-                key={f.key}
-                onClick={() => setSubFilter(f.key)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  letterSpacing: '0.4px',
-                  cursor: 'pointer',
-                  color: isActive ? '#016139' : '#64748B',
-                  position: 'relative',
-                  padding: '4px 6px',
-                  whiteSpace: 'nowrap',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-              >
-                <FilterIcon size={14} /> {f.label}
-                {isActive && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      bottom: -11,
-                      left: 0,
-                      right: 0,
-                      height: 2.5,
-                      background: '#016139',
-                      borderRadius: 2,
-                    }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Search Bar */}
-      {mainTab === 'workspace' && (
-        <div style={{ flexShrink: 0, marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-          <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%', maxWidth: 360 }}>
-            <Search size={15} style={{ position: 'absolute', left: 12, top: 11, color: '#9AA7A3' }} />
-            <input
-              type="text"
-              className="form-input"
-              style={{ paddingLeft: 34, height: 38, borderRadius: 8, fontSize: 13 }}
-              placeholder="Search prospect by name, phone, city, company..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </form>
-
-          <span style={{ fontSize: 12.5, color: 'var(--text-secondary)', fontWeight: 600 }}>
-            Showing <strong>{filteredContacts.length}</strong> live calling prospects
-          </span>
-        </div>
-      )}
-
       {/* ================= MAIN TAB 1: WORKSPACE ================= */}
       {mainTab === 'workspace' && (
-        <div className="card" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', borderRadius: 12, border: '1px solid var(--border)' }}>
+        <div className="card" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', borderRadius: 14, border: '1px solid #E2E8F0', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' }}>
+          {/* Integrated Workspace Sub-Filters + Search Header */}
+          <div style={{ flexShrink: 0, background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
+              {SUB_FILTERS.map((f) => {
+                const isActive = subFilter === f.key;
+                const FilterIcon = f.Icon;
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={() => setSubFilter(f.key)}
+                    style={{
+                      background: isActive ? '#3452FF' : '#FFFFFF',
+                      border: `1px solid ${isActive ? '#3452FF' : '#E2E8F0'}`,
+                      borderRadius: 8,
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      letterSpacing: '0.02em',
+                      cursor: 'pointer',
+                      color: isActive ? '#FFFFFF' : '#475569',
+                      padding: '6px 11px',
+                      whiteSpace: 'nowrap',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 5,
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <FilterIcon size={13} /> {f.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <form onSubmit={handleSearch} style={{ position: 'relative', flex: '1 1 280px', maxWidth: 420 }}>
+                <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                <input
+                  type="text"
+                  className="form-input"
+                  style={{ paddingLeft: 36, height: 38, borderRadius: 9, fontSize: 13, background: '#FFFFFF' }}
+                  placeholder="Search prospect by name, phone, city, company..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </form>
+
+              <span style={{ fontSize: 12.5, color: '#64748B', fontWeight: 600 }}>
+                Showing <strong style={{ color: '#0F172A' }}>{filteredContacts.length}</strong> live calling prospects
+              </span>
+            </div>
+          </div>
+
           {loading ? (
             <div style={{ textAlign: 'center', padding: 60 }}>
               <div className="loading-spinner" style={{ margin: '0 auto 12px' }} />
@@ -921,7 +859,7 @@ export default function CallingPage() {
                                 {c.name || 'Prospect'}
                               </div>
                               {c.batchId?.batchNo ? (
-                                <div style={{ fontSize: 11, color: '#016139', fontWeight: 600, marginTop: 3, display: 'flex', alignItems: 'center', gap: 4 }}>
+                                <div style={{ fontSize: 11, color: '#3452FF', fontWeight: 600, marginTop: 3, display: 'flex', alignItems: 'center', gap: 4 }}>
                                   <Folder size={11} /> {c.batchId.batchNo} • {c.batchId.title || 'Campaign'}
                                 </div>
                               ) : (
@@ -947,7 +885,7 @@ export default function CallingPage() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="btn btn-ghost btn-sm"
-                                  style={{ padding: '4px 8px', color: '#16A34A', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                                  style={{ padding: '4px 8px', color: '#3452FF', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}
                                   title="Send WhatsApp Message"
                                 >
                                   <MessageCircle size={14} /> WhatsApp
@@ -1026,7 +964,7 @@ export default function CallingPage() {
                                 {c.callStatus === 'interested' && !c.isConvertedToLead && (
                                   <button
                                     className="btn btn-sm"
-                                    style={{ borderRadius: 6, fontSize: 12, fontWeight: 700, background: '#10B981', color: 'white', border: 'none', display: 'flex', alignItems: 'center', gap: 4, padding: '5px 12px' }}
+                                    style={{ borderRadius: 6, fontSize: 12, fontWeight: 700, background: '#3452FF', color: 'white', border: 'none', display: 'flex', alignItems: 'center', gap: 4, padding: '5px 12px' }}
                                     onClick={() => convertToLead(c)}
                                   >
                                     <Target size={13} /> Convert Lead
@@ -1118,18 +1056,18 @@ export default function CallingPage() {
                         <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{u.email}</div>
                       </td>
                       <td style={{ padding: '16px 20px', fontSize: 15, fontWeight: 800 }}>{uTotal}</td>
-                      <td style={{ padding: '16px 20px', fontSize: 15, color: '#10B981', fontWeight: 800 }}>{uCalled}</td>
+                      <td style={{ padding: '16px 20px', fontSize: 15, color: '#3452FF', fontWeight: 800 }}>{uCalled}</td>
                       <td style={{ padding: '16px 20px', fontSize: 15, color: '#2563EB', fontWeight: 800 }}>{uPending}</td>
-                      <td style={{ padding: '16px 20px', fontSize: 15, color: '#016139', fontWeight: 800 }}>{uInterested}</td>
+                      <td style={{ padding: '16px 20px', fontSize: 15, color: '#3452FF', fontWeight: 800 }}>{uInterested}</td>
                       <td style={{ padding: '16px 20px' }}>
-                        <span style={{ padding: '3px 8px', borderRadius: 6, background: '#E9F8F1', color: '#016139', fontWeight: 700, fontSize: 12 }}>
+                        <span style={{ padding: '3px 8px', borderRadius: 6, background: '#EEF2FF', color: '#3452FF', fontWeight: 700, fontSize: 12 }}>
                           {uConv}%
                         </span>
                       </td>
                       <td style={{ padding: '16px 20px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 140 }}>
                           <div style={{ flex: 1, height: 7, background: '#E8EEEB', borderRadius: 4, overflow: 'hidden' }}>
-                            <div style={{ width: `${uPct}%`, height: '100%', background: '#016139', borderRadius: 4 }} />
+                            <div style={{ width: `${uPct}%`, height: '100%', background: '#3452FF', borderRadius: 4 }} />
                           </div>
                           <span style={{ fontSize: 12, fontWeight: 800, width: 35 }}>{uPct}%</span>
                         </div>
@@ -1203,14 +1141,14 @@ export default function CallingPage() {
                   </div>
 
                   {/* Batch Stats Row */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10, marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--border)', textAlign: 'center' }}>
+                  <div className="crm-grid-3-responsive" style={{ gap: 10, marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--border)', textAlign: 'center' }}>
                     <div style={{ background: '#F8FAFC', padding: 8, borderRadius: 8 }}>
                       <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 600 }}>Total Numbers</div>
                       <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--text-heading)', marginTop: 2 }}>{b.totalNumbers}</div>
                     </div>
-                    <div style={{ background: '#E9F8F1', padding: 8, borderRadius: 8 }}>
-                      <div style={{ fontSize: 11, color: '#016139', fontWeight: 600 }}>Calls Dialed</div>
-                      <div style={{ fontSize: 17, fontWeight: 800, color: '#016139', marginTop: 2 }}>{b.calledCount || 0}</div>
+                    <div style={{ background: '#EEF2FF', padding: 8, borderRadius: 8 }}>
+                      <div style={{ fontSize: 11, color: '#3452FF', fontWeight: 600 }}>Calls Dialed</div>
+                      <div style={{ fontSize: 17, fontWeight: 800, color: '#3452FF', marginTop: 2 }}>{b.calledCount || 0}</div>
                     </div>
                     <div style={{ background: '#FFF0E5', padding: 8, borderRadius: 8 }}>
                       <div style={{ fontSize: 11, color: '#C2410C', fontWeight: 600 }}>Hot Deals</div>
@@ -1225,7 +1163,7 @@ export default function CallingPage() {
                       <span>{pct}%</span>
                     </div>
                     <div style={{ height: 6, background: '#E2E8F0', borderRadius: 3, overflow: 'hidden' }}>
-                      <div style={{ width: `${pct}%`, height: '100%', background: '#016139', borderRadius: 3 }} />
+                      <div style={{ width: `${pct}%`, height: '100%', background: '#3452FF', borderRadius: 3 }} />
                     </div>
                   </div>
 
@@ -1258,7 +1196,7 @@ export default function CallingPage() {
                   <div style={{ fontWeight: 800, fontSize: 16, color: 'var(--text-heading)' }}>
                     {activeContact.name || 'Prospect'}
                   </div>
-                  <div style={{ fontSize: 13, color: '#016139', fontWeight: 700, marginTop: 2 }}>
+                  <div style={{ fontSize: 13, color: '#3452FF', fontWeight: 700, marginTop: 2 }}>
                     {activeContact.phone} {activeContact.city && `• ${activeContact.city}`}
                   </div>
                 </div>
@@ -1334,14 +1272,14 @@ export default function CallingPage() {
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ background: '#F8FAFC', padding: 12, borderRadius: 8 }}>
                 <div style={{ fontWeight: 800, fontSize: 15 }}>{historyModalContact.name || 'Prospect'}</div>
-                <div style={{ fontSize: 13, color: '#016139', fontWeight: 700 }}>{historyModalContact.phone}</div>
+                <div style={{ fontSize: 13, color: '#3452FF', fontWeight: 700 }}>{historyModalContact.phone}</div>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxHeight: 300, overflowY: 'auto' }}>
                 {(historyModalContact.callHistory || []).slice().reverse().map((h, i) => (
                   <div key={i} style={{ padding: 10, background: '#FFFFFF', border: '1px solid var(--border)', borderRadius: 8 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: 11, fontWeight: 800, color: '#016139', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: 11, fontWeight: 800, color: '#3452FF', textTransform: 'uppercase' }}>
                         {h.status?.replace(/_/g, ' ')}
                       </span>
                       <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
@@ -1414,7 +1352,7 @@ export default function CallingPage() {
 
                 <div>
                   <label className="form-label">Auto-Split Equally Across Sales Executives (Round Robin)</label>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, maxHeight: 130, overflowY: 'auto', border: '1px solid var(--border)', padding: 10, borderRadius: 6 }}>
+                  <div className="crm-grid-2-responsive" style={{ gap: 8, maxHeight: 130, overflowY: 'auto', border: '1px solid var(--border)', padding: 10, borderRadius: 6 }}>
                     {salesUsers.map((u) => {
                       const isChecked = selectedExecutives.includes(u._id);
                       return (
@@ -1487,7 +1425,7 @@ export default function CallingPage() {
 
                 <div>
                   <label className="form-label">Select Sales Executives to Distribute Numbers *</label>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, maxHeight: 140, overflowY: 'auto', border: '1px solid var(--border)', padding: 10, borderRadius: 6 }}>
+                  <div className="crm-grid-2-responsive" style={{ gap: 8, maxHeight: 140, overflowY: 'auto', border: '1px solid var(--border)', padding: 10, borderRadius: 6 }}>
                     {salesUsers.map((u) => {
                       const isChecked = reassignTargetUsers.includes(u._id);
                       return (

@@ -104,7 +104,7 @@ export default function RenewalsPage() {
       `,
       focusConfirm: false,
       showCancelButton: true,
-      confirmButtonColor: '#10B981',
+      confirmButtonColor: '#3452FF',
       confirmButtonText: 'Process Renewal',
       cancelButtonText: 'Cancel',
       preConfirm: () => {
@@ -164,22 +164,77 @@ export default function RenewalsPage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <h1 className="page-title">Service Renewals</h1>
-          <p className="page-subtitle">Track recurring revenues & service expiration dates</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              Service Renewals
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              <RefreshCw size={12} /> RECURRING REVENUE
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
+            Track recurring revenues & service expiration dates
+          </p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
+
+        <button
+          className="btn"
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 16px',
+            fontWeight: 700,
+            fontSize: 13,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
+          onClick={() => setShowModal(true)}
+        >
           <Plus size={16} /> Add Service Renewal
         </button>
       </div>
 
       {/* KPI Cards for Renewal Dashboard */}
-      <div className="grid-5" style={{ flexShrink: 0, marginBottom: 16 }}>
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#FFF0F0', color: '#EF4444' }}>
-            <AlertTriangle />
+      <div className="grid-5" style={{ flexShrink: 0, gap: 12 }}>
+        <div className="kpi-card" style={{ borderTop: '3px solid #EF4444', borderRadius: 12, boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)' }}>
+          <div className="kpi-icon" style={{ background: '#FEF2F2', color: '#EF4444' }}>
+            <AlertTriangle size={19} />
           </div>
           <div>
             <div className="kpi-value">{dashboard?.dueToday || 0}</div>
@@ -188,9 +243,9 @@ export default function RenewalsPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#FFF0E5', color: '#F97316' }}>
-            <Clock />
+        <div className="kpi-card" style={{ borderTop: '3px solid #F97316', borderRadius: 12, boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)' }}>
+          <div className="kpi-icon" style={{ background: '#FFF7ED', color: '#F97316' }}>
+            <Clock size={19} />
           </div>
           <div>
             <div className="kpi-value">{dashboard?.next7Days || 0}</div>
@@ -199,9 +254,9 @@ export default function RenewalsPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#FFF7DD', color: '#F59E0B' }}>
-            <Calendar />
+        <div className="kpi-card" style={{ borderTop: '3px solid #F59E0B', borderRadius: 12, boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)' }}>
+          <div className="kpi-icon" style={{ background: '#FFFBEB', color: '#F59E0B' }}>
+            <Calendar size={19} />
           </div>
           <div>
             <div className="kpi-value">{dashboard?.next30Days || 0}</div>
@@ -210,20 +265,20 @@ export default function RenewalsPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
-            <CheckCircle />
+        <div className="kpi-card" style={{ borderTop: '3px solid #3452FF', borderRadius: 12, boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)' }}>
+          <div className="kpi-icon" style={{ background: '#EEF2FF', color: '#3452FF' }}>
+            <CheckCircle size={19} />
           </div>
           <div>
-            <div className="kpi-value">{dashboard?.renewed || 0}</div>
+            <div className="kpi-value" style={{ color: '#2440EB' }}>{dashboard?.renewed || 0}</div>
             <div className="kpi-label">Renewed</div>
             <div className="kpi-growth positive">Success</div>
           </div>
         </div>
 
-        <div className="kpi-card">
+        <div className="kpi-card" style={{ borderTop: '3px solid #64748B', borderRadius: 12, boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)' }}>
           <div className="kpi-icon" style={{ background: '#F1F5F9', color: '#64748B' }}>
-            <RefreshCw />
+            <RefreshCw size={19} />
           </div>
           <div>
             <div className="kpi-value">{dashboard?.expired || 0}</div>
@@ -233,23 +288,62 @@ export default function RenewalsPage() {
         </div>
       </div>
 
-      {/* Tabs */}
-      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
-        <div className="status-tabs">
-          {RENEWAL_TABS.map(s => (
-            <button
-              key={s}
-              className={`status-tab ${statusTab === s ? 'active' : ''}`}
-              onClick={() => setStatusTab(s)}
-            >
-              {s.replace(/_/g, ' ').toUpperCase()}
-            </button>
-          ))}
+      {/* Tabs Card */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: '#FFFFFF',
+          borderRadius: 12,
+          border: '1px solid #E2E8F0',
+          padding: '8px 12px',
+          overflowX: 'auto',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+        }}
+      >
+        <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+          {RENEWAL_TABS.map((s) => {
+            const isActive = statusTab === s;
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setStatusTab(s)}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 8,
+                  border: isActive ? '1px solid #3452FF' : '1px solid transparent',
+                  background: isActive ? '#3452FF' : '#F8FAFC',
+                  color: isActive ? '#FFFFFF' : '#475569',
+                  fontSize: 11.5,
+                  fontWeight: isActive ? 700 : 600,
+                  whiteSpace: 'nowrap',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {s.replace(/_/g, ' ').toUpperCase()}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Table */}
-      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid var(--border)', borderRadius: 12 }}>
+      <div
+        className="table-wrapper"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          borderRadius: 14,
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        }}
+      >
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}>
             <div className="loading-spinner" style={{ margin: '0 auto' }} />
@@ -324,7 +418,7 @@ export default function RenewalsPage() {
                             <button
                               className="btn btn-primary btn-sm"
                               style={{
-                                background: '#10B981',
+                                background: '#3452FF',
                                 padding: '4px 8px',
                                 fontSize: 12,
                                 display: 'inline-flex',
@@ -426,9 +520,9 @@ export default function RenewalsPage() {
                 </div>
               </div>
 
-              <div style={{ background: '#E9F8F1', border: '1px solid #A7F3D0', padding: 14, borderRadius: 8, marginBottom: 16 }}>
-                <div style={{ fontSize: 12, color: '#016139', fontWeight: 600 }}>ANNUAL SUBSCRIPTION AMOUNT</div>
-                <div style={{ fontSize: 22, fontWeight: 800, color: '#016139', marginTop: 2 }}>
+              <div style={{ background: '#EEF2FF', border: '1px solid #C7D2FE', padding: 14, borderRadius: 8, marginBottom: 16 }}>
+                <div style={{ fontSize: 12, color: '#3452FF', fontWeight: 600 }}>ANNUAL SUBSCRIPTION AMOUNT</div>
+                <div style={{ fontSize: 22, fontWeight: 800, color: '#3452FF', marginTop: 2 }}>
                   ₹{previewRenewal.amount?.toLocaleString() || 0}
                 </div>
               </div>
@@ -447,11 +541,11 @@ export default function RenewalsPage() {
 
               {/* Renewed Details if applicable */}
               {previewRenewal.renewedAt && (
-                <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', padding: 12, borderRadius: 8 }}>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#15803d', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ background: '#F5F7FF', border: '1px solid #C7D2FE', padding: 12, borderRadius: 8 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#2440EB', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <CheckCircle2 size={14} /> Service Successfully Renewed
                   </div>
-                  <div style={{ fontSize: 12, color: '#166534', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: '#1D35C7', marginTop: 4 }}>
                     Renewed On: {new Date(previewRenewal.renewedAt).toLocaleDateString()}
                     {previewRenewal.newExpiryDate && ` • New Expiry: ${new Date(previewRenewal.newExpiryDate).toLocaleDateString()}`}
                   </div>
@@ -481,7 +575,7 @@ export default function RenewalsPage() {
                   <button
                     type="button"
                     className="btn btn-primary"
-                    style={{ background: '#10B981', display: 'flex', alignItems: 'center', gap: 6 }}
+                    style={{ background: '#3452FF', display: 'flex', alignItems: 'center', gap: 6 }}
                     onClick={() => handleRenewService(previewRenewal._id, previewRenewal.service)}
                   >
                     <RefreshCw size={14} /> Renew Now

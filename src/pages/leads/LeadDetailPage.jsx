@@ -1,12 +1,28 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { leadsAPI, clientsAPI, usersAPI } from '../../api';
+import { leadsAPI, clientsAPI, usersAPI, attributionAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
-import { Phone, Mail, MessageSquare, Calendar, Clock, User, FileText, ArrowLeft, Plus, Award, Edit3, MapPin, Building, DollarSign } from 'lucide-react';
+import {
+  Phone, Mail, MessageSquare, Calendar, Clock, User, FileText, ArrowLeft, Plus,
+  Award, Edit3, MapPin, Building, DollarSign, CheckCircle2, XCircle, ChevronRight,
+  AlertTriangle, ExternalLink, Sparkles, UserCheck, PhoneCall, ThumbsUp,
+  ClipboardList, Trophy, RotateCcw, ArrowRight, Megaphone, GitBranch
+} from 'lucide-react';
 import Swal from 'sweetalert2';
 
 const LEAD_STATUSES = ['new', 'assigned', 'not_connected', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
-const LEAD_SOURCES = ['META', 'facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+const LEAD_SOURCES = ['Facebook Ads', 'META', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+
+const PIPELINE_STAGES = [
+  { id: 'new', label: 'New', desc: 'Incoming inquiry' },
+  { id: 'assigned', label: 'Assigned', desc: 'Rep allocated' },
+  { id: 'contacted', label: 'Contacted', desc: 'Initial contact' },
+  { id: 'interested', label: 'Interested', desc: 'Qualified need' },
+  { id: 'requirement', label: 'Requirement', desc: 'Scoping deliverables' },
+  { id: 'quotation', label: 'Quotation', desc: 'Proposal sent' },
+  { id: 'negotiation', label: 'Negotiation', desc: 'Terms & pricing' },
+  { id: 'won', label: 'Closed Won', desc: 'Active Client' },
+];
 
 const normalizeMeetingMode = (mode) => {
   if (!mode) return 'online';
@@ -39,7 +55,9 @@ export default function LeadDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isAdminOrManager = user?.role === 'admin' || user?.role === 'management';
+  const isAdminOrManager = ['admin', 'management', 'superadmin', 'super_admin'].includes(
+    (user?.role || '').toLowerCase().trim(),
+  );
 
   const [lead, setLead] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -66,6 +84,26 @@ export default function LeadDetailPage() {
   // Notes
   const [noteText, setNoteText] = useState('');
 
+  // Attribution, Qualification Rubric & Appointment
+  const [attributionDetail, setAttributionDetail] = useState(null);
+  const [showQualifyModal, setShowQualifyModal] = useState(false);
+  const [qualifyForm, setQualifyForm] = useState({
+    isQualified: true,
+    contactable: true,
+    relevantServiceNeed: true,
+    budgetFit: true,
+    decisionAuthority: true,
+    timeline: '',
+    serviceCategory: '',
+    notes: '',
+  });
+  const [showApptModal, setShowApptModal] = useState(false);
+  const [apptForm, setApptForm] = useState({
+    appointmentDate: '',
+    meetingMode: 'online',
+    notes: '',
+  });
+
   useEffect(() => {
     fetchLead();
     fetchSalesUsers();
@@ -75,7 +113,29 @@ export default function LeadDetailPage() {
     setLoading(true);
     try {
       const { data } = await leadsAPI.getOne(id);
-      setLead(data.data);
+      const loadedLead = data.data;
+      setLead(loadedLead);
+      if (loadedLead?.qualification) {
+        setQualifyForm({
+          isQualified: Boolean(loadedLead.qualification.isQualified),
+          contactable: Boolean(loadedLead.qualification.contactable),
+          relevantServiceNeed: Boolean(loadedLead.qualification.relevantServiceNeed),
+          budgetFit: Boolean(loadedLead.qualification.budgetFit),
+          decisionAuthority: Boolean(loadedLead.qualification.decisionAuthority),
+          timeline: loadedLead.qualification.timeline || '',
+          serviceCategory: loadedLead.serviceCategory || '',
+          notes: loadedLead.qualification.notes || '',
+        });
+      } else {
+        setQualifyForm((prev) => ({
+          ...prev,
+          serviceCategory: loadedLead?.serviceCategory || '',
+        }));
+      }
+      attributionAPI
+        .getLeadAttributionDetail(id)
+        .then((res) => setAttributionDetail(res.data?.data || null))
+        .catch(() => setAttributionDetail(null));
     } catch (err) {
       console.error(err);
     } finally {
@@ -146,22 +206,151 @@ export default function LeadDetailPage() {
   };
 
   const handleStatusChange = async (newStatus) => {
+    if (!newStatus || newStatus === lead.status) return;
+
+    if (newStatus === 'won') {
+      return handleMarkWonAndConvert();
+    }
+
+    if (newStatus === 'lost') {
+      return handleMarkLost();
+    }
+
+    if (newStatus === 'quotation' && (!lead.quotations || lead.quotations.length === 0)) {
+      const res = await Swal.fire({
+        title: 'Progress to Quotation Stage',
+        text: 'Would you like to open the Proposal Canvas to create a quotation now?',
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Create Quotation',
+        cancelButtonText: 'Just Update Stage',
+        confirmButtonColor: '#3452FF',
+      });
+      try {
+        await leadsAPI.updateStatus(id, 'quotation');
+        if (res.isConfirmed) {
+          navigate(`/quotations?lead=${id}`);
+          return;
+        }
+        Swal.fire({ icon: 'success', title: 'Stage Updated to Quotation', timer: 1200, showConfirmButton: false });
+        fetchLead();
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Failed', text: 'Status update failed' });
+      }
+      return;
+    }
+
     try {
       await leadsAPI.updateStatus(id, newStatus);
-      if (newStatus === 'won') {
-        Swal.fire({
-          icon: 'success',
-          title: 'Deal Won! Client Created!',
-          text: `Lead marked as WON and converted into an Active Client in Client Directory automatically.`,
-          timer: 2500,
-          showConfirmButton: true
-        });
-      } else {
-        Swal.fire({ icon: 'success', title: 'Status Updated', timer: 1200, showConfirmButton: false });
-      }
+      Swal.fire({
+        icon: 'success',
+        title: 'Pipeline Stage Updated',
+        text: `Stage changed to ${newStatus.replace('_', ' ').toUpperCase()}`,
+        timer: 1200,
+        showConfirmButton: false
+      });
       fetchLead();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Failed', text: 'Status update failed' });
+    }
+  };
+
+  const handleQuickAssign = async (newAssigneeId) => {
+    try {
+      await leadsAPI.assign(id, newAssigneeId);
+      const assigneeName = salesUsers.find(u => u._id === newAssigneeId)?.name;
+      Swal.fire({
+        icon: 'success',
+        title: assigneeName ? `Assigned to ${assigneeName}` : 'Lead Unassigned',
+        timer: 1200,
+        showConfirmButton: false
+      });
+      fetchLead();
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Failed', text: err.response?.data?.message || 'Lead assignment failed' });
+    }
+  };
+
+  const handleMarkLost = async () => {
+    const { value: formValues } = await Swal.fire({
+      title: 'Mark Deal as Closed Lost',
+      html: `
+        <div style="text-align: left; font-size: 13px;">
+          <label style="font-weight: 600; display: block; margin-bottom: 6px; color: #374151;">Select Reason for Loss *</label>
+          <select id="swal-lost-reason" class="swal2-input" style="width: 100%; margin: 0 0 14px 0; font-size: 13px; height: 42px; border: 1px solid #d1d5db; border-radius: 6px;">
+            <option value="">-- Choose Reason --</option>
+            <option value="Price / Budget Constraint">Price / Budget Constraint</option>
+            <option value="Chose Competitor">Chose Competitor</option>
+            <option value="Scope / Requirement Not Matching">Scope / Requirement Not Matching</option>
+            <option value="Project Postponed / Client Not Ready">Project Postponed / Client Not Ready</option>
+            <option value="Unreachable / No Response After Multiple Attempts">Unreachable / No Response After Multiple Attempts</option>
+            <option value="Invalid / Fake Inquiry">Invalid / Fake Inquiry</option>
+            <option value="Other">Other Reason</option>
+          </select>
+          <label style="font-weight: 600; display: block; margin-bottom: 6px; color: #374151;">Additional Context / Notes</label>
+          <textarea id="swal-lost-notes" class="swal2-textarea" style="width: 100%; margin: 0; font-size: 13px; height: 75px; border: 1px solid #d1d5db; border-radius: 6px;" placeholder="Provide brief context on why this deal was lost..."></textarea>
+        </div>
+      `,
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Confirm Closed Lost',
+      confirmButtonColor: '#DC2626',
+      preConfirm: () => {
+        const reason = document.getElementById('swal-lost-reason').value;
+        const notes = document.getElementById('swal-lost-notes').value;
+        if (!reason) {
+          Swal.showValidationMessage('Please select a reason for losing this lead');
+          return false;
+        }
+        return notes ? `${reason} - ${notes}` : reason;
+      }
+    });
+
+    if (formValues) {
+      try {
+        await leadsAPI.updateStatus(id, 'lost', formValues);
+        Swal.fire({
+          icon: 'info',
+          title: 'Opportunity Closed Lost',
+          text: 'Lost reason recorded in timeline audit notes.',
+          timer: 1600,
+          showConfirmButton: false
+        });
+        fetchLead();
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Failed', text: 'Could not record status' });
+      }
+    }
+  };
+
+  const handleReopenLead = async () => {
+    const res = await Swal.fire({
+      title: 'Reopen Lead Opportunity?',
+      text: 'This will reset the lead to Active Contacted status and clear the lost reason.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, Reopen Lead',
+      confirmButtonColor: '#3452FF'
+    });
+    if (res.isConfirmed) {
+      try {
+        await leadsAPI.updateStatus(id, 'contacted');
+        Swal.fire({ icon: 'success', title: 'Lead Reopened', timer: 1200, showConfirmButton: false });
+        fetchLead();
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Failed', text: 'Could not reopen lead' });
+      }
+    }
+  };
+
+  const handleAdvanceStage = () => {
+    const mainStages = ['new', 'assigned', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won'];
+    const currentIndex = mainStages.indexOf(lead.status);
+    if (currentIndex >= 0 && currentIndex < mainStages.length - 1) {
+      const nextStage = mainStages[currentIndex + 1];
+      handleStatusChange(nextStage);
+    } else if (lead.status === 'not_connected' || lead.status === 'not_picked') {
+      handleStatusChange('contacted');
     }
   };
 
@@ -240,7 +429,7 @@ export default function LeadDetailPage() {
       text: `Are you sure you want to mark "${lead.name}" as WON? This will automatically create an active client record.`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#10B981',
+      confirmButtonColor: '#3452FF',
       confirmButtonText: 'Yes, Convert to Client',
     });
     if (res.isConfirmed) {
@@ -308,7 +497,7 @@ export default function LeadDetailPage() {
                     Offline Meeting
                   </span>
                 ) : currentMeetingMode === 'call' ? (
-                  <span className="badge" style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 600, fontSize: 11 }}>
+                  <span className="badge" style={{ background: '#EEF2FF', color: '#2440EB', border: '1px solid #C7D2FE', fontWeight: 600, fontSize: 11 }}>
                     Phone Call
                   </span>
                 ) : (
@@ -318,7 +507,7 @@ export default function LeadDetailPage() {
                 )}
               </div>
               <div style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4 }}>
-                {lead.company || 'Individual Lead'} • Source: <strong>{lead.source}</strong> {lead.city ? `• City: ${lead.city}` : ''}
+                {lead.company || 'Individual Lead'} • Source: <strong>{lead.source && (lead.source.toUpperCase() === 'FACEBOOK' || lead.source.toUpperCase() === 'META') ? 'META' : lead.source}</strong> {lead.city ? `• City: ${lead.city}` : ''}
               </div>
 
               {lead.nextFollowup && (
@@ -347,8 +536,21 @@ export default function LeadDetailPage() {
             <button className="btn btn-secondary" onClick={handleOpenEdit}>
               <Edit3 size={15} style={{ color: 'var(--primary)' }} /> Edit Lead
             </button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => setShowQualifyModal(true)}
+              style={{
+                borderColor: lead.qualification?.isQualified ? '#3452FF' : undefined,
+                color: lead.qualification?.isQualified ? '#3452FF' : undefined,
+              }}
+            >
+              <CheckCircle2 size={15} /> {lead.qualification?.isQualified ? 'Qualified Lead' : 'Qualify Lead'}
+            </button>
+            <button className="btn btn-secondary" onClick={() => setShowApptModal(true)}>
+              <Calendar size={15} /> {lead.appointmentBookedAt ? 'Reschedule Appt' : 'Book Appointment'}
+            </button>
             {lead.status !== 'won' && (
-              <button className="btn btn-primary" style={{ background: '#10B981' }} onClick={handleMarkWonAndConvert}>
+              <button className="btn btn-primary" style={{ background: '#3452FF' }} onClick={handleMarkWonAndConvert}>
                 <Award size={16} /> Mark Won & Convert
               </button>
             )}
@@ -368,7 +570,7 @@ export default function LeadDetailPage() {
           </a>
           {lead.whatsapp && (
             <a href={`https://wa.me/${lead.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm" style={{ textDecoration: 'none' }}>
-              <MessageSquare size={14} color="#10B981" /> WhatsApp: {lead.whatsapp}
+              <MessageSquare size={14} color="#3452FF" /> WhatsApp: {lead.whatsapp}
             </a>
           )}
           {lead.email && (
@@ -378,30 +580,230 @@ export default function LeadDetailPage() {
           )}
         </div>
 
-        {/* Status Lifecycle Change bar */}
+        {/* Professional Sales Pipeline Header & Stepper */}
         <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8, textTransform: 'uppercase' }}>
-            Update Status Lifecycle:
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Pipeline Stage Progression:
+              </span>
+              <span className={`badge badge-${lead.status}`} style={{ fontWeight: 800, textTransform: 'uppercase', fontSize: 11, padding: '3px 10px' }}>
+                {lead.status.replace('_', ' ')}
+              </span>
+            </div>
+
+            {/* Stage Quick Actions */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              {lead.status !== 'won' && lead.status !== 'lost' && (
+                <>
+                  <button
+                    className="btn btn-sm"
+                    onClick={handleAdvanceStage}
+                    style={{
+                      background: '#3452FF',
+                      color: '#ffffff',
+                      fontWeight: 700,
+                      fontSize: 12,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      padding: '5px 14px',
+                      borderRadius: 6
+                    }}
+                  >
+                    Advance Stage <ArrowRight size={14} />
+                  </button>
+                  <button
+                    className="btn btn-sm btn-ghost"
+                    onClick={handleMarkLost}
+                    style={{
+                      color: '#DC2626',
+                      fontWeight: 600,
+                      fontSize: 12,
+                      border: '1px solid #FCA5A5',
+                      padding: '5px 12px',
+                      borderRadius: 6
+                    }}
+                  >
+                    <XCircle size={14} /> Mark Lost
+                  </button>
+                </>
+              )}
+
+              {lead.status === 'lost' && (
+                <button
+                  className="btn btn-sm btn-secondary"
+                  onClick={handleReopenLead}
+                  style={{ gap: 6, fontWeight: 700, borderColor: '#3452FF', color: '#3452FF' }}
+                >
+                  <RotateCcw size={14} /> Reopen Lead
+                </button>
+              )}
+
+              {lead.status === 'won' && (
+                <button
+                  className="btn btn-sm btn-secondary"
+                  onClick={() => navigate('/clients')}
+                  style={{ gap: 6, fontWeight: 700, borderColor: '#3452FF', color: '#2440EB' }}
+                >
+                  <ExternalLink size={14} /> View Client Directory
+                </button>
+              )}
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
-            {LEAD_STATUSES.map(s => (
-              <button
-                key={s}
-                className={`btn btn-sm ${lead.status === s ? 'btn-primary' : 'btn-secondary'}`}
-                style={{ fontSize: 11, padding: '4px 10px', textTransform: 'uppercase' }}
-                onClick={() => handleStatusChange(s)}
-              >
-                {s}
+
+          {/* Stepper Chevron Cards */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))',
+            gap: 6,
+            background: 'var(--bg-secondary)',
+            padding: 6,
+            borderRadius: 10,
+            border: '1px solid var(--border)'
+          }}>
+            {PIPELINE_STAGES.map((stg, idx) => {
+              const activeIdx = PIPELINE_STAGES.findIndex(s => s.id === lead.status);
+              const isCurrent = lead.status === stg.id;
+              const isPassed = activeIdx > idx;
+
+              return (
+                <div
+                  key={stg.id}
+                  onClick={() => handleStatusChange(stg.id)}
+                  title={`Click to set stage to ${stg.label}`}
+                  style={{
+                    cursor: 'pointer',
+                    padding: '8px 10px',
+                    borderRadius: 7,
+                    textAlign: 'center',
+                    position: 'relative',
+                    transition: 'all 0.2s ease',
+                    background: isCurrent
+                      ? (stg.id === 'won' ? '#3452FF' : '#3452FF')
+                      : isPassed
+                      ? '#EEF2FF'
+                      : 'var(--bg-primary)',
+                    color: isCurrent
+                      ? '#FFFFFF'
+                      : isPassed
+                      ? '#2440EB'
+                      : 'var(--text-secondary)',
+                    border: isCurrent
+                      ? '1.5px solid transparent'
+                      : isPassed
+                      ? '1px solid #C7D2FE'
+                      : '1px solid var(--border)',
+                    boxShadow: isCurrent ? '0 2px 8px rgba(52, 82, 255, 0.25)' : 'none'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, marginBottom: 2 }}>
+                    {isPassed ? (
+                      <CheckCircle2 size={13} color="#3452FF" />
+                    ) : isCurrent ? (
+                      <span style={{
+                        display: 'inline-block',
+                        width: 7,
+                        height: 7,
+                        borderRadius: '50%',
+                        background: '#FFFFFF',
+                        boxShadow: '0 0 6px #fff'
+                      }} />
+                    ) : (
+                      <span style={{ fontSize: 11, fontWeight: 700, opacity: 0.6 }}>{idx + 1}.</span>
+                    )}
+                    <span style={{ fontSize: 12, fontWeight: isCurrent ? 800 : 600 }}>{stg.label}</span>
+                  </div>
+                  <div style={{
+                    fontSize: 10,
+                    opacity: isCurrent ? 0.9 : 0.7,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis'
+                  }}>
+                    {stg.desc}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Call Attempt Sub-State Banner */}
+          {(lead.status === 'not_connected' || lead.status === 'not_picked') && (
+            <div style={{
+              marginTop: 12,
+              background: '#FFFBEB',
+              border: '1px solid #FCD34D',
+              padding: '10px 14px',
+              borderRadius: 8,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 10
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <PhoneCall size={18} color="#D97706" />
+                <div>
+                  <div style={{ fontWeight: 700, color: '#92400E', fontSize: 13 }}>
+                    Call Status: Not Connected / Unreachable
+                  </div>
+                  <div style={{ fontSize: 12, color: '#B45309' }}>
+                    Prospect did not answer. Schedule a callback or attempt WhatsApp outreach.
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button className="btn btn-sm btn-secondary" onClick={() => setShowFollowupModal(true)}>
+                  Schedule Callback
+                </button>
+                <button
+                  className="btn btn-sm"
+                  style={{ background: '#3452FF', color: '#fff' }}
+                  onClick={() => handleStatusChange('contacted')}
+                >
+                  Mark Contacted
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Closed Lost Audit Banner */}
+          {lead.status === 'lost' && (
+            <div style={{
+              marginTop: 12,
+              background: '#FEF2F2',
+              border: '1px solid #FECACA',
+              padding: '12px 16px',
+              borderRadius: 8,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 10
+            }}>
+              <div>
+                <div style={{ fontWeight: 800, color: '#991B1B', fontSize: 13.5, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <XCircle size={16} color="#DC2626" /> Opportunity Closed Lost
+                </div>
+                <div style={{ fontSize: 12.5, color: '#B91C1C', marginTop: 3 }}>
+                  <strong>Documented Reason:</strong> {lead.lostReason || 'No specific reason provided'}
+                </div>
+              </div>
+              <button className="btn btn-sm btn-secondary" onClick={handleReopenLead} style={{ gap: 6, fontWeight: 700, borderColor: '#3452FF', color: '#3452FF' }}>
+                <RotateCcw size={13} /> Reopen Opportunity
               </button>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Grid: Details + Timeline & Notes */}
-      <div className="grid-2" style={{ gridTemplateColumns: '1fr 2fr', alignItems: 'start' }}>
-        {/* Left Column: Lead Info Profile */}
-        <div className="card">
+      <div className="crm-grid-split-1-2" style={{ gap: 24 }}>
+        {/* Left Column Container */}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {/* Lead Info Profile Card */}
+          <div className="card">
           <h3 className="card-title" style={{ marginBottom: 16 }}>Lead Profile & Requirements</h3>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -417,7 +819,7 @@ export default function LeadDetailPage() {
 
             <div>
               <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>Phone & WhatsApp</div>
-              <div style={{ fontWeight: 600, color: '#016139' }}>{lead.phone}</div>
+              <div style={{ fontWeight: 600, color: '#3452FF' }}>{lead.phone}</div>
               {lead.whatsapp && lead.whatsapp !== lead.phone && (
                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>WA: {lead.whatsapp}</div>
               )}
@@ -441,8 +843,24 @@ export default function LeadDetailPage() {
             </div>
 
             <div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: 12 }}>Assigned Sales Representative</div>
-              <div style={{ fontWeight: 600 }}>{lead.assignedTo?.name || 'Unassigned'}</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: 12, marginBottom: 4 }}>Assigned Sales Representative</div>
+              {isAdminOrManager ? (
+                <select
+                  className="form-select"
+                  style={{ fontWeight: 600, fontSize: 13, maxWidth: 260 }}
+                  value={lead.assignedTo?._id || lead.assignedTo || ''}
+                  onChange={e => handleQuickAssign(e.target.value)}
+                >
+                  <option value="">Unassigned</option>
+                  {salesUsers.map(u => (
+                    <option key={u._id} value={u._id}>
+                      {u.name} ({u.role?.toUpperCase()})
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div style={{ fontWeight: 600 }}>{lead.assignedTo?.name || 'Unassigned'}</div>
+              )}
             </div>
 
             <div>
@@ -472,7 +890,7 @@ export default function LeadDetailPage() {
               </div>
             </div>
 
-            {(lead.metaLeadId || lead.source === 'META') && (
+            {(lead.metaLeadId || lead.source?.toUpperCase() === 'META' || lead.source?.toLowerCase().includes('facebook')) && (
               <div style={{
                 marginTop: 12,
                 padding: 12,
@@ -481,9 +899,10 @@ export default function LeadDetailPage() {
                 border: '1px solid #bfdbfe',
               }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#1e40af', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span>📣 Meta Lead Ad Attribution</span>
+                  <Megaphone size={15} style={{ color: '#1d4ed8' }} />
+                  <span>Meta Lead Ad Attribution</span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 12 }}>
+                <div className="crm-grid-2-responsive" style={{ gap: 8, fontSize: 12 }}>
                   <div>
                     <span style={{ color: '#4b5563', display: 'block' }}>Platform</span>
                     <strong style={{ color: '#1e3a8a' }}>{lead.platform || 'Meta Lead Ad'}</strong>
@@ -521,6 +940,181 @@ export default function LeadDetailPage() {
             )}
           </div>
         </div>
+
+        {/* Multi-Touch Marketing Attribution Section */}
+        <div className="card" style={{ marginTop: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <h3 className="card-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 6, fontSize: 14 }}>
+              <GitBranch size={15} color="#3452FF" />
+              Marketing Attribution
+            </h3>
+            {lead.qualification?.isQualified && (
+              <span className="badge badge-won">Sales Qualified</span>
+            )}
+          </div>
+
+          {(() => {
+            const attr = attributionDetail?.attribution;
+            const touchpoints = attributionDetail?.touchpoints || [];
+            const primary = attr?.lastNonDirectTouch || attr?.firstTouch || {};
+            const originLabel = (lead.originType || (lead.metaLeadId ? 'meta_instant_form' : lead.googleLeadId ? 'google_ads_lead_form' : lead.source === 'website' ? 'website_form' : 'manual')).replace(/_/g, ' ');
+            const fmtTouch = (snap) =>
+              snap
+                ? `${String(snap.canonicalChannel || snap.source || 'direct').replace(/_/g, ' ')} (${snap.source || '-'} / ${snap.medium || '-'})`
+                : 'Not recorded';
+
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 12.5 }}>
+                <div className="crm-grid-2-responsive" style={{ gap: 8 }}>
+                  <div>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Lead Origin</span>
+                    <strong style={{ textTransform: 'capitalize' }}>{originLabel}</strong>
+                  </div>
+                  <div>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Consent Status</span>
+                    <strong>{attr?.consentStatus || 'n/a'}</strong>
+                  </div>
+                  <div style={{ gridColumn: 'span 2' }}>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>First Touch (Immutable)</span>
+                    <strong>{fmtTouch(attr?.firstTouch)}</strong>
+                  </div>
+                  <div style={{ gridColumn: 'span 2' }}>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Last Non-Direct Touch</span>
+                    <strong style={{ color: '#3452FF' }}>{fmtTouch(attr?.lastNonDirectTouch)}</strong>
+                  </div>
+                  <div style={{ gridColumn: 'span 2' }}>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Latest Touch</span>
+                    <strong>{fmtTouch(attr?.latestTouch)}</strong>
+                  </div>
+                  <div>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Source / Medium</span>
+                    <span>{primary.source || lead.utmSource || lead.source || '-'} / {primary.medium || lead.utmMedium || '-'}</span>
+                  </div>
+                  <div>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Campaign</span>
+                    <span>{primary.campaign || lead.utmCampaign || lead.campaignName || '-'}</span>
+                  </div>
+                  <div>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Content / Term</span>
+                    <span>{primary.content || lead.utmContent || '-'} / {primary.term || lead.utmTerm || '-'}</span>
+                  </div>
+                  <div>
+                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 11 }}>Landing / Referrer</span>
+                    <span style={{ wordBreak: 'break-all' }}>{primary.landingPath || lead.landingPath || '-'} {primary.referrerHost || lead.referrerHost ? `← ${primary.referrerHost || lead.referrerHost}` : ''}</span>
+                  </div>
+                  {(lead.gclid || lead.fbclid || lead.adId || lead.adSetId || lead.appointmentBookedAt) && (
+                    <div style={{ gridColumn: 'span 2', background: 'var(--bg-secondary)', padding: 8, borderRadius: 6 }}>
+                      {lead.appointmentBookedAt && (
+                        <div><strong>Appointment:</strong> {new Date(lead.appointmentBookedAt).toLocaleString('en-IN')}</div>
+                      )}
+                      {(lead.gclid || lead.fbclid) && (
+                        <div style={{ fontFamily: 'monospace', fontSize: 11 }}>
+                          {lead.gclid ? `gclid=${lead.gclid} ` : ''}{lead.fbclid ? `fbclid=${lead.fbclid}` : ''}
+                        </div>
+                      )}
+                      {(lead.adId || lead.adSetId) && (
+                        <div style={{ fontFamily: 'monospace', fontSize: 11 }}>
+                          {lead.adSetId ? `adset=${lead.adSetId} ` : ''}{lead.adId ? `ad=${lead.adId}` : ''}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {attr?.updatedAt && (
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                    Attribution Timestamp: {new Date(attr.updatedAt).toLocaleString('en-IN')}
+                  </div>
+                )}
+
+                <div style={{ marginTop: 4 }}>
+                  <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 6 }}>
+                    Attribution Timeline ({touchpoints.length} visits)
+                  </div>
+                  {touchpoints.length === 0 ? (
+                    <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+                      Single-touch / direct platform creation recorded.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      {touchpoints.map((tp, idx) => (
+                        <div key={tp._id || idx} style={{ borderLeft: '2px solid #3452FF', paddingLeft: 8, fontSize: 11.5 }}>
+                          <div><strong>{String(tp.canonicalChannel || tp.source).replace(/_/g, ' ')}</strong> • {tp.landingPath || '/'}</div>
+                          <div style={{ color: 'var(--text-muted)', fontSize: 10.5 }}>
+                            {new Date(tp.timestamp || tp.createdAt).toLocaleString('en-IN')}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+
+        {/* Proposals & Quotations Card */}
+        <div className="card" style={{ marginTop: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+            <h3 className="card-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 6, fontSize: 14 }}>
+              <FileText size={15} color="#3452FF" />
+              Proposals & Quotations ({lead.quotations?.length || 0})
+            </h3>
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => navigate(`/quotations?lead=${lead._id}`)}
+              style={{ fontSize: 11, padding: '4px 10px', gap: 4 }}
+            >
+              <Plus size={13} /> New Quote
+            </button>
+          </div>
+          {lead.quotations && lead.quotations.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {lead.quotations.map(q => (
+                <div
+                  key={q._id}
+                  onClick={() => navigate(`/quotations?lead=${lead._id}`)}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 8,
+                    border: '1px solid var(--border)',
+                    background: 'var(--bg-secondary)',
+                    cursor: 'pointer',
+                    transition: 'border-color 0.2s ease',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center'
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.borderColor = '#3452FF')}
+                  onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border)')}
+                >
+                  <div>
+                    <div style={{ fontWeight: 700, color: 'var(--text-heading)', fontSize: 12.5 }}>{q.quotationNo}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                      {new Date(q.createdAt).toLocaleDateString()} • {q.templateType ? q.templateType.replace('_', ' ').toUpperCase() : 'STANDARD'}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontWeight: 800, color: '#3452FF', fontSize: 13 }}>₹{q.totalAmount?.toLocaleString('en-IN') || 0}</div>
+                    <span className={`badge badge-${q.status}`} style={{ fontSize: 9.5, padding: '1px 6px' }}>{q.status.toUpperCase()}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ textAlign: 'center', padding: '16px 12px', color: 'var(--text-muted)', fontSize: 12, background: 'var(--bg-secondary)', borderRadius: 8 }}>
+              <div>No quotations generated yet</div>
+              <button
+                className="btn btn-sm"
+                onClick={() => navigate(`/quotations?lead=${lead._id}`)}
+                style={{ marginTop: 8, background: '#3452FF', color: '#fff', fontSize: 11, padding: '4px 12px' }}
+              >
+                + Create Proposal
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
 
         {/* Right Column: Follow-ups & Notes */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -675,7 +1269,7 @@ export default function LeadDetailPage() {
                   {(() => {
                     const currentMode = normalizeMeetingMode(editFormData.meetingMode);
                     return (
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+                      <div className="crm-grid-3-responsive" style={{ gap: 10 }}>
                         <button
                           type="button"
                           onClick={() => setEditFormData({ ...editFormData, meetingMode: 'online' })}
@@ -722,9 +1316,9 @@ export default function LeadDetailPage() {
                           style={{
                             padding: '8px 12px',
                             borderRadius: 6,
-                            border: currentMode === 'call' ? '1.5px solid #059669' : '1px solid #cbd5e1',
-                            background: currentMode === 'call' ? '#ecfdf5' : '#ffffff',
-                            color: currentMode === 'call' ? '#047857' : '#475569',
+                            border: currentMode === 'call' ? '1.5px solid #3452FF' : '1px solid #cbd5e1',
+                            background: currentMode === 'call' ? '#EEF2FF' : '#ffffff',
+                            color: currentMode === 'call' ? '#2440EB' : '#475569',
                             fontWeight: 600,
                             fontSize: 12,
                             cursor: 'pointer',
@@ -784,7 +1378,7 @@ export default function LeadDetailPage() {
                         className="form-input"
                         disabled
                         value={`${lead?.assignedTo?.name || user?.name || 'You'} (${lead?.assignedTo?.role?.toUpperCase() || 'Sales'})`}
-                        style={{ background: '#f8fafc', color: '#016139', fontWeight: 700, borderColor: '#a7f3d0' }}
+                        style={{ background: '#f8fafc', color: '#3452FF', fontWeight: 700, borderColor: '#C7D2FE' }}
                       />
                     </div>
                   )}
@@ -861,8 +1455,8 @@ export default function LeadDetailPage() {
                           fontSize: '12.5px',
                           cursor: 'pointer',
                           flexShrink: 0,
-                          background: followupData.amPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
-                          color: followupData.amPm === 'PM' ? '#1E40AF' : '#016139',
+                          background: followupData.amPm === 'PM' ? '#DBEAFE' : '#EEF2FF',
+                          color: followupData.amPm === 'PM' ? '#1E40AF' : '#3452FF',
                           boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                         }}
                       >
@@ -920,6 +1514,153 @@ export default function LeadDetailPage() {
               <div className="modal-footer">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowFollowupModal(false)}>Cancel</button>
                 <button type="submit" className="btn btn-primary">Save Follow-up</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Sales Qualification Rubric Modal */}
+      {showQualifyModal && (
+        <div className="modal-overlay">
+          <div className="modal modal-md">
+            <div className="modal-header">
+              <h3 className="modal-title">Sales Qualification Rubric — {lead.leadId}</h3>
+              <button type="button" className="modal-close" onClick={() => setShowQualifyModal(false)}>×</button>
+            </div>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  await leadsAPI.qualifyLead(id, qualifyForm);
+                  Swal.fire({ icon: 'success', title: 'Qualification Saved', timer: 1300, showConfirmButton: false });
+                  setShowQualifyModal(false);
+                  fetchLead();
+                } catch (err) {
+                  Swal.fire({ icon: 'error', title: 'Failed', text: err.response?.data?.message || 'Could not update qualification' });
+                }
+              }}
+            >
+              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
+                  <input
+                    type="checkbox"
+                    checked={qualifyForm.isQualified}
+                    onChange={(e) => setQualifyForm({ ...qualifyForm, isQualified: e.target.checked })}
+                  />
+                  Mark as Validated Qualified Lead (triggers qualify_lead event)
+                </label>
+                {[
+                  ['contactable', '1. Contactable (verified phone/email reachable)'],
+                  ['relevantServiceNeed', '2. Relevant Service Need matching HiveRift'],
+                  ['budgetFit', '3. Budget Fit confirmed'],
+                  ['decisionAuthority', '4. Decision Authority identified'],
+                ].map(([key, label]) => (
+                  <label key={key} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+                    <input
+                      type="checkbox"
+                      checked={qualifyForm[key]}
+                      onChange={(e) => setQualifyForm({ ...qualifyForm, [key]: e.target.checked })}
+                    />
+                    {label}
+                  </label>
+                ))}
+                <div className="grid-2" style={{ gap: 10 }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">5. Expected Timeline</label>
+                    <input
+                      className="form-input"
+                      placeholder="e.g. Immediate / 30 days"
+                      value={qualifyForm.timeline}
+                      onChange={(e) => setQualifyForm({ ...qualifyForm, timeline: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Service Category</label>
+                    <input
+                      className="form-input"
+                      placeholder="e.g. custom_crm, ecommerce"
+                      value={qualifyForm.serviceCategory}
+                      onChange={(e) => setQualifyForm({ ...qualifyForm, serviceCategory: e.target.value })}
+                    />
+                  </div>
+                </div>
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label className="form-label">Qualification Notes</label>
+                  <textarea
+                    className="form-textarea"
+                    rows={2}
+                    value={qualifyForm.notes}
+                    onChange={(e) => setQualifyForm({ ...qualifyForm, notes: e.target.value })}
+                  />
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn btn-secondary" onClick={() => setShowQualifyModal(false)}>Cancel</button>
+                <button type="submit" className="btn btn-primary">Save Qualification</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Book Appointment Modal */}
+      {showApptModal && (
+        <div className="modal-overlay">
+          <div className="modal modal-md">
+            <div className="modal-header">
+              <h3 className="modal-title">Book Discovery Appointment — {lead.leadId}</h3>
+              <button type="button" className="modal-close" onClick={() => setShowApptModal(false)}>×</button>
+            </div>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  await leadsAPI.bookAppointment(id, apptForm);
+                  Swal.fire({ icon: 'success', title: 'Appointment Confirmed', timer: 1300, showConfirmButton: false });
+                  setShowApptModal(false);
+                  fetchLead();
+                } catch (err) {
+                  Swal.fire({ icon: 'error', title: 'Booking Failed', text: err.response?.data?.message || 'Could not book appointment' });
+                }
+              }}
+            >
+              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="form-group">
+                  <label className="form-label required">Appointment Date & Time</label>
+                  <input
+                    type="datetime-local"
+                    required
+                    className="form-input"
+                    value={apptForm.appointmentDate}
+                    onChange={(e) => setApptForm({ ...apptForm, appointmentDate: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Meeting Mode</label>
+                  <select
+                    className="form-select"
+                    value={apptForm.meetingMode}
+                    onChange={(e) => setApptForm({ ...apptForm, meetingMode: e.target.value })}
+                  >
+                    <option value="online">Online Video Call</option>
+                    <option value="offline">In-Person Office Meeting</option>
+                    <option value="call">Phone Consultation</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Agenda / Notes</label>
+                  <textarea
+                    className="form-textarea"
+                    rows={2}
+                    value={apptForm.notes}
+                    onChange={(e) => setApptForm({ ...apptForm, notes: e.target.value })}
+                  />
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn btn-secondary" onClick={() => setShowApptModal(false)}>Cancel</button>
+                <button type="submit" className="btn btn-primary">Confirm Appointment</button>
               </div>
             </form>
           </div>

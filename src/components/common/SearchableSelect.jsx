@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, ChevronDown, X, User, Phone, Mail, Tag, Check } from 'lucide-react';
+import { Search, ChevronDown, X, User, Phone, Mail, Tag, Check, Plus } from 'lucide-react';
  
 export default function SearchableSelect({
   options = [],
@@ -8,6 +8,8 @@ export default function SearchableSelect({
   placeholder = '-- Select Sales Lead --',
   searchPlaceholder = 'Search lead by name, phone, email or company...',
   emptyMessage = 'No matching lead found',
+  allowCustom = false,
+  customPlaceholder = 'Use custom project',
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -15,7 +17,7 @@ export default function SearchableSelect({
   const searchInputRef = useRef(null);
 
   // Find currently selected item
-  const selectedOption = options.find((opt) => opt._id === value);
+  const selectedOption = options.find((opt) => opt._id === value) || (value ? { _id: value, name: value } : null);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -46,6 +48,9 @@ export default function SearchableSelect({
     const email = (opt.email || '').toLowerCase();
     const leadId = (opt.leadId || '').toLowerCase();
     const clientId = (opt.clientId || opt.clientNo || '').toLowerCase();
+    const projectId = (opt.projectId || '').toLowerCase();
+    const department = (opt.department || '').toLowerCase();
+    const role = (opt.role || '').toLowerCase();
 
     const cleanTerm = term.replace(/\D/g, '');
     const cleanPhone = phone.replace(/\D/g, '');
@@ -58,7 +63,10 @@ export default function SearchableSelect({
       whatsapp.includes(term) ||
       email.includes(term) ||
       leadId.includes(term) ||
-      clientId.includes(term);
+      clientId.includes(term) ||
+      projectId.includes(term) ||
+      department.includes(term) ||
+      role.includes(term);
 
     const matchesCleanPhone =
       cleanTerm.length >= 3 &&
@@ -89,24 +97,25 @@ export default function SearchableSelect({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '7px 12px',
-          border: isOpen ? '1.5px solid #016139' : '1px solid #cbd5e1',
+          border: isOpen ? '1.5px solid #3452FF' : '1px solid #cbd5e1',
           borderRadius: 6,
           background: '#ffffff',
           cursor: 'pointer',
           fontSize: 13,
           fontWeight: selectedOption ? 600 : 400,
           color: selectedOption ? '#0f172a' : '#64748b',
-          boxShadow: isOpen ? '0 0 0 3px rgba(1, 97, 57, 0.15)' : 'none',
+          boxShadow: isOpen ? '0 0 0 3px rgba(52, 82, 255, 0.15)' : 'none',
           transition: 'all 0.15s ease-in-out',
           userSelect: 'none',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', flex: 1 }}>
-          <Search size={15} style={{ color: '#016139', flexShrink: 0 }} />
+          <Search size={15} style={{ color: '#3452FF', flexShrink: 0 }} />
           {selectedOption ? (
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
               <strong>{selectedOption.name}</strong>
               {selectedOption.company ? ` (${selectedOption.company})` : ''}
+              {selectedOption.projectId ? ` (${selectedOption.projectId})` : ''}
               {selectedOption.phone ? ` - ${selectedOption.phone}` : selectedOption.email ? ` - ${selectedOption.email}` : ''}
             </span>
           ) : (
@@ -166,7 +175,7 @@ export default function SearchableSelect({
         >
           {/* Search Bar Input Box */}
           <div style={{ padding: '8px 10px', borderBottom: '1px solid #e2e8f0', background: '#f8fafc', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Search size={15} style={{ color: '#016139', flexShrink: 0 }} />
+            <Search size={15} style={{ color: '#3452FF', flexShrink: 0 }} />
             <input
               ref={searchInputRef}
               type="text"
@@ -197,7 +206,29 @@ export default function SearchableSelect({
 
           {/* Options List */}
           <div style={{ maxHeight: 240, overflowY: 'auto', padding: '4px 0' }}>
-            {filteredOptions.length === 0 ? (
+            {allowCustom && searchTerm.trim() && (
+              <div
+                onClick={() => handleSelect(searchTerm.trim())}
+                style={{
+                  padding: '9px 12px',
+                  cursor: 'pointer',
+                  background: '#EEF2FF',
+                  color: '#2440EB',
+                  fontWeight: 600,
+                  fontSize: 13,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  borderBottom: '1px solid #DBEAFE',
+                }}
+              >
+                <span className="flex items-center gap-1">
+                  <Plus size={14} className="text-indigo-700" />
+                  {customPlaceholder}: "<strong>{searchTerm.trim()}</strong>"
+                </span>
+              </div>
+            )}
+            {filteredOptions.length === 0 && !allowCustom ? (
               <div style={{ padding: '16px', textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
                 {emptyMessage}
               </div>
@@ -211,8 +242,8 @@ export default function SearchableSelect({
                     style={{
                       padding: '8px 12px',
                       cursor: 'pointer',
-                      background: isSelected ? '#e8f5f0' : 'transparent',
-                      color: isSelected ? '#016139' : '#1e293b',
+                      background: isSelected ? '#EEF2FF' : 'transparent',
+                      color: isSelected ? '#3452FF' : '#1e293b',
                       fontWeight: isSelected ? 600 : 400,
                       fontSize: 13,
                       display: 'flex',
@@ -230,18 +261,23 @@ export default function SearchableSelect({
                   >
                     <div>
                       <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <User size={13} style={{ color: '#016139' }} />
+                        <User size={13} style={{ color: '#3452FF' }} />
                         <span>{opt.name || 'Unnamed'}</span>
                         {opt.company && (
                           <span style={{ fontSize: 11, fontWeight: 500, color: '#475569', background: '#e2e8f0', padding: '1px 6px', borderRadius: 4 }}>
                             {opt.company}
                           </span>
                         )}
+                        {(opt.department || opt.role) && !opt.company && (
+                          <span style={{ fontSize: 11, fontWeight: 500, color: '#0369a1', background: '#e0f2fe', padding: '1px 6px', borderRadius: 4, textTransform: 'capitalize' }}>
+                            {opt.role ? `${opt.role} • ` : ''}{opt.department || 'General'}
+                          </span>
+                        )}
                       </div>
                       <div style={{ fontSize: 11, color: '#64748b', marginTop: 3, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
                         {opt.phone && (
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                            <Phone size={12} style={{ color: '#016139' }} /> {opt.phone}
+                            <Phone size={12} style={{ color: '#3452FF' }} /> {opt.phone}
                           </span>
                         )}
                         {opt.email && (
@@ -249,14 +285,14 @@ export default function SearchableSelect({
                             <Mail size={12} style={{ color: '#0284c7' }} /> {opt.email}
                           </span>
                         )}
-                        {(opt.leadId || opt.clientId || opt.clientNo) && (
+                        {(opt.leadId || opt.clientId || opt.clientNo || opt.projectId) && (
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                            <Tag size={12} style={{ color: '#7c3aed' }} /> {opt.leadId || opt.clientId || opt.clientNo}
+                            <Tag size={12} style={{ color: '#7c3aed' }} /> {opt.leadId || opt.clientId || opt.clientNo || opt.projectId}
                           </span>
                         )}
                       </div>
                     </div>
-                    {isSelected && <Check size={16} style={{ color: '#016139', flexShrink: 0, marginLeft: 8 }} />}
+                    {isSelected && <Check size={16} style={{ color: '#3452FF', flexShrink: 0, marginLeft: 8 }} />}
                   </div>
                 );
               })

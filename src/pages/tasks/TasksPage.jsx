@@ -6,15 +6,20 @@ import {
 } from 'lucide-react';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
+import { useAuth } from '../../context/AuthContext';
 
-const TASK_STATUSES = ['all', 'todo', 'in_progress', 'review', 'completed', 'overdue'];
+const TASK_STATUSES = ['all', 'todo', 'in_progress', 'review', 'completed', 'blocked', 'overdue'];
 
 export default function TasksPage() {
+  const { user } = useAuth();
+  const isSuperAdmin = ['admin', 'management', 'super_admin', 'superadmin'].includes(user?.role?.toLowerCase());
+
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('tasks_statusTab') || 'all');
   const [search, setSearch] = useState(() => sessionStorage.getItem('tasks_search') || '');
   const [priorityFilter, setPriorityFilter] = useState(() => sessionStorage.getItem('tasks_priorityFilter') || '');
+  const [dateFilter, setDateFilter] = useState(() => sessionStorage.getItem('tasks_dateFilter') || '');
   const [taskPage, setTaskPage] = useState(() => {
     const saved = sessionStorage.getItem('tasks_page');
     return saved ? parseInt(saved, 10) : 1;
@@ -24,26 +29,29 @@ export default function TasksPage() {
     sessionStorage.setItem('tasks_statusTab', statusTab);
     sessionStorage.setItem('tasks_search', search);
     sessionStorage.setItem('tasks_priorityFilter', priorityFilter);
+    sessionStorage.setItem('tasks_dateFilter', dateFilter);
     sessionStorage.setItem('tasks_page', taskPage.toString());
-  }, [statusTab, search, priorityFilter, taskPage]);
+  }, [statusTab, search, priorityFilter, dateFilter, taskPage]);
   const [previewTask, setPreviewTask] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [projects, setProjects] = useState([]);
   const [users, setUsers] = useState([]);
 
-  const [formData, setFormData] = useState({
+  const emptyFormData = {
     title: '',
     project: '',
     assignedTo: '',
     priority: 'medium',
-    dueDate: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
+    dueDate: '',
     description: '',
     notes: ''
-  });
+  };
+
+  const [formData, setFormData] = useState(emptyFormData);
 
   useEffect(() => {
     fetchTasks();
-  }, [statusTab]);
+  }, [statusTab, dateFilter]);
 
   useEffect(() => {
     fetchProjectsAndUsers();
@@ -54,6 +62,10 @@ export default function TasksPage() {
     try {
       const params = {};
       if (statusTab !== 'all') params.status = statusTab;
+      if (dateFilter) {
+        params.dateFilter = dateFilter;
+        if (dateFilter === 'created_today') params.dateType = 'created';
+      }
       const { data } = await tasksAPI.getAll(params);
       setTasks(data.data.tasks || []);
     } catch (err) {
@@ -129,15 +141,7 @@ export default function TasksPage() {
       await tasksAPI.create(payload);
       Swal.fire({ icon: 'success', title: 'Task Created', text: 'New action item registered successfully', timer: 1500, showConfirmButton: false });
       setShowCreateModal(false);
-      setFormData({
-        title: '',
-        project: '',
-        assignedTo: '',
-        priority: 'medium',
-        dueDate: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
-        description: '',
-        notes: ''
-      });
+      setFormData(emptyFormData);
       fetchTasks();
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || 'Failed to create task' });
@@ -159,7 +163,7 @@ export default function TasksPage() {
     let badgeStyle = { background: '#F1F5F9', color: '#475569' };
     if (p === 'critical' || p === 'high') badgeStyle = { background: '#FFF0F0', color: '#EF4444', border: '1px solid #FECACA' };
     else if (p === 'medium') badgeStyle = { background: '#FFF7DD', color: '#D97706', border: '1px solid #FDE68A' };
-    else if (p === 'low') badgeStyle = { background: '#E9F8F1', color: '#016139', border: '1px solid #A7F3D0' };
+    else if (p === 'low') badgeStyle = { background: '#EEF2FF', color: '#3452FF', border: '1px solid #C7D2FE' };
 
     return (
       <span className="badge" style={{ ...badgeStyle, fontWeight: 700 }}>
@@ -185,9 +189,17 @@ export default function TasksPage() {
           <h1 className="page-title">Tasks & Sub-deliverables</h1>
           <p className="page-subtitle">Manage daily action items across all projects</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowCreateModal(true)}>
-          <Plus size={16} /> Add Task
-        </button>
+        {isSuperAdmin && (
+          <button
+            className="btn btn-primary"
+            onClick={() => {
+              setFormData(emptyFormData);
+              setShowCreateModal(true);
+            }}
+          >
+            <Plus size={16} /> Add Task
+          </button>
+        )}
       </div>
 
       {/* Tabs */}
@@ -230,6 +242,19 @@ export default function TasksPage() {
             <option value="high">HIGH</option>
             <option value="critical">CRITICAL</option>
           </select>
+
+          <select
+            className="form-select"
+            style={{ width: 185 }}
+            value={dateFilter}
+            onChange={e => setDateFilter(e.target.value)}
+          >
+            <option value="">All Deadlines & Creation</option>
+            <option value="created_today">Created Today</option>
+            <option value="today">Due Today</option>
+            <option value="this_week">Due This Week</option>
+            <option value="this_month">Due This Month</option>
+          </select>
         </div>
       </div>
 
@@ -255,6 +280,7 @@ export default function TasksPage() {
                     <th>Project</th>
                     <th>Assigned To</th>
                     <th>Priority</th>
+                    <th>Created</th>
                     <th>Due Date</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -291,6 +317,9 @@ export default function TasksPage() {
                         )}
                       </td>
                       <td>{getPriorityBadge(t.priority)}</td>
+                      <td style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+                        {t.createdAt ? new Date(t.createdAt).toLocaleDateString() : '—'}
+                      </td>
                       <td style={{ fontSize: 13, fontWeight: t.status === 'overdue' ? 700 : 400, color: t.status === 'overdue' ? 'var(--red)' : 'var(--text-body)' }}>
                         {new Date(t.dueDate).toLocaleDateString()}
                       </td>
@@ -305,6 +334,7 @@ export default function TasksPage() {
                           <option value="in_progress">IN PROGRESS</option>
                           <option value="review">REVIEW</option>
                           <option value="completed">COMPLETED</option>
+                          <option value="blocked">BLOCKED</option>
                         </select>
                       </td>
                       <td>
@@ -326,15 +356,17 @@ export default function TasksPage() {
                             <Eye size={13} /> Preview
                           </button>
 
-                          {/* Delete Button */}
-                          <button
-                            className="btn btn-ghost btn-sm"
-                            style={{ color: 'var(--red)', padding: '4px 6px' }}
-                            onClick={() => handleDeleteTask(t._id, t.title)}
-                            title="Delete Task"
-                          >
-                            <Trash2 size={14} />
-                          </button>
+                          {/* Delete Button - Admin Only */}
+                          {isSuperAdmin && (
+                            <button
+                              className="btn btn-ghost btn-sm"
+                              style={{ color: 'var(--red)', padding: '4px 6px' }}
+                              onClick={() => handleDeleteTask(t._id, t.title)}
+                              title="Delete Task"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -420,6 +452,7 @@ export default function TasksPage() {
                       <option value="in_progress">IN PROGRESS</option>
                       <option value="review">REVIEW</option>
                       <option value="completed">COMPLETED</option>
+                      <option value="blocked">BLOCKED</option>
                     </select>
                   </div>
                 </div>
@@ -449,14 +482,16 @@ export default function TasksPage() {
             </div>
 
             <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ color: 'var(--red)', display: 'flex', alignItems: 'center', gap: 4 }}
-                onClick={() => handleDeleteTask(previewTask._id, previewTask.title)}
-              >
-                <Trash2 size={14} /> Delete Task
-              </button>
+              {isSuperAdmin ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ color: 'var(--red)', display: 'flex', alignItems: 'center', gap: 4 }}
+                  onClick={() => handleDeleteTask(previewTask._id, previewTask.title)}
+                >
+                  <Trash2 size={14} /> Delete Task
+                </button>
+              ) : <div />}
 
               <div style={{ display: 'flex', gap: 8 }}>
                 <button
@@ -470,7 +505,7 @@ export default function TasksPage() {
                   <button
                     type="button"
                     className="btn btn-primary"
-                    style={{ background: '#10B981', display: 'flex', alignItems: 'center', gap: 6 }}
+                    style={{ background: '#3452FF', display: 'flex', alignItems: 'center', gap: 6 }}
                     onClick={() => handleStatusChange(previewTask._id, 'completed')}
                   >
                     <CheckCircle2 size={14} /> Mark Completed
@@ -484,11 +519,11 @@ export default function TasksPage() {
 
       {/* Create Task Modal */}
       {showCreateModal && (
-        <div className="modal-overlay" onClick={() => setShowCreateModal(false)}>
+        <div className="modal-overlay" onClick={() => { setShowCreateModal(false); setFormData(emptyFormData); }}>
           <div className="modal modal-lg" onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Create New Task / Deliverable</h3>
-              <button className="modal-close" onClick={() => setShowCreateModal(false)}>×</button>
+              <button className="modal-close" onClick={() => { setShowCreateModal(false); setFormData(emptyFormData); }}>×</button>
             </div>
             <form onSubmit={handleCreateTask}>
               <div className="modal-body">
@@ -572,7 +607,7 @@ export default function TasksPage() {
                 </div>
               </div>
               <div className="modal-footer">
-                <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)}>Cancel</button>
+                <button type="button" className="btn btn-secondary" onClick={() => { setShowCreateModal(false); setFormData(emptyFormData); }}>Cancel</button>
                 <button type="submit" className="btn btn-primary">Create Task</button>
               </div>
             </form>

@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import {
   X, Plus, Trash2, Image as ImageIcon, Upload, DollarSign,
-  Percent, ArrowRight, Printer, Mail, Check, AlertCircle, RefreshCw
+  Percent, ArrowRight, Printer, Mail, Check, AlertCircle, RefreshCw, Landmark
 } from 'lucide-react';
-import { invoicesAPI, clientsAPI } from '../../api';
+import { invoicesAPI, clientsAPI, accountsAPI } from '../../api';
 import Swal from 'sweetalert2';
 
 const DEFAULT_HIVERIFT_LOGO = '/logo.png';
@@ -61,8 +61,25 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
 
   const [amountPaid, setAmountPaid] = useState(0);
   const [selectedClient, setSelectedClient] = useState('');
+  const [companyAccounts, setCompanyAccounts] = useState([]);
+  const [depositAccount, setDepositAccount] = useState('');
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      accountsAPI.getAccounts()
+        .then((res) => {
+          const list = Array.isArray(res.data?.data) ? res.data.data : Array.isArray(res.data) ? res.data : [];
+          setCompanyAccounts(list);
+          const defaultAcc = list.find((a) => a.isDefault) || list[0];
+          if (defaultAcc && !depositAccount) {
+            setDepositAccount(defaultAcc._id);
+          }
+        })
+        .catch((err) => console.error('Failed to load company accounts:', err));
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (invoiceToEdit) {
@@ -89,6 +106,9 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
       setShowShipping((invoiceToEdit.shipping || 0) > 0);
       setAmountPaid(invoiceToEdit.amountPaid || 0);
       setSelectedClient(invoiceToEdit.client?._id || invoiceToEdit.client || '');
+      if (invoiceToEdit.depositAccount) {
+        setDepositAccount(invoiceToEdit.depositAccount?._id || invoiceToEdit.depositAccount);
+      }
     } else {
       // New Invoice defaults
       const todayStr = new Date().toISOString().split('T')[0];
@@ -243,6 +263,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
         balanceDue,
         status: statusOverride || (invoiceToEdit?.status || 'draft'),
         client: selectedClient || undefined,
+        depositAccount: paid > 0 ? (depositAccount || undefined) : undefined,
       };
 
       let res;
@@ -254,7 +275,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
           text: `Invoice #${payload.invoiceNo} has been updated.`,
           timer: 1500,
           showConfirmButton: false,
-          iconColor: '#016139',
+          iconColor: '#3452FF',
         });
       } else {
         res = await invoicesAPI.create(payload);
@@ -264,7 +285,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
           text: `Invoice #${payload.invoiceNo} has been generated.`,
           timer: 1500,
           showConfirmButton: false,
-          iconColor: '#016139',
+          iconColor: '#3452FF',
         });
       }
 
@@ -332,7 +353,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                   onClick={() => setCurrency(c)}
                   style={{
                     border: 'none',
-                    background: currency === c ? '#016139' : 'transparent',
+                    background: currency === c ? '#3452FF' : 'transparent',
                     color: currency === c ? '#ffffff' : '#475569',
                     fontSize: 12,
                     fontWeight: 700,
@@ -364,8 +385,8 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
               style={{
                 fontSize: 13,
                 padding: '6px 16px',
-                background: '#016139',
-                borderColor: '#016139',
+                background: '#3452FF',
+                borderColor: '#3452FF',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
@@ -435,7 +456,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                       padding: '2px 8px',
                       fontSize: 11,
                       fontWeight: 600,
-                      color: '#016139',
+                      color: '#3452FF',
                       cursor: 'pointer',
                     }}
                   >
@@ -501,7 +522,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
           </div>
 
           {/* Sender, Recipient & Meta Grid (Matching Image) */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32, marginBottom: 28 }}>
+          <div className="crm-grid-split-12-10" style={{ marginBottom: 28 }}>
             
             {/* Left: Who is this from & Bill To & Ship To */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -530,7 +551,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
               </div>
 
               {/* Bill To & Ship To Side-by-side */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <div className="crm-grid-2-responsive" style={{ gap: 12 }}>
                 {/* Bill To */}
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
@@ -541,7 +562,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                       <select
                         value={selectedClient}
                         onChange={(e) => handleClientSelect(e.target.value)}
-                        style={{ fontSize: 10, padding: '1px 4px', border: '1px solid #cbd5e1', borderRadius: 4, background: '#f8fafc', color: '#016139', cursor: 'pointer', maxWidth: 110 }}
+                        style={{ fontSize: 10, padding: '1px 4px', border: '1px solid #cbd5e1', borderRadius: 4, background: '#f8fafc', color: '#3452FF', cursor: 'pointer', maxWidth: 110 }}
                       >
                         <option value="">Select Client</option>
                         {clients.map((c) => (
@@ -632,7 +653,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                     border: '1px solid #cbd5e1',
                     borderRadius: 6,
                     outline: 'none',
-                    color: '#016139',
+                    color: '#3452FF',
                     background: '#f8fafc',
                     cursor: 'pointer',
                   }}
@@ -646,29 +667,30 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
           </div>
 
           {/* Line Items Table (Dark Navy Header #0f172a matching screenshot) */}
-          <div style={{ marginBottom: 24 }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 90px 120px 100px 30px',
-                background: '#0f172a',
-                color: '#ffffff',
-                padding: '10px 14px',
-                borderRadius: '8px 8px 0 0',
-                fontSize: 12,
-                fontWeight: 700,
-                alignItems: 'center',
-              }}
-            >
-              <div>Item</div>
-              <div style={{ textAlign: 'center' }}>Quantity</div>
-              <div style={{ textAlign: 'right' }}>Rate</div>
-              <div style={{ textAlign: 'right' }}>Amount</div>
-              <div></div>
-            </div>
+          <div className="table-container" style={{ marginBottom: 24 }}>
+            <div style={{ minWidth: 560 }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 90px 120px 100px 30px',
+                  background: '#0f172a',
+                  color: '#ffffff',
+                  padding: '10px 14px',
+                  borderRadius: '8px 8px 0 0',
+                  fontSize: 12,
+                  fontWeight: 700,
+                  alignItems: 'center',
+                }}
+              >
+                <div>Item</div>
+                <div style={{ textAlign: 'center' }}>Quantity</div>
+                <div style={{ textAlign: 'right' }}>Rate</div>
+                <div style={{ textAlign: 'right' }}>Amount</div>
+                <div></div>
+              </div>
 
-            {/* Rows */}
-            <div style={{ border: '1px solid #e2e8f0', borderTop: 'none', borderRadius: '0 0 8px 8px', overflow: 'hidden' }}>
+              {/* Rows */}
+              <div style={{ border: '1px solid #e2e8f0', borderTop: 'none', borderRadius: '0 0 8px 8px', overflow: 'hidden' }}>
               {items.map((item, idx) => (
                 <div
                   key={idx}
@@ -764,7 +786,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                   background: '#f1f5f9',
                   border: 'none',
                   borderTop: '1px solid #e2e8f0',
-                  color: '#016139',
+                  color: '#3452FF',
                   fontWeight: 700,
                   fontSize: 13,
                   cursor: 'pointer',
@@ -779,11 +801,12 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
               >
                 <Plus size={14} /> Line Item
               </button>
+              </div>
             </div>
           </div>
 
           {/* Bottom Grid: Notes & Terms (Left) vs Calculations (Right) */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32 }}>
+          <div className="crm-grid-split-12-10">
             
             {/* Left: Notes & Terms */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -873,12 +896,12 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
               </div>
 
               {/* Discount / Shipping Toggles */}
-              <div style={{ display: 'flex', gap: 14, fontSize: 12, fontWeight: 600, color: '#016139' }}>
+              <div style={{ display: 'flex', gap: 14, fontSize: 12, fontWeight: 600, color: '#3452FF' }}>
                 {!showDiscount ? (
                   <button
                     type="button"
                     onClick={() => setShowDiscount(true)}
-                    style={{ background: 'none', border: 'none', color: '#016139', cursor: 'pointer', padding: 0, fontWeight: 700 }}
+                    style={{ background: 'none', border: 'none', color: '#3452FF', cursor: 'pointer', padding: 0, fontWeight: 700 }}
                   >
                     + Discount
                   </button>
@@ -915,7 +938,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                   <button
                     type="button"
                     onClick={() => setShowShipping(true)}
-                    style={{ background: 'none', border: 'none', color: '#016139', cursor: 'pointer', padding: 0, fontWeight: 700 }}
+                    style={{ background: 'none', border: 'none', color: '#3452FF', cursor: 'pointer', padding: 0, fontWeight: 700 }}
                   >
                     + Shipping
                   </button>
@@ -977,6 +1000,37 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                 </div>
               </div>
 
+              {/* Deposit Into Account */}
+              {Number(amountPaid) > 0 && companyAccounts.length > 0 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, gap: 10, background: '#F5F7FF', padding: '6px 10px', borderRadius: 8, border: '1px solid #C7D2FE' }}>
+                  <span style={{ color: '#1D35C7', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <Landmark size={13} />
+                    Deposit To:
+                  </span>
+                  <select
+                    value={depositAccount}
+                    onChange={(e) => setDepositAccount(e.target.value)}
+                    style={{
+                      padding: '4px 8px',
+                      fontSize: 11,
+                      border: '1px solid #93C5FD',
+                      borderRadius: 6,
+                      background: '#ffffff',
+                      color: '#1D35C7',
+                      fontWeight: 700,
+                      maxWidth: 160,
+                      outline: 'none',
+                    }}
+                  >
+                    {companyAccounts.map((acc) => (
+                      <option key={acc._id} value={acc._id}>
+                        {acc.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               {/* Balance Due (Large Bold Highlight) */}
               <div
                 style={{
@@ -985,7 +1039,7 @@ export default function InvoiceEditorModal({ isOpen, onClose, invoiceToEdit, onS
                   alignItems: 'center',
                   fontSize: 18,
                   fontWeight: 900,
-                  color: balanceDue > 0 ? '#016139' : '#166534',
+                  color: balanceDue > 0 ? '#3452FF' : '#1D35C7',
                   borderTop: '2px solid #0f172a',
                   paddingTop: 10,
                   marginTop: 6,

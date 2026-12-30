@@ -1,26 +1,53 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { projectsAPI, clientsAPI, usersAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
-import { Plus, Search, FolderKanban, Calendar, User, Users, Eye, CheckSquare, Trash2, UploadCloud, Paperclip, FileText, X, Download } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Plus, Search, FolderKanban, Calendar, User, Users, Eye, CheckSquare, Trash2, UploadCloud, Paperclip, FileText, X, Download, Phone, Mail, MessageSquare, Building } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
 
-const PROJECT_STATUSES = ['all', 'assigned', 'started', 'in_progress', 'review', 'client_review', 'completed', 'on_hold', 'cancelled'];
+const PROJECT_STATUSES = ['all', 'active', 'assigned', 'started', 'in_progress', 'review', 'client_review', 'completed', 'on_hold', 'cancelled'];
 const DEPARTMENTS = ['digital_marketing', 'development', 'design', 'other'];
 
 export default function ProjectsPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlStatusParam = searchParams.get('status') || '';
+  const urlResetParam = searchParams.get('reset') || '';
+  const hasUrlFilter = Boolean((urlStatusParam && PROJECT_STATUSES.includes(urlStatusParam)) || urlResetParam);
+
   const { user } = useAuth();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [statusTab, setStatusTab] = useState(() => sessionStorage.getItem('projects_statusTab') || 'all');
-  const [search, setSearch] = useState(() => sessionStorage.getItem('projects_search') || '');
-  const [deptFilter, setDeptFilter] = useState(() => sessionStorage.getItem('projects_deptFilter') || '');
+  const [statusTab, setStatusTab] = useState(() => {
+    if (urlStatusParam && PROJECT_STATUSES.includes(urlStatusParam)) return urlStatusParam;
+    if (urlResetParam) return 'all';
+    return sessionStorage.getItem('projects_statusTab') || 'all';
+  });
+  const [search, setSearch] = useState(() => (hasUrlFilter ? '' : (sessionStorage.getItem('projects_search') || '')));
+  const [deptFilter, setDeptFilter] = useState(() => (hasUrlFilter ? '' : (sessionStorage.getItem('projects_deptFilter') || '')));
   const [projectPage, setProjectPage] = useState(() => {
+    if (hasUrlFilter) return 1;
     const saved = sessionStorage.getItem('projects_page');
     return saved ? parseInt(saved, 10) : 1;
   });
+
+  const lastUrlKeyRef = useRef(searchParams.toString());
+
+  useEffect(() => {
+    const currentKey = searchParams.toString();
+    if (currentKey === lastUrlKeyRef.current) return;
+    lastUrlKeyRef.current = currentKey;
+    if (!hasUrlFilter) return;
+    if (urlStatusParam && PROJECT_STATUSES.includes(urlStatusParam)) {
+      setStatusTab(urlStatusParam);
+    } else if (urlResetParam) {
+      setStatusTab('all');
+    }
+    setSearch('');
+    setDeptFilter('');
+    setProjectPage(1);
+  }, [searchParams, hasUrlFilter, urlStatusParam, urlResetParam]);
   const [showModal, setShowModal] = useState(false);
   const [clients, setClients] = useState([]);
   const [techUsers, setTechUsers] = useState([]);
@@ -46,11 +73,15 @@ export default function ProjectsPage() {
     setLoading(true);
     try {
       const params = {};
-      if (statusTab !== 'all') params.status = statusTab;
+      if (statusTab !== 'all' && statusTab !== 'active') params.status = statusTab;
       if (search) params.search = search;
       if (deptFilter) params.department = deptFilter;
       const { data } = await projectsAPI.getAll(params);
       let list = data.data.projects || [];
+
+      if (statusTab === 'active') {
+        list = list.filter(p => ['assigned', 'started', 'in_progress', 'review', 'client_review'].includes(p.status));
+      }
 
       const role = String(user?.role || '').toLowerCase().trim();
       const isDevHead = Boolean(user?.isDepartmentHead) && (user?.department === 'development' || role === 'development');
@@ -58,11 +89,13 @@ export default function ProjectsPage() {
 
       if (!isAdmin && user) {
         const uId = (user._id || user.id || '').toString();
+        const uDept = String(user.department || user.role || '').toLowerCase();
         list = list.filter(p => {
           const assignedById = (p.assignedBy?._id || p.assignedBy || '').toString();
           const assignedToId = (p.assignedTo?._id || p.assignedTo || '').toString();
           const isTeamMember = p.assignedTeam?.some(m => (m.user?._id || m.user || '').toString() === uId);
-          return (assignedById && assignedById === uId) || (assignedToId && assignedToId === uId) || isTeamMember;
+          const isSameDept = p.department && p.department.toLowerCase() === uDept;
+          return (assignedById && assignedById === uId) || (assignedToId && assignedToId === uId) || isTeamMember || isSameDept;
         });
       }
 
@@ -87,7 +120,7 @@ export default function ProjectsPage() {
         ['development', 'digital_marketing'].includes(u.department)
       );
       setTechUsers(filteredTechUsers.length > 0 ? filteredTechUsers : allUsers);
-    } catch {}
+    } catch { }
   };
 
   const handleFileUpload = (e) => {
@@ -166,64 +199,184 @@ export default function ProjectsPage() {
   };
 
   const filteredProjects = projects.filter(p => {
-    const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.projectId.toLowerCase().includes(search.toLowerCase()) ||
-      (p.client?.name && p.client.name.toLowerCase().includes(search.toLowerCase()));
+    const s = search.toLowerCase();
+    const matchesSearch = !search ||
+      p.name.toLowerCase().includes(s) ||
+      p.projectId.toLowerCase().includes(s) ||
+      (p.client?.name && p.client.name.toLowerCase().includes(s)) ||
+      (p.client?.company && p.client.company.toLowerCase().includes(s)) ||
+      (p.client?.phone && p.client.phone.includes(s));
     const matchesDept = !deptFilter || p.department === deptFilter;
     const matchesStatus = statusTab === 'all' || p.status === statusTab;
     return matchesSearch && matchesDept && matchesStatus;
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <h1 className="page-title">Technical Projects</h1>
-          <p className="page-subtitle">Assign, track deliverables, and manage Development & Marketing projects</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              Technical Projects
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              <FolderKanban size={12} /> DELIVERY PIPELINE
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
+            Assign, track deliverables, and manage Development & Marketing projects
+          </p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
+
+        <button
+          className="btn"
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 16px',
+            fontWeight: 700,
+            fontSize: 13,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
+          onClick={() => setShowModal(true)}
+        >
           <Plus size={16} /> Assign New Project
         </button>
       </div>
 
-      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
-        <div className="status-tabs">
-          {PROJECT_STATUSES.map(s => (
-            <button
-              key={s}
-              className={`status-tab ${statusTab === s ? 'active' : ''}`}
-              onClick={() => setStatusTab(s)}
-            >
-              {s.replace('_', ' ').toUpperCase()}
-            </button>
-          ))}
+      {/* Status Tabs & Filters Card */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: '#FFFFFF',
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          overflow: 'hidden',
+        }}
+      >
+        <div style={{ padding: '10px 14px', borderBottom: '1px solid #E2E8F0', overflowX: 'auto' }}>
+          <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+            {PROJECT_STATUSES.map((s) => {
+              const isActive = statusTab === s;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setStatusTab(s);
+                    setProjectPage(1);
+                    if (urlStatusParam || urlResetParam) {
+                      const next = new URLSearchParams(searchParams);
+                      next.delete('status');
+                      next.delete('reset');
+                      lastUrlKeyRef.current = next.toString();
+                      setSearchParams(next, { replace: true });
+                    }
+                  }}
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                    border: isActive ? '1px solid #3452FF' : '1px solid transparent',
+                    background: isActive ? '#3452FF' : '#F8FAFC',
+                    color: isActive ? '#FFFFFF' : '#475569',
+                    fontSize: 11.5,
+                    fontWeight: isActive ? 700 : 600,
+                    whiteSpace: 'nowrap',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {s.replace('_', ' ').toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      <div className="filters-bar" style={{ flexShrink: 0, borderRadius: '12px 12px 0 0', border: '1px solid var(--border)' }}>
-        <div className="search-box">
-          <Search />
-          <input
-            className="search-input"
-            placeholder="Search by project name, ID, client..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
-        </div>
-        <select
-          className="form-select"
-          style={{ maxWidth: 200 }}
-          value={deptFilter}
-          onChange={e => setDeptFilter(e.target.value)}
+        <div
+          style={{
+            padding: '10px 16px',
+            background: '#F8FAFC',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
         >
-          <option value="">All Departments</option>
-          {DEPARTMENTS.map(d => (
-            <option key={d} value={d}>{d.replace('_', ' ').toUpperCase()}</option>
-          ))}
-        </select>
+          <div className="search-box" style={{ flex: '1 1 260px', maxWidth: 420, background: '#FFFFFF' }}>
+            <Search size={15} />
+            <input
+              className="search-input"
+              placeholder="Search by project name, ID, client..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <select
+            className="form-select"
+            style={{ maxWidth: 220, background: '#FFFFFF' }}
+            value={deptFilter}
+            onChange={(e) => setDeptFilter(e.target.value)}
+          >
+            <option value="">All Departments</option>
+            {DEPARTMENTS.map((d) => (
+              <option key={d} value={d}>{d.replace('_', ' ').toUpperCase()}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      <div className="table-wrapper" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '0 0 12px 12px', border: '1px solid var(--border)', borderTop: 'none' }}>
+      <div
+        className="table-wrapper"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          background: '#FFFFFF',
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        }}
+      >
         {loading ? (
           <div style={{ padding: 40, textAlign: 'center' }}><div className="loading-spinner" style={{ margin: '0 auto' }} /></div>
         ) : filteredProjects.length === 0 ? (
@@ -240,7 +393,7 @@ export default function ProjectsPage() {
                   <tr>
                     <th>Project ID</th>
                     <th>Project Name</th>
-                    <th>Client</th>
+                    <th>Client & Contact</th>
                     <th>Department</th>
                     <th>Assigned Tech</th>
                     <th>Progress</th>
@@ -253,60 +406,96 @@ export default function ProjectsPage() {
                   {filteredProjects
                     .slice((projectPage - 1) * 10, projectPage * 10)
                     .map(p => (
-                    <tr key={p._id} onClick={() => navigate(`/projects/${p._id}`)}>
-                      <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{p.projectId}</td>
-                      <td style={{ fontWeight: 600, color: 'var(--text-heading)' }}>{p.name}</td>
-                      <td>{p.client?.name || 'N/A'}</td>
-                      <td>
-                        <span className="badge" style={{ background: 'var(--bg-secondary)', color: 'var(--text-body)' }}>
-                          {p.department?.replace('_', ' ').toUpperCase()}
-                        </span>
-                      </td>
-                      <td>
-                        {p.assignedTeam && p.assignedTeam.length > 0 ? (
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                            {p.assignedTeam.map((m, i) => {
-                              const devName = m.user?.name || 'Developer';
-                              return (
-                                <span
-                                  key={i}
-                                  className="badge"
-                                  style={{ background: '#ECFDF5', color: '#016139', border: '1px solid #A7F3D0', fontSize: 11, fontWeight: 700 }}
-                                  title={m.roleTask ? `${devName}: ${m.roleTask}` : devName}
+                      <tr key={p._id} onClick={() => navigate(`/projects/${p._id}`)}>
+                        <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{p.projectId}</td>
+                        <td style={{ fontWeight: 600, color: 'var(--text-heading)' }}>{p.name}</td>
+                        <td>
+                          <div>
+                            <div style={{ fontWeight: 700, color: 'var(--text-heading)' }}>
+                              {p.client?.name || <span style={{ color: 'var(--text-muted)' }}>No Client</span>}
+                            </div>
+                            {p.client?.company && (
+                              <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 1 }}>
+                                {p.client.company}
+                              </div>
+                            )}
+                            {p.client?.phone && (
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
+                                <a
+                                  href={`tel:${p.client.phone}`}
+                                  onClick={e => e.stopPropagation()}
+                                  style={{
+                                    fontSize: 11,
+                                    fontWeight: 700,
+                                    color: '#3452FF',
+                                    textDecoration: 'none',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: 3,
+                                    background: '#EEF2FF',
+                                    padding: '2px 6px',
+                                    borderRadius: 4,
+                                    border: '1px solid #C7D2FE',
+                                  }}
+                                  title="Click to call client"
                                 >
-                                  {devName}
-                                </span>
-                              );
-                            })}
+                                  <Phone size={10} color="#3452FF" />
+                                  {p.client.phone}
+                                </a>
+                              </div>
+                            )}
                           </div>
-                        ) : (
-                          p.assignedTo?.name || <span style={{ color: 'var(--text-muted)' }}>Unassigned</span>
-                        )}
-                      </td>
-                      <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <div className="progress-bar-wrap" style={{ width: 80 }}>
-                            <div className="progress-bar-fill" style={{ width: `${p.progress}%` }} />
+                        </td>
+                        <td>
+                          <span className="badge" style={{ background: 'var(--bg-secondary)', color: 'var(--text-body)' }}>
+                            {p.department?.replace('_', ' ').toUpperCase()}
+                          </span>
+                        </td>
+                        <td>
+                          {p.assignedTeam && p.assignedTeam.length > 0 ? (
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                              {p.assignedTeam.map((m, i) => {
+                                const devName = m.user?.name || 'Developer';
+                                return (
+                                  <span
+                                    key={i}
+                                    className="badge"
+                                    style={{ background: '#EEF2FF', color: '#3452FF', border: '1px solid #C7D2FE', fontSize: 11, fontWeight: 700 }}
+                                    title={m.roleTask ? `${devName}: ${m.roleTask}` : devName}
+                                  >
+                                    {devName}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            p.assignedTo?.name || <span style={{ color: 'var(--text-muted)' }}>Unassigned</span>
+                          )}
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <div className="progress-bar-wrap" style={{ width: 80 }}>
+                              <div className="progress-bar-fill" style={{ width: `${p.progress}%` }} />
+                            </div>
+                            <span style={{ fontSize: 11, fontWeight: 700 }}>{p.progress}%</span>
                           </div>
-                          <span style={{ fontSize: 11, fontWeight: 700 }}>{p.progress}%</span>
-                        </div>
-                      </td>
-                      <td style={{ fontSize: 13 }}>{new Date(p.deadline).toLocaleDateString()}</td>
-                      <td>
-                        <span className={`badge badge-${p.status}`}>
-                          {p.status.replace('_', ' ').toUpperCase()}
-                        </span>
-                      </td>
-                      <td>
-                        <button className="btn btn-ghost btn-sm" onClick={(e) => { e.stopPropagation(); navigate(`/projects/${p._id}`); }}>
-                          <Eye size={15} />
-                        </button>
-                        <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }} onClick={(e) => handleDelete(p._id, p.name, e)}>
-                          <Trash2 size={15} />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td style={{ fontSize: 13 }}>{new Date(p.deadline).toLocaleDateString()}</td>
+                        <td>
+                          <span className={`badge badge-${p.status}`}>
+                            {p.status.replace('_', ' ').toUpperCase()}
+                          </span>
+                        </td>
+                        <td>
+                          <button className="btn btn-ghost btn-sm" onClick={(e) => { e.stopPropagation(); navigate(`/projects/${p._id}`); }}>
+                            <Eye size={15} />
+                          </button>
+                          <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }} onClick={(e) => handleDelete(p._id, p.name, e)}>
+                            <Trash2 size={15} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
                 </tbody>
               </table>
             </div>
@@ -414,9 +603,9 @@ export default function ProjectsPage() {
                               gap: '6px',
                               padding: '5px 12px',
                               borderRadius: '20px',
-                              background: isSelected ? '#ECFDF5' : '#FFFFFF',
-                              border: `1.5px solid ${isSelected ? '#059669' : '#CBD5E1'}`,
-                              color: isSelected ? '#016139' : '#334155',
+                              background: isSelected ? '#EEF2FF' : '#FFFFFF',
+                              border: `1.5px solid ${isSelected ? '#3452FF' : '#CBD5E1'}`,
+                              color: isSelected ? '#3452FF' : '#334155',
                               fontWeight: isSelected ? 700 : 500,
                               fontSize: '12.5px',
                               cursor: 'pointer',
@@ -445,7 +634,7 @@ export default function ProjectsPage() {
                                   });
                                 }
                               }}
-                              style={{ accentColor: '#016139', cursor: 'pointer' }}
+                              style={{ accentColor: '#3452FF', cursor: 'pointer' }}
                             />
                             <span>{u.name} ({u.role === 'development' ? 'Developer' : u.role === 'digital_marketing' ? 'Digital Marketer' : u.role})</span>
                           </label>
@@ -485,8 +674,8 @@ export default function ProjectsPage() {
                               borderRadius: '8px'
                             }}
                           >
-                            <div style={{ minWidth: 140, fontWeight: 700, fontSize: 12.5, color: '#016139', display: 'flex', alignItems: 'center', gap: 6 }}>
-                              <User size={14} color="#016139" />
+                            <div style={{ minWidth: 140, fontWeight: 700, fontSize: 12.5, color: '#3452FF', display: 'flex', alignItems: 'center', gap: 6 }}>
+                              <User size={14} color="#3452FF" />
                               <span>{u.name}</span>
                             </div>
                             <input

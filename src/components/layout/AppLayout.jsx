@@ -3,23 +3,34 @@ import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import ReminderAlarmModal from '../common/ReminderAlarmModal';
+import NewLeadAlertBanner from '../common/NewLeadAlertBanner';
 
 export default function AppLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopCollapsed, setDesktopCollapsed] = useState(false);
+
+  const handleMenuToggle = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 1024) {
+      setMobileOpen(prev => !prev);
+    } else {
+      setDesktopCollapsed(prev => !prev);
+    }
+  };
 
   return (
-    <div className="crm-layout">
+    <div className={`crm-layout ${desktopCollapsed ? 'sidebar-collapsed' : ''}`}>
+      <NewLeadAlertBanner />
       <ReminderAlarmModal />
-      {/* Mobile/Tablet Backdrop */}
-      {sidebarOpen && (
+      {/* Mobile/Tablet Backdrop (only active on mobile screens) */}
+      {mobileOpen && (
         <div
           className="sidebar-backdrop"
-          onClick={() => setSidebarOpen(false)}
+          onClick={() => setMobileOpen(false)}
         />
       )}
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="crm-main">
-        <Header onMenuToggle={() => setSidebarOpen(prev => !prev)} />
+        <Header onMenuToggle={handleMenuToggle} isSidebarCollapsed={desktopCollapsed} />
         <main className="crm-content">
           <Outlet />
         </main>

@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import {
   FileText, Plus, Search, Printer, Mail, Edit2, Trash2,
-  DollarSign, CheckCircle2, Clock, Eye, Send, X, Building
+  DollarSign, CheckCircle2, Clock, Eye, Send, X, Building,
+  Landmark, CreditCard
 } from 'lucide-react';
-import { invoicesAPI, clientsAPI } from '../../api';
+import { invoicesAPI, clientsAPI, accountsAPI } from '../../api';
 import InvoiceEditorModal from './InvoiceEditorModal';
 import InvoicePrintView from './InvoicePrintView';
 import Swal from 'sweetalert2';
@@ -22,6 +23,7 @@ export default function InvoicesPage() {
   const [invoices, setInvoices] = useState([]);
   const [stats, setStats] = useState(null);
   const [clients, setClients] = useState([]);
+  const [companyAccounts, setCompanyAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState(() => sessionStorage.getItem('invoices_search') || '');
   const [statusFilter, setStatusFilter] = useState(() => sessionStorage.getItem('invoices_statusFilter') || 'all');
@@ -45,6 +47,16 @@ export default function InvoicesPage() {
   const [emailCustomMessage, setEmailCustomMessage] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
 
+  // Payment Recording Modal (Connected to Accounts)
+  const [paymentModalInvoice, setPaymentModalInvoice] = useState(null);
+  const [paymentAmount, setPaymentAmount] = useState('');
+  const [paymentAccount, setPaymentAccount] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('bank_transfer');
+  const [paymentRef, setPaymentRef] = useState('');
+  const [paymentNotes, setPaymentNotes] = useState('');
+  const [paymentDate, setPaymentDate] = useState(new Date().toISOString().split('T')[0]);
+  const [recordingPayment, setRecordingPayment] = useState(false);
+
   useEffect(() => {
     fetchData();
   }, [statusFilter, search]);
@@ -52,14 +64,17 @@ export default function InvoicesPage() {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [invRes, statsRes, clientRes] = await Promise.all([
+      const [invRes, statsRes, clientRes, accRes] = await Promise.all([
         invoicesAPI.getAll({ search, status: statusFilter, limit: 100 }),
         invoicesAPI.getStats(),
         clientsAPI.getAll({ limit: 10000 }),
+        accountsAPI.getAccounts(),
       ]);
       setInvoices(invRes.data?.data?.invoices || []);
       setStats(statsRes.data?.data || null);
       setClients(clientRes.data?.data?.clients || []);
+      const accList = Array.isArray(accRes.data?.data) ? accRes.data.data : Array.isArray(accRes.data) ? accRes.data : [];
+      setCompanyAccounts(accList);
     } catch (err) {
       console.error('Failed to fetch invoices', err);
     } finally {
@@ -97,7 +112,7 @@ export default function InvoicesPage() {
           text: `Invoice #${inv.invoiceNo} has been deleted.`,
           timer: 1500,
           showConfirmButton: false,
-          iconColor: '#016139',
+          iconColor: '#3452FF',
         });
         fetchData();
       } catch (err) {
@@ -136,7 +151,7 @@ export default function InvoicesPage() {
         text: `Invoice #${emailModalInvoice.invoiceNo} has been emailed to ${emailTo}.`,
         timer: 1800,
         showConfirmButton: false,
-        iconColor: '#016139',
+        iconColor: '#3452FF',
       });
       setEmailModalInvoice(null);
       fetchData();
@@ -144,6 +159,58 @@ export default function InvoicesPage() {
       Swal.fire('Failed', err.response?.data?.message || 'Could not send invoice email', 'error');
     } finally {
       setSendingEmail(false);
+    }
+  };
+
+  const handleOpenPaymentModal = (inv) => {
+    setPaymentModalInvoice(inv);
+    setPaymentAmount(inv.balanceDue || 0);
+    const defaultAcc = companyAccounts.find((a) => a.isDefault) || companyAccounts[0];
+    setPaymentAccount(inv.depositAccount?._id || inv.depositAccount || defaultAcc?._id || '');
+    setPaymentMethod('bank_transfer');
+    setPaymentRef(inv.invoiceNo ? `PAY-${inv.invoiceNo}` : '');
+    setPaymentNotes(`Payment for Invoice #${inv.invoiceNo}`);
+    setPaymentDate(new Date().toISOString().split('T')[0]);
+  };
+
+  const handleRecordPaymentSubmit = async (e) => {
+    e.preventDefault();
+    const amt = Number(paymentAmount);
+    if (!amt || amt <= 0) {
+      Swal.fire('Invalid Amount', 'Please enter a valid payment amount greater than zero', 'warning');
+      return;
+    }
+    if (!paymentAccount) {
+      Swal.fire('Account Required', 'Please select a company financial account to deposit this payment into', 'warning');
+      return;
+    }
+
+    setRecordingPayment(true);
+    try {
+      const res = await invoicesAPI.recordPayment(paymentModalInvoice._id, {
+        amount: amt,
+        accountId: paymentAccount,
+        paymentMethod,
+        referenceNo: paymentRef.trim(),
+        notes: paymentNotes.trim(),
+        date: paymentDate,
+      });
+
+      const accName = res.data?.data?.account?.name || 'Company Account';
+      Swal.fire({
+        icon: 'success',
+        title: 'Payment Deposited!',
+        html: `Payment of <b>₹${amt.toLocaleString()}</b> successfully recorded and deposited into <b>${accName}</b>!`,
+        timer: 2000,
+        showConfirmButton: false,
+        iconColor: '#3452FF',
+      });
+      setPaymentModalInvoice(null);
+      fetchData();
+    } catch (err) {
+      Swal.fire('Error', err.response?.data?.message || 'Failed to record payment', 'error');
+    } finally {
+      setRecordingPayment(false);
     }
   };
 
@@ -163,26 +230,84 @@ export default function InvoicesPage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      {/* Page Header */}
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <h1 className="page-title">Invoices Management</h1>
-          <p className="page-subtitle">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              Invoices Management
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              <FileText size={12} /> LIVE BILLING MODULE
+            </span>
+          </div>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
             Generate, track, print, and email official client invoices with live balance tracking.
           </p>
         </div>
 
-        <button className="btn btn-primary" onClick={handleCreateNew}>
+        <button
+          className="btn"
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 16px',
+            fontWeight: 700,
+            fontSize: 13,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
+          onClick={handleCreateNew}
+        >
           <Plus size={16} /> Create Invoice
         </button>
       </div>
 
-      {/* Top KPI Metric Cards (Grid 4 matching HiveRift CRM system) */}
-      <div className="grid-4" style={{ flexShrink: 0, marginBottom: 16 }}>
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#EAF3FF', color: '#2563EB' }}>
-            <FileText size={22} />
+      {/* Top KPI Metric Cards */}
+      <div className="grid-4" style={{ flexShrink: 0, gap: 14 }}>
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #2563EB',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#EFF6FF', color: '#2563EB' }}>
+            <FileText size={20} />
           </div>
           <div>
             <div className="kpi-value">{stats?.totalInvoices || 0}</div>
@@ -193,9 +318,16 @@ export default function InvoicesPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#EDE9FF', color: '#8B5CF6' }}>
-            <DollarSign size={22} />
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #7C3AED',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#F5F3FF', color: '#7C3AED' }}>
+            <DollarSign size={20} />
           </div>
           <div>
             <div className="kpi-value" style={{ color: '#4F46E5' }}>
@@ -206,12 +338,19 @@ export default function InvoicesPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
-            <CheckCircle2 size={22} />
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #3452FF',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#EEF2FF', color: '#3452FF' }}>
+            <CheckCircle2 size={20} />
           </div>
           <div>
-            <div className="kpi-value" style={{ color: '#016139' }}>
+            <div className="kpi-value" style={{ color: '#2440EB' }}>
               ₹{(stats?.totalPaid || 0).toLocaleString()}
             </div>
             <div className="kpi-label">Total Collected</div>
@@ -219,12 +358,19 @@ export default function InvoicesPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon" style={{ background: '#FFF7DD', color: '#F59E0B' }}>
-            <Clock size={22} />
+        <div
+          className="kpi-card"
+          style={{
+            borderTop: '3px solid #D97706',
+            borderRadius: 12,
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+          }}
+        >
+          <div className="kpi-icon" style={{ background: '#FFFBEB', color: '#D97706' }}>
+            <Clock size={20} />
           </div>
           <div>
-            <div className="kpi-value" style={{ color: (stats?.totalBalanceDue || 0) > 0 ? '#D97706' : '#016139' }}>
+            <div className="kpi-value" style={{ color: (stats?.totalBalanceDue || 0) > 0 ? '#D97706' : '#2440EB' }}>
               ₹{(stats?.totalBalanceDue || 0).toLocaleString()}
             </div>
             <div className="kpi-label">Balance Due</div>
@@ -235,35 +381,84 @@ export default function InvoicesPage() {
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
-      <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
-        <div className="status-tabs">
-          {INVOICE_STATUS_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`status-tab ${statusFilter === tab.id ? 'active' : ''}`}
-              onClick={() => setStatusFilter(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      {/* Unified Table Card: Segmented Tabs + Search Bar + Register */}
+      <div
+        className="card"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          padding: 0,
+          overflow: 'hidden',
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        }}
+      >
+        {/* Filter & Search Header Bar */}
+        <div
+          style={{
+            flexShrink: 0,
+            padding: '12px 16px',
+            background: '#F8FAFC',
+            borderBottom: '1px solid #E2E8F0',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              gap: 6,
+              padding: 4,
+              background: '#FFFFFF',
+              borderRadius: 10,
+              border: '1px solid #E2E8F0',
+              overflowX: 'auto',
+            }}
+          >
+            {INVOICE_STATUS_TABS.map((tab) => {
+              const isActive = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                    border: 'none',
+                    background: isActive ? '#3452FF' : 'transparent',
+                    color: isActive ? '#FFFFFF' : '#475569',
+                    fontSize: 12,
+                    fontWeight: isActive ? 700 : 600,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
 
-        <div className="search-box">
-          <Search />
-          <input
-            className="search-input"
-            type="text"
-            placeholder="Search by invoice #, bill to, or item..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+          <div className="search-box" style={{ maxWidth: 340, flex: '1 1 220px', background: '#FFFFFF' }}>
+            <Search size={15} />
+            <input
+              className="search-input"
+              type="text"
+              placeholder="Search by invoice #, bill to, or item..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
         </div>
-      </div>
-
-      {/* Invoices Register Table */}
-      <div className="card" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden' }}>
         {loading ? (
           <div style={{ textAlign: 'center', padding: '48px 20px', color: 'var(--text-muted)' }}>
             <div className="loading-spinner" style={{ margin: '0 auto 12px' }} />
@@ -333,15 +528,39 @@ export default function InvoicesPage() {
                         <td style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-heading)' }}>
                           {curr}{Number(inv.total || 0).toLocaleString()}
                         </td>
-                        <td style={{ fontWeight: 600, fontSize: 13, color: '#166534' }}>
+                        <td style={{ fontWeight: 600, fontSize: 13, color: '#1D35C7' }}>
                           {curr}{Number(inv.amountPaid || 0).toLocaleString()}
                         </td>
-                        <td style={{ fontWeight: 800, fontSize: 13, color: (inv.balanceDue || 0) > 0 ? '#D97706' : '#016139' }}>
+                        <td style={{ fontWeight: 800, fontSize: 13, color: (inv.balanceDue || 0) > 0 ? '#D97706' : '#3452FF' }}>
                           {curr}{Number(inv.balanceDue || 0).toLocaleString()}
                         </td>
                         <td>{getStatusBadge(inv.status)}</td>
                         <td style={{ textAlign: 'right' }}>
                           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                            {(inv.balanceDue || 0) > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => handleOpenPaymentModal(inv)}
+                                className="btn btn-sm"
+                                style={{
+                                  padding: '4px 10px',
+                                  background: '#3452FF',
+                                  color: '#ffffff',
+                                  border: 'none',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: 4,
+                                  fontSize: 11,
+                                  fontWeight: 700,
+                                  borderRadius: 6,
+                                  cursor: 'pointer',
+                                }}
+                                title="Receive Payment & Deposit into Account"
+                              >
+                                <DollarSign size={13} />
+                                Deposit
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => setPrintInvoice(inv)}
@@ -514,6 +733,185 @@ export default function InvoicesPage() {
                       <Send size={14} /> Send Invoice Email
                     </>
                   )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Receive Payment & Deposit into Account Modal */}
+      {paymentModalInvoice && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1050,
+            backdropFilter: 'blur(3px)',
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              background: '#FFFFFF',
+              borderRadius: 16,
+              width: '100%',
+              maxWidth: 480,
+              padding: 24,
+              boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)',
+              border: '1px solid #E2E8F0',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 34, height: 34, borderRadius: 10, background: '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1D35C7' }}>
+                  <Landmark size={18} />
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0F172A' }}>
+                    Receive & Deposit Payment
+                  </h3>
+                  <div style={{ fontSize: 12, color: '#64748B' }}>
+                    Invoice #{paymentModalInvoice.invoiceNo} — {paymentModalInvoice.billTo?.split('\n')[0]}
+                  </div>
+                </div>
+              </div>
+              <button
+                onClick={() => setPaymentModalInvoice(null)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94A3B8' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Balance Due Notice */}
+            <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 10, padding: '10px 14px', marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <span style={{ fontSize: 11, color: '#64748B', display: 'block', fontWeight: 600 }}>Invoice Total</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#0F172A' }}>
+                  {paymentModalInvoice.currency || '₹'}{Number(paymentModalInvoice.total || 0).toLocaleString()}
+                </span>
+              </div>
+              <div>
+                <span style={{ fontSize: 11, color: '#1D35C7', display: 'block', fontWeight: 600 }}>Already Paid</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#1D35C7' }}>
+                  {paymentModalInvoice.currency || '₹'}{Number(paymentModalInvoice.amountPaid || 0).toLocaleString()}
+                </span>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <span style={{ fontSize: 11, color: '#DC2626', display: 'block', fontWeight: 600 }}>Balance Due</span>
+                <span style={{ fontSize: 14, fontWeight: 800, color: '#DC2626' }}>
+                  {paymentModalInvoice.currency || '₹'}{Number(paymentModalInvoice.balanceDue || 0).toLocaleString()}
+                </span>
+              </div>
+            </div>
+
+            <form onSubmit={handleRecordPaymentSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="form-group">
+                <label className="form-label" style={{ fontWeight: 700, fontSize: 12 }}>
+                  Payment Amount to Deposit ({paymentModalInvoice.currency || '₹'}) <span style={{ color: '#EF4444' }}>*</span>
+                </label>
+                <input
+                  type="number"
+                  step="any"
+                  min="1"
+                  max={paymentModalInvoice.balanceDue || undefined}
+                  required
+                  className="form-input"
+                  style={{ fontWeight: 700, fontSize: 14 }}
+                  value={paymentAmount}
+                  onChange={(e) => setPaymentAmount(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" style={{ fontWeight: 700, fontSize: 12 }}>
+                  Deposit Into Account <span style={{ color: '#EF4444' }}>*</span>
+                </label>
+                <select
+                  required
+                  className="form-select"
+                  value={paymentAccount}
+                  onChange={(e) => setPaymentAccount(e.target.value)}
+                  style={{ fontWeight: 600 }}
+                >
+                  <option value="">Select Company Account...</option>
+                  {companyAccounts.map((acc) => (
+                    <option key={acc._id} value={acc._id}>
+                      {acc.name} — Current Balance: ₹{Number(acc.currentBalance || 0).toLocaleString()}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="crm-grid-2-responsive" style={{ gap: 10 }}>
+                <div className="form-group">
+                  <label className="form-label" style={{ fontWeight: 700, fontSize: 12 }}>Payment Method</label>
+                  <select
+                    className="form-select"
+                    value={paymentMethod}
+                    onChange={(e) => setPaymentMethod(e.target.value)}
+                  >
+                    <option value="bank_transfer">Bank Transfer (NEFT/RTGS/IMPS)</option>
+                    <option value="upi">UPI / GPay / PhonePe</option>
+                    <option value="cheque">Cheque</option>
+                    <option value="cash">Cash</option>
+                    <option value="other">Other Gateway</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" style={{ fontWeight: 700, fontSize: 12 }}>Payment Date</label>
+                  <input
+                    type="date"
+                    className="form-input"
+                    value={paymentDate}
+                    onChange={(e) => setPaymentDate(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" style={{ fontWeight: 700, fontSize: 12 }}>UTR / Txn Reference (Optional)</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="e.g. UTR1234567890 or Cheque #..."
+                  value={paymentRef}
+                  onChange={(e) => setPaymentRef(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" style={{ fontWeight: 700, fontSize: 12 }}>Notes (Optional)</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="e.g. Part payment received via client bank account..."
+                  value={paymentNotes}
+                  onChange={(e) => setPaymentNotes(e.target.value)}
+                />
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 12, borderTop: '1px solid #E2E8F0', paddingTop: 14 }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setPaymentModalInvoice(null)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={recordingPayment}
+                  className="btn btn-primary"
+                  style={{ background: '#3452FF', borderColor: '#3452FF', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
+                >
+                  {recordingPayment ? 'Depositing...' : 'Confirm Deposit into Account'}
                 </button>
               </div>
             </form>

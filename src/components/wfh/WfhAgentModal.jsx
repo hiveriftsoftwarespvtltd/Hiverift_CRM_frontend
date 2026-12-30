@@ -305,7 +305,7 @@ pause
       }}>
         {/* Top Header Banner */}
         <div style={{
-          background: 'linear-gradient(135deg, #016139 0%, #0b3b24 100%)',
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
           padding: '24px 28px',
           color: '#ffffff',
           position: 'relative'
@@ -348,7 +348,7 @@ pause
               <h2 style={{ fontSize: 19, fontWeight: 800, margin: 0, letterSpacing: '-0.3px' }}>
                 HiveRift Monitoring Agent Required
               </h2>
-              <p style={{ fontSize: 13, color: '#A8C9BE', margin: '4px 0 0 0' }}>
+              <p style={{ fontSize: 13, color: '#C7D2FE', margin: '4px 0 0 0' }}>
                 Work From Home (WFH) Attendance & Activity Tracking
               </p>
             </div>
@@ -363,8 +363,8 @@ pause
                 width: 64,
                 height: 64,
                 borderRadius: '50%',
-                background: '#dcfce7',
-                color: '#16a34a',
+                background: '#EEF2FF',
+                color: '#3452FF',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -372,7 +372,7 @@ pause
               }}>
                 <CheckCircle2 size={36} />
               </div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, color: '#166534', margin: '0 0 8px 0' }}>
+              <h3 style={{ fontSize: 18, fontWeight: 800, color: '#1D35C7', margin: '0 0 8px 0' }}>
                 Agent Connected & Active!
               </h3>
               <p style={{ fontSize: 14, color: '#4b5563', margin: 0 }}>
@@ -392,7 +392,7 @@ pause
                 gap: 12,
                 alignItems: 'flex-start'
               }}>
-                <AlertCircle size={20} color="#016139" style={{ flexShrink: 0, marginTop: 2 }} />
+                <AlertCircle size={20} color="#3452FF" style={{ flexShrink: 0, marginTop: 2 }} />
                 <p style={{ fontSize: 13.5, color: '#334155', lineHeight: 1.5, margin: 0 }}>
                   Your account is configured for <strong>Work From Home</strong>. Please connect the lightweight HiveRift Monitoring Agent on your Windows computer to record your work attendance, active hours, and shift duration.
                 </p>
@@ -400,14 +400,14 @@ pause
 
               {/* Pairing Token Card */}
               <div style={{
-                background: '#f0fdf4',
-                border: '1.5px dashed #86efac',
+                background: '#F5F7FF',
+                border: '1.5px dashed #93C5FD',
                 borderRadius: 12,
                 padding: '16px 20px',
                 marginBottom: 20,
                 textAlign: 'center'
               }}>
-                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#1D35C7', textTransform: 'uppercase', letterSpacing: 0.5 }}>
                   YOUR WFH DEVICE PAIRING TOKEN
                 </div>
 
@@ -422,7 +422,7 @@ pause
                     fontSize: 26,
                     fontWeight: 900,
                     letterSpacing: 2,
-                    color: '#016139',
+                    color: '#3452FF',
                     fontFamily: 'monospace'
                   }}>
                     {loading ? 'GENERATING...' : tokenData?.pairingToken || 'HR-WFH-TOKEN'}
@@ -433,7 +433,7 @@ pause
                     disabled={loading || !tokenData}
                     style={{
                       padding: '6px 12px',
-                      background: copied ? '#16a34a' : '#016139',
+                      background: copied ? '#3452FF' : '#3452FF',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: 6,
@@ -464,7 +464,7 @@ pause
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                     <div style={{
-                      width: 22, height: 22, borderRadius: '50%', background: '#016139', color: '#fff',
+                      width: 22, height: 22, borderRadius: '50%', background: '#3452FF', color: '#fff',
                       fontSize: 11, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                     }}>1</div>
                     <div style={{ fontSize: 13, color: '#475569' }}>
@@ -474,7 +474,7 @@ pause
 
                   <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                     <div style={{
-                      width: 22, height: 22, borderRadius: '50%', background: '#016139', color: '#fff',
+                      width: 22, height: 22, borderRadius: '50%', background: '#3452FF', color: '#fff',
                       fontSize: 11, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                     }}>2</div>
                     <div style={{ fontSize: 13, color: '#475569' }}>
@@ -491,11 +491,11 @@ pause
                 justifyContent: 'center',
                 gap: 8,
                 padding: '10px 14px',
-                background: downloaded ? '#f0fdf4' : '#f8fafc',
+                background: downloaded ? '#F5F7FF' : '#f8fafc',
                 borderRadius: 8,
-                border: downloaded ? '1px solid #86efac' : '1px solid #e2e8f0',
+                border: downloaded ? '1px solid #93C5FD' : '1px solid #e2e8f0',
                 fontSize: 12.5,
-                color: downloaded ? '#166534' : '#64748b',
+                color: downloaded ? '#1D35C7' : '#64748b',
                 fontWeight: downloaded ? 700 : 500,
                 marginBottom: 20
               }}>

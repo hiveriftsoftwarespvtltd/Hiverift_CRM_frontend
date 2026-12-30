@@ -6,7 +6,7 @@ import {
   RefreshCw, Users, AlertCircle, CheckCircle2, XCircle, Coffee,
   BarChart3, Monitor, Layers, ArrowLeft, Eye, Zap, Moon, ChevronRight,
   TrendingUp, HardDrive, Calendar, PieChart, Sparkles, X, ShieldAlert,
-  Code, Megaphone, Briefcase, UserSquare2, Play, Radio, Trash2
+  Code, Megaphone, Briefcase, UserSquare2, Play, Radio, Trash2, User, Building2
 } from 'lucide-react';
 import Swal from 'sweetalert2';
 import PaginationControls from '../../components/common/PaginationControls';
@@ -15,14 +15,16 @@ const CATEGORY_COLORS = {
   development: { bg: '#E0F2FE', text: '#0284C7', border: '#BAE6FD' },
   communication: { bg: '#EDE9FE', text: '#7C3AED', border: '#DDD6FE' },
   productivity: { bg: '#FEF3C7', text: '#D97706', border: '#FDE68A' },
-  browsing: { bg: '#DCFCE7', text: '#16A34A', border: '#BBF7D0' },
+  browsing: { bg: '#EEF2FF', text: '#3452FF', border: '#C7D2FE' },
   utilities: { bg: '#F1F5F9', text: '#475569', border: '#E2E8F0' },
   other: { bg: '#F3F4F6', text: '#6B7280', border: '#E5E7EB' }
 };
 
 export default function WfhMonitoringPage() {
   const { user } = useAuth();
-  const isAdmin = ['admin', 'management', 'super_admin'].includes(user?.role);
+  const isAdmin = ['admin', 'management', 'super_admin', 'superadmin'].includes(
+    String(user?.role || '').toLowerCase().trim(),
+  );
   const [activeTab, setActiveTab] = useState('live'); // 'live' | 'apps' | 'devices' | 'reports'
   
   // Dashboard & Live State
@@ -88,7 +90,11 @@ export default function WfhMonitoringPage() {
         const res = await monitoringAPI.getDevices();
         setDevicesList(res.data?.data || []);
       } else if (activeTab === 'reports') {
-        const res = await monitoringAPI.getReports({ startDate: selectedDate, endDate: selectedDate });
+        const res = await monitoringAPI.getReports({
+          startDate: selectedDate,
+          endDate: selectedDate,
+          ...(deptFilter !== 'all' ? { department: deptFilter } : {}),
+        });
         setReportsList(res.data?.data || []);
       }
     } catch (err) {
@@ -189,14 +195,27 @@ export default function WfhMonitoringPage() {
     }
   };
 
+  const filteredReports = reportsList.filter(r => {
+    const emp = r.employee || {};
+    if (deptFilter !== 'all' && (emp.department || emp.role || '').toLowerCase() !== deptFilter.toLowerCase()) {
+      return false;
+    }
+    if (search) {
+      const s = search.toLowerCase();
+      return (emp.name || '').toLowerCase().includes(s) ||
+             (emp.email || '').toLowerCase().includes(s);
+    }
+    return true;
+  });
+
   const handleExportCSV = () => {
-    if (reportsList.length === 0) {
-      Swal.fire({ icon: 'info', title: 'No Data', text: 'No report records to export for this date.' });
+    if (filteredReports.length === 0) {
+      Swal.fire({ icon: 'info', title: 'No Data', text: 'No report records to export for this filter/date.' });
       return;
     }
 
     const headers = ['Employee Name', 'Department', 'Date', 'Active Work (Mins)', 'Idle (Mins)', 'Break (Mins)', 'Productivity Score', 'Top Application'];
-    const rows = reportsList.map(r => [
+    const rows = filteredReports.map(r => [
       `"${r.employee?.name || 'N/A'}"`,
       `"${r.employee?.department || r.employee?.role || 'N/A'}"`,
       `"${r.date}"`,
@@ -239,39 +258,87 @@ export default function WfhMonitoringPage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      {/* Top Header */}
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
-        <div>
-          <h1 className="page-title" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{
-              width: 36,
-              height: 36,
-              borderRadius: 10,
-              background: 'var(--primary-light)',
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div
+            style={{
+              width: 42,
+              height: 42,
+              borderRadius: 12,
+              background: 'rgba(255,255,255,0.16)',
+              border: '1px solid rgba(255,255,255,0.22)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: 'var(--primary)'
-            }}>
-              <Laptop size={20} />
+              color: '#EEF2FF',
+            }}
+          >
+            <Laptop size={21} />
+          </div>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+                WFH Management &amp; Monitoring
+              </h1>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: '3px 10px',
+                  borderRadius: 999,
+                  background: 'rgba(255,255,255,0.16)',
+                  color: '#EEF2FF',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                }}
+              >
+                REMOTE ACTIVITY LIVE
+              </span>
             </div>
-            <span>WFH Management & Monitoring</span>
-          </h1>
-          <p className="page-subtitle">
-            Real-time Work From Home employee tracking, active/idle time analytics, application usage & attendance
-          </p>
+            <p style={{ margin: '5px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
+              Real-time Work From Home employee tracking, active/idle time analytics, application usage &amp; attendance
+            </p>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-          <button
-            onClick={fetchData}
-            className="btn btn-secondary btn-sm"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
-          >
-            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh Data
-          </button>
-        </div>
+        <button
+          onClick={fetchData}
+          className="btn btn-sm"
+          style={{
+            background: '#FFFFFF',
+            color: '#1D35C7',
+            border: 'none',
+            borderRadius: 10,
+            padding: '9px 15px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontWeight: 700,
+            fontSize: 12.5,
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          }}
+        >
+          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh Data
+        </button>
       </div>
 
       {/* Navigation Tabs */}
@@ -282,10 +349,9 @@ export default function WfhMonitoringPage() {
         background: '#ffffff',
         padding: '6px',
         borderRadius: 12,
-        border: '1px solid var(--border)',
-        marginBottom: 16,
+        border: '1px solid #E2E8F0',
         overflowX: 'auto',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
+        boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
       }}>
         {[
           { id: 'live', label: 'Live WFH Monitoring', icon: <Radio size={16} /> },
@@ -310,7 +376,7 @@ export default function WfhMonitoringPage() {
                 gap: 8,
                 background: isActive ? 'var(--primary)' : 'transparent',
                 color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                boxShadow: isActive ? '0 2px 8px rgba(1,97,57,0.25)' : 'none',
+                boxShadow: isActive ? '0 2px 8px rgba(52, 82, 255,0.25)' : 'none',
                 transition: 'all 0.15s ease',
                 whiteSpace: 'nowrap'
               }}
@@ -336,22 +402,22 @@ export default function WfhMonitoringPage() {
             marginBottom: 16
           }}>
             <div className="kpi-card">
-              <div className="kpi-icon" style={{ background: '#E8F5F0', color: '#016139' }}>
+              <div className="kpi-icon" style={{ background: '#EEF2FF', color: '#3452FF' }}>
                 <Users size={20} />
               </div>
               <div>
                 <div className="kpi-value">{dashboardStats?.totalWfhEmployees || 0}</div>
                 <div className="kpi-label">WFH Staff</div>
-                <div className="kpi-growth" style={{ color: '#016139' }}>Registered Devices</div>
+                <div className="kpi-growth" style={{ color: '#3452FF' }}>Registered Devices</div>
               </div>
             </div>
 
             <div className="kpi-card">
-              <div className="kpi-icon" style={{ background: '#E9F8F1', color: '#10B981' }}>
+              <div className="kpi-icon" style={{ background: '#EEF2FF', color: '#3452FF' }}>
                 <Activity size={20} />
               </div>
               <div>
-                <div className="kpi-value" style={{ color: '#10B981' }}>{dashboardStats?.onlineCount || 0}</div>
+                <div className="kpi-value" style={{ color: '#3452FF' }}>{dashboardStats?.onlineCount || 0}</div>
                 <div className="kpi-label">Online Now</div>
                 <div className="kpi-growth positive">Live Heartbeats</div>
               </div>
@@ -449,13 +515,13 @@ export default function WfhMonitoringPage() {
               gap: 8,
               fontSize: 12,
               fontWeight: 700,
-              color: '#016139',
+              color: '#3452FF',
               background: 'var(--primary-very-light)',
               padding: '6px 12px',
               borderRadius: 20,
               border: '1px solid var(--primary-light)'
             }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#10b981', display: 'inline-block', boxShadow: '0 0 6px #10b981' }} />
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#3452FF', display: 'inline-block', boxShadow: '0 0 6px #3452FF' }} />
               Live Ping Stream (15s)
             </div>
           </div>
@@ -508,7 +574,7 @@ export default function WfhMonitoringPage() {
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              border: '1px solid #CBD8D3'
+                              border: '1px solid #CBD5E1'
                             }}>
                               {emp.name?.charAt(0)?.toUpperCase()}
                             </div>
@@ -561,7 +627,7 @@ export default function WfhMonitoringPage() {
                             </span>
                           ) : emp.onlineStatus === 'active' ? (
                             <span className="badge badge-won" style={{ gap: 5 }}>
-                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981', display: 'inline-block' }} />
+                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#3452FF', display: 'inline-block' }} />
                               Active
                             </span>
                           ) : emp.onlineStatus === 'idle' ? (
@@ -613,7 +679,7 @@ export default function WfhMonitoringPage() {
                               <div style={{
                                 width: `${emp.productivityScore || 0}%`,
                                 height: '100%',
-                                background: (emp.productivityScore || 0) >= 75 ? '#10B981' : (emp.productivityScore || 0) >= 50 ? '#F59E0B' : '#EF4444'
+                                background: (emp.productivityScore || 0) >= 75 ? '#3452FF' : (emp.productivityScore || 0) >= 50 ? '#F59E0B' : '#EF4444'
                               }} />
                             </div>
                             <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-heading)' }}>
@@ -692,7 +758,8 @@ export default function WfhMonitoringPage() {
                       boxShadow: appViewMode === 'employee' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                     }}
                   >
-                    👤 By Employee
+                    <User size={13} style={{ display: 'inline', marginRight: 4, verticalAlign: 'middle' }} />
+                    By Employee
                   </button>
                   <button
                     type="button"
@@ -709,7 +776,8 @@ export default function WfhMonitoringPage() {
                       boxShadow: appViewMode === 'leaderboard' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                     }}
                   >
-                    🏢 Company Leaderboard
+                    <Building2 size={13} style={{ display: 'inline', marginRight: 4, verticalAlign: 'middle' }} />
+                    Company Leaderboard
                   </button>
                 </div>
               </div>
@@ -797,7 +865,7 @@ export default function WfhMonitoringPage() {
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'center',
-                                  border: '1px solid #CBD8D3'
+                                  border: '1px solid #CBD5E1'
                                 }}>
                                   {item.employee?.name?.charAt(0)?.toUpperCase() || 'E'}
                                 </div>
@@ -1121,7 +1189,30 @@ export default function WfhMonitoringPage() {
               </p>
             </div>
 
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <input
+                type="text"
+                placeholder="Search employee..."
+                className="form-input"
+                style={{ padding: '6px 12px', fontSize: 13, width: 190 }}
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+              />
+
+              <select
+                className="form-select"
+                style={{ width: 'auto', padding: '6px 12px', fontSize: 13, fontWeight: 600 }}
+                value={deptFilter}
+                onChange={e => setDeptFilter(e.target.value)}
+              >
+                <option value="all">All Departments</option>
+                <option value="development">Development</option>
+                <option value="sales">Sales</option>
+                <option value="digital_marketing">Digital Marketing</option>
+                <option value="hr">HR</option>
+                <option value="management">Management</option>
+              </select>
+
               <input
                 type="date"
                 className="form-input"
@@ -1157,7 +1248,7 @@ export default function WfhMonitoringPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {reportsList.length === 0 ? (
+                  {filteredReports.length === 0 ? (
                     <tr>
                       <td colSpan={9} style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)' }}>
                         <BarChart3 size={36} style={{ margin: '0 auto 12px', opacity: 0.4 }} />
@@ -1165,7 +1256,7 @@ export default function WfhMonitoringPage() {
                       </td>
                     </tr>
                   ) : (
-                    reportsList
+                    filteredReports
                       .slice((reportPage - 1) * 7, reportPage * 7)
                       .map((r) => (
                       <tr key={r._id}>
@@ -1233,8 +1324,8 @@ export default function WfhMonitoringPage() {
             </div>
             <PaginationControls
               currentPage={reportPage}
-              totalPages={Math.ceil(reportsList.length / 7) || 1}
-              totalItems={reportsList.length}
+              totalPages={Math.ceil(filteredReports.length / 7) || 1}
+              totalItems={filteredReports.length}
               itemsPerPage={7}
               onPageChange={setReportPage}
             />
@@ -1269,7 +1360,7 @@ export default function WfhMonitoringPage() {
           }}>
             {/* Modal Header */}
             <div style={{
-              background: 'linear-gradient(135deg, #016139 0%, #014D3B 100%)',
+              background: 'linear-gradient(135deg, #3452FF 0%, #1D35C7 100%)',
               padding: '22px 26px',
               color: '#ffffff',
               display: 'flex',
@@ -1282,7 +1373,7 @@ export default function WfhMonitoringPage() {
                 <h2 style={{ fontSize: 18, fontWeight: 800, margin: 0 }}>
                   Employee Activity Breakdown: {selectedEmpDetail.employee?.name}
                 </h2>
-                <p style={{ fontSize: 12.5, color: '#A8C9BE', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: 12.5, color: '#C7D2FE', margin: '4px 0 0 0' }}>
                   {selectedEmpDetail.employee?.department || selectedEmpDetail.employee?.role} • {selectedEmpDetail.employee?.email}
                 </p>
               </div>
@@ -1340,10 +1431,10 @@ export default function WfhMonitoringPage() {
             {/* Modal Content */}
             <div style={{ padding: '24px' }}>
               {/* Top Overview Cards */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 20 }}>
-                <div style={{ background: '#F0FDF4', padding: '14px', borderRadius: 10, border: '1px solid #BBF7D0', textAlign: 'center' }}>
-                  <div style={{ fontSize: 11, color: '#166534', fontWeight: 700, textTransform: 'uppercase' }}>Active Work</div>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: '#016139', marginTop: 4 }}>
+              <div className="crm-grid-4-responsive" style={{ gap: 14, marginBottom: 20 }}>
+                <div style={{ background: '#F5F7FF', padding: '14px', borderRadius: 10, border: '1px solid #C7D2FE', textAlign: 'center' }}>
+                  <div style={{ fontSize: 11, color: '#1D35C7', fontWeight: 700, textTransform: 'uppercase' }}>Active Work</div>
+                  <div style={{ fontSize: 20, fontWeight: 900, color: '#3452FF', marginTop: 4 }}>
                     {formatMinutes(selectedEmpDetail.activity?.totalActiveMinutes)}
                   </div>
                 </div>

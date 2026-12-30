@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { useNavigate, Navigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Eye, EyeOff, ArrowRight, Lock, Mail, TrendingUp, Layers, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, ArrowLeft, Lock, Mail } from 'lucide-react';
 import Swal from 'sweetalert2';
 
-// 18 Floating Background Particles
 const PARTICLES = Array.from({ length: 18 }).map((_, i) => ({
   id: i,
-  size: (i % 4) + 3, // 3px to 6px
+  size: (i % 4) + 3,
   left: `${(i * 5.5 + 4) % 95}%`,
   top: `${(i * 7.2 + 8) % 90}%`,
   duration: `${(i % 5) + 4.5}s`,
@@ -22,8 +21,20 @@ export default function LoginPage() {
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
 
-  if (user) return <Navigate to="/dashboard" replace />;
+  const handleMouseMove = (e) => {
+    setMousePos({ x: e.clientX, y: e.clientY });
+  };
+
+  const handleMouseLeave = () => {
+    setMousePos({ x: -1000, y: -1000 });
+  };
+
+  if (user) {
+    if (user.role === 'client') return <Navigate to="/client-portal" replace />;
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const validate = () => {
     const err = {};
@@ -46,102 +57,170 @@ export default function LoginPage() {
         text: `Role: ${userData.role?.toUpperCase()}`,
         timer: 1500,
         showConfirmButton: false,
-        iconColor: '#016139',
+        iconColor: '#3452FF',
       });
-      navigate('/dashboard');
+      const target = userData?.role === 'client' ? '/client-portal' : '/dashboard';
+      navigate(target);
     } catch (err) {
-      const msg = err.response?.data?.message || 'Login failed. Please verify email and password.';
-      Swal.fire({ icon: 'error', title: 'Authentication Failed', text: msg, confirmButtonColor: '#016139' });
+      const msg = err.response?.data?.message || (err.message?.includes('Network Error') || !err.response
+        ? 'Cannot reach backend server. Please verify backend is running on http://localhost:5000'
+        : 'Login failed. Please verify email and password.');
+      Swal.fire({ icon: 'error', title: 'Authentication Failed', text: msg, confirmButtonColor: '#3452FF' });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      width: '100vw',
-      background: 'radial-gradient(circle at 60% 40%, #032E1F 0%, #011B12 50%, #000E08 100%)',
-      position: 'relative',
-      overflow: 'hidden',
-      fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '40px 24px',
-      boxSizing: 'border-box',
-    }}>
-      {/* Dynamic Keyframe Animations */}
+    <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        minHeight: '100vh',
+        width: '100%',
+        background: '#07090F',
+        position: 'relative',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+        fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif",
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '40px 24px',
+        boxSizing: 'border-box',
+      }}
+    >
       <style>{`
+        .login-glass-card {
+          padding: 58px 46px 50px;
+        }
+        @media (max-width: 480px) {
+          .login-glass-card {
+            padding: 48px 20px 32px;
+            border-radius: 20px !important;
+          }
+        }
         @keyframes floatUp {
           0% { transform: translateY(0px) scale(0.8); opacity: 0.15; }
           50% { transform: translateY(-45px) scale(1.2); opacity: 0.75; }
           100% { transform: translateY(-90px) scale(0.8); opacity: 0.15; }
         }
-        @keyframes glowPulse {
-          0%, 100% { opacity: 0.35; transform: scale(1); }
-          50% { opacity: 0.65; transform: scale(1.08); }
+        @keyframes gentleDrift1 {
+          0%, 100% { transform: translate(0px, 0px) scale(1); }
+          50% { transform: translate(60px, -45px) scale(1.12); }
         }
-        @keyframes floatDashboard {
-          0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-          50% { transform: translateY(-12px) rotate(1deg); }
+        @keyframes gentleDrift2 {
+          0%, 100% { transform: translate(0px, 0px) scale(1); }
+          50% { transform: translate(-70px, 50px) scale(1.15); }
         }
-        @keyframes orbitSpin {
-          0% { transform: rotate(0deg); opacity: 0.7; }
-          50% { transform: rotate(180deg); opacity: 0.95; }
-          100% { transform: rotate(360deg); opacity: 0.7; }
+        @keyframes gentleDrift3 {
+          0%, 100% { transform: translate(0px, 0px) scale(0.95); }
+          50% { transform: translate(45px, 60px) scale(1.18); }
         }
-        @keyframes cardEntrance {
-          0% { opacity: 0; transform: translateY(28px) scale(0.97); }
-          100% { opacity: 1; transform: translateY(0px) scale(1); }
+        .back-home-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: #C7D2FE;
+          text-decoration: none;
+          font-size: 13.5px;
+          font-weight: 700;
+          padding: 9px 22px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(52, 82, 255, 0.35);
+          border-radius: 20px;
+          transition: all 0.25s ease;
+          cursor: pointer;
+          position: relative;
+          z-index: 50;
         }
-        @keyframes featureFadeIn {
-          0% { opacity: 0; transform: translateX(-18px); }
-          100% { opacity: 1; transform: translateX(0); }
+        .back-home-btn:hover {
+          background: rgba(52, 82, 255, 0.22);
+          color: #FFFFFF;
+          border-color: #6382FF;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(52, 82, 255, 0.35);
         }
       `}</style>
 
-      {/* A. Plus-Cross Grid Background Overlay matching reference */}
+      {/* Cyberpunk / SaaS Mathematical Graph Grid */}
       <div style={{
         position: 'absolute',
         inset: 0,
-        opacity: 0.12,
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2310B981' fill-opacity='1'%3E%3Cpath d='M19 19v-6h2v6h6v2h-6v6h-2v-6h-6v-2h6z'/%3E%3C/g%3E%3C/svg%3E")`,
-        backgroundRepeat: 'repeat',
+        opacity: 0.09,
+        backgroundImage: `
+          linear-gradient(to right, rgba(52, 82, 255, 0.2) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(52, 82, 255, 0.2) 1px, transparent 1px)
+        `,
+        backgroundSize: '36px 36px',
+        maskImage: 'radial-gradient(ellipse 90% 70% at 50% 50%, #000 50%, transparent 100%)',
+        WebkitMaskImage: 'radial-gradient(ellipse 90% 70% at 50% 50%, #000 50%, transparent 100%)',
         pointerEvents: 'none',
+        zIndex: 0,
       }} />
 
-      {/* B. Ambient Emerald Radial Glows */}
-      {/* Top Right Glow behind Login Card */}
+      {/* Interactive Cursor Spotlight Aura */}
       <div style={{
-        position: 'absolute',
-        top: '10%',
-        right: '15%',
-        width: 540,
-        height: 540,
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: 600,
+        height: 600,
+        transform: `translate(${mousePos.x - 300}px, ${mousePos.y - 300}px)`,
         borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, rgba(1, 97, 57, 0.08) 55%, transparent 75%)',
-        filter: 'blur(60px)',
-        animation: 'glowPulse 8s infinite ease-in-out',
+        background: 'radial-gradient(circle, rgba(52, 82, 255, 0.18) 0%, rgba(6, 182, 212, 0.06) 45%, transparent 70%)',
+        filter: 'blur(70px)',
         pointerEvents: 'none',
+        zIndex: 1,
+        transition: 'transform 0.12s ease-out, opacity 0.3s ease',
+        opacity: mousePos.x === -1000 ? 0 : 1,
       }} />
 
-      {/* Bottom Left Glow behind Illustration */}
-      <div style={{
-        position: 'absolute',
-        bottom: '5%',
-        left: '10%',
-        width: 500,
-        height: 500,
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.06) 60%, transparent 80%)',
-        filter: 'blur(55px)',
-        animation: 'glowPulse 10s infinite ease-in-out 2s',
-        pointerEvents: 'none',
-      }} />
+      {/* Soft Ambient Floating Depth Blobs (Gentle, Non-Intrusive) */}
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 1 }}>
+        {/* Soft Mint Orb */}
+        <div style={{
+          position: 'absolute',
+          top: '15%',
+          left: '22%',
+          width: 380,
+          height: 380,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(52, 82, 255, 0.22) 0%, rgba(52, 82, 255, 0.08) 60%, transparent 75%)',
+          filter: 'blur(65px)',
+          animation: 'gentleDrift1 14s ease-in-out infinite',
+        }} />
 
-      {/* C. Floating Glowing Green Particles */}
-      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+        {/* Soft Cyan Orb */}
+        <div style={{
+          position: 'absolute',
+          bottom: '15%',
+          right: '20%',
+          width: 420,
+          height: 420,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(52, 82, 255, 0.18) 0%, rgba(36, 64, 235, 0.06) 60%, transparent 75%)',
+          filter: 'blur(70px)',
+          animation: 'gentleDrift2 18s ease-in-out infinite',
+        }} />
+
+        {/* Soft Deep Emerald Accent Orb */}
+        <div style={{
+          position: 'absolute',
+          top: '45%',
+          right: '32%',
+          width: 300,
+          height: 300,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(99, 130, 255, 0.18) 0%, transparent 70%)',
+          filter: 'blur(55px)',
+          animation: 'gentleDrift3 12s ease-in-out infinite',
+        }} />
+      </div>
+
+      {/* Floating Micro-Particles */}
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 2 }}>
         {PARTICLES.map((p) => (
           <div
             key={p.id}
@@ -152,374 +231,158 @@ export default function LoginPage() {
               width: p.size,
               height: p.size,
               borderRadius: '50%',
-              background: '#34D399',
-              boxShadow: '0 0 10px #10B981, 0 0 20px #059669',
+              background: '#6382FF',
+              boxShadow: '0 0 10px #3452FF, 0 0 20px #2440EB',
               animation: `floatUp ${p.duration} infinite ease-in-out ${p.delay}`,
             }}
           />
         ))}
       </div>
 
-      {/* D. Hexagonal Lattice Grid in Bottom Left */}
-      <div style={{
-        position: 'absolute',
-        bottom: 20,
-        left: 20,
-        width: 260,
-        height: 220,
-        opacity: 0.22,
-        pointerEvents: 'none',
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='56' height='97' viewBox='0 0 56 97' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zm0 97l28-16V49L28 33 0 49v32z' fill='none' stroke='%2310B981' stroke-width='1.2'/%3E%3C/svg%3E")`,
-        backgroundRepeat: 'repeat',
-      }} />
-
-      {/* E. Main Content Container Layout - PERFECTLY CENTERED ON SCREEN */}
-      <div style={{
-        width: '100%',
-        maxWidth: 1100,
-        display: 'flex',
-        alignItems: 'center',
-        justify: 'space-between',
-        position: 'relative',
-        zIndex: 10,
-        gap: 40,
-        margin: '0 auto',
-      }}>
-        {/* ========================================================================= */}
-        {/* LEFT MARKETING SECTION                                                    */}
-        {/* ========================================================================= */}
-        <div style={{ flex: '1 1 460px', color: '#ffffff', maxWidth: 520, position: 'relative' }}>
-          {/* Logo */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: 28 }}>
-            <img
-              src="/logo.png"
-              alt="HiveRift Logo"
-              style={{
-                height: 76,
-                width: 'auto',
-                maxWidth: 290,
-                objectFit: 'contain',
-                display: 'block',
-                filter: 'drop-shadow(0 0 16px rgba(16, 185, 129, 0.45))',
-              }}
-            />
-          </div>
-
-          {/* Main Headline */}
-          <h1 style={{
-            fontSize: 44,
-            fontWeight: 900,
-            lineHeight: 1.12,
-            margin: '0 0 16px 0',
-            letterSpacing: '-1.2px',
-            color: '#FFFFFF',
-          }}>
-            Manage your business,
-            <span style={{
-              display: 'block',
-              background: 'linear-[#10B981]',
-              backgroundImage: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              marginTop: 4,
-            }}>
-              the smart way.
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p style={{
-            fontSize: 15.5,
-            lineHeight: 1.6,
-            color: 'rgba(255, 255, 255, 0.78)',
-            marginBottom: 32,
-            fontWeight: 400,
-            maxWidth: 480,
-          }}>
-            From lead to renewal — track every step of your business cycle in one powerful platform.
-          </p>
-
-          {/* 3 Staggered Feature Items */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginBottom: 38 }}>
-            {[
-              {
-                icon: TrendingUp,
-                title: 'Complete Lead Lifecycle',
-                desc: 'Track leads from inquiry to deal won',
-                delay: '0.2s',
-              },
-              {
-                icon: Layers,
-                title: 'Project Management',
-                desc: 'Assign, track, and deliver projects',
-                delay: '0.35s',
-              },
-              {
-                icon: RefreshCw,
-                title: 'Smart Renewals',
-                desc: 'Never miss a service renewal',
-                delay: '0.5s',
-              },
-            ].map((f, idx) => {
-              const IconComp = f.icon;
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 14,
-                    animation: `featureFadeIn 0.6s ease-out ${f.delay} forwards`,
-                    opacity: 0,
-                  }}
-                >
-                  <div style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: '50%',
-                    background: 'rgba(2, 44, 28, 0.75)',
-                    border: '1.5px solid #10B981',
-                    boxShadow: '0 0 15px rgba(16, 185, 129, 0.35)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justify: 'center',
-                    flexShrink: 0,
-                  }}>
-                    <IconComp size={20} color="#10B981" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 15.5, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.2px' }}>{f.title}</div>
-                    <div style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.68)', marginTop: 2 }}>{f.desc}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Glass CRM Analytics Dashboard Illustration + Orbit Ring */}
-          <div style={{ position: 'relative', width: '100%', maxWidth: 390, marginTop: 10 }}>
-            {/* Glowing Elliptical Orbit Data Ring */}
-            <div style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              width: 380,
-              height: 140,
-              marginTop: -70,
-              marginLeft: -190,
-              borderRadius: '50%',
-              border: '2px solid rgba(16, 185, 129, 0.8)',
-              boxShadow: '0 0 25px rgba(16, 185, 129, 0.5), inset 0 0 15px rgba(16, 185, 129, 0.3)',
-              transform: 'rotateX(70deg)',
-              animation: 'orbitSpin 12s linear infinite',
-              pointerEvents: 'none',
-              zIndex: 1,
-            }} />
-
-            {/* Floating Glass Dashboard Illustration Panel */}
-            <div style={{
-              position: 'relative',
-              zIndex: 2,
-              background: 'linear-gradient(135deg, rgba(3, 35, 24, 0.92) 0%, rgba(1, 20, 13, 0.95) 100%)',
-              border: '1.5px solid rgba(16, 185, 129, 0.45)',
-              borderRadius: 20,
-              padding: '16px 18px',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(16, 185, 129, 0.25)',
-              backdropFilter: 'blur(12px)',
-              animation: 'floatDashboard 6s infinite ease-in-out',
-            }}>
-              {/* Header bar */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, borderBottom: '1px solid rgba(16, 185, 129, 0.2)', paddingBottom: 10 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#EF4444' }} />
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#F59E0B' }} />
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981' }} />
-                </div>
-                <div style={{ fontSize: 10, fontWeight: 800, color: '#10B981', padding: '2px 8px', borderRadius: 12, background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                  LIVE CRM ANALYTICS
-                </div>
-              </div>
-
-              {/* Layout grid inside illustration */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 12, alignItems: 'center' }}>
-                {/* Left Mini Chart */}
-                <div style={{ background: 'rgba(2, 22, 15, 0.8)', borderRadius: 12, padding: 10, border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: '#A7F3D0' }}>Revenue Growth</span>
-                    <span style={{ fontSize: 10, fontWeight: 800, color: '#10B981' }}>+48%</span>
-                  </div>
-                  <svg width="100%" height="45" viewBox="0 0 160 45" fill="none">
-                    <path d="M0 38 L30 28 L60 32 L90 18 L120 22 L160 8 L160 45 L0 45 Z" fill="url(#illustGrad)" />
-                    <path d="M0 38 L30 28 L60 32 L90 18 L120 22 L160 8" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" />
-                    <circle cx="160" cy="8" r="3.5" fill="#34D399" stroke="#FFFFFF" strokeWidth="1.5" />
-                    <defs>
-                      <linearGradient id="illustGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
-                        <stop offset="100%" stopColor="#10B981" stopOpacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </div>
-
-                {/* Right Donut Ring & Metrics */}
-                <div style={{ background: 'rgba(2, 22, 15, 0.8)', borderRadius: 12, padding: 10, border: '1px solid rgba(16, 185, 129, 0.2)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                  <svg width="44" height="44" viewBox="0 0 44 44">
-                    <circle cx="22" cy="22" r="16" stroke="rgba(16, 185, 129, 0.2)" strokeWidth="5" fill="none" />
-                    <circle cx="22" cy="22" r="16" stroke="#10B981" strokeWidth="5" fill="none" strokeDasharray="100" strokeDashoffset="28" strokeLinecap="round" />
-                  </svg>
-                  <span style={{ fontSize: 9.5, fontWeight: 800, color: '#10B981', marginTop: 4 }}>82% DEALS WON</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Centered Login Container */}
+      <div style={{ position: 'relative', zIndex: 10, width: '100%', maxWidth: 520 }}>
+        {/* Back to Home Button */}
+        <div style={{ textAlign: 'center', marginBottom: 42, position: 'relative', zIndex: 50 }}>
+          <Link
+            to="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="back-home-btn"
+          >
+            <ArrowLeft size={16} /> Back to Home Page
+          </Link>
         </div>
 
-        {/* ========================================================================= */}
-        {/* RIGHT LOGIN CARD                                                          */}
-        {/* ========================================================================= */}
-        <div style={{
-          width: '100%',
-          maxWidth: 450,
-          minHeight: 520,
-          background: '#FFFFFF',
-          borderRadius: 28,
-          padding: '58px 40px 46px 40px',
-          boxShadow: '0 30px 80px rgba(0, 0, 0, 0.6), 0 0 50px rgba(16, 185, 129, 0.22)',
+        {/* Luxury Glassmorphic Enterprise Login Card */}
+        <div className="login-glass-card" style={{
           position: 'relative',
-          boxSizing: 'border-box',
-          display: 'flex',
-          flexDirection: 'column',
-          justify: 'space-between',
-          animation: 'cardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          borderRadius: 26,
+          background: 'linear-gradient(180deg, rgba(11, 16, 32, 0.92) 0%, rgba(7, 9, 15, 0.96) 100%)',
+          backdropFilter: 'blur(28px)',
+          WebkitBackdropFilter: 'blur(28px)',
+          border: '1px solid rgba(99, 130, 255, 0.35)',
+          boxShadow: '0 25px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(52, 82, 255, 0.18)',
+          color: '#FFFFFF',
         }}>
-          {/* Floating Circular HR Logo Badge Overlapping Top Edge */}
+          {/* Subtle Top Rim Highlight Bar */}
           <div style={{
             position: 'absolute',
-            top: -42,
+            top: 0,
+            left: '20%',
+            right: '20%',
+            height: 2,
+            background: 'linear-gradient(90deg, transparent 0%, #3452FF 50%, transparent 100%)',
+            borderRadius: '2px 2px 0 0',
+          }} />
+
+          {/* Logo Badge at Top */}
+          <div style={{
+            position: 'absolute',
+            top: -28,
             left: '50%',
             transform: 'translateX(-50%)',
-            width: 84,
-            height: 84,
-            borderRadius: '50%',
-            background: '#FFFFFF',
-            border: '2.5px solid #10B981',
-            boxShadow: '0 0 35px rgba(16, 185, 129, 0.8), 0 10px 25px rgba(0,0,0,0.18)',
+            background: '#0B1020',
+            borderRadius: 18,
+            padding: '9px 18px',
+            boxShadow: '0 10px 28px rgba(0, 0, 0, 0.7), 0 0 22px rgba(52, 82, 255, 0.35)',
+            border: '1.5px solid rgba(99, 130, 255, 0.5)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 6,
-            boxSizing: 'border-box',
-            overflow: 'hidden',
-            zIndex: 20,
           }}>
-            <img
-              src="/logo.png"
-              alt="HiveRift Logo"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                display: 'block',
-              }}
-            />
+            <img src="/logo-light.png" alt="HiveRift CRM" style={{ height: 28, width: 'auto', filter: 'drop-shadow(0 0 8px rgba(52, 82, 255, 0.45))' }} />
           </div>
 
-          {/* Card Header Title */}
-          <div style={{ marginBottom: 34, textAlign: 'left', marginTop: 8 }}>
-            <h2 style={{
-              fontSize: 30,
-              fontWeight: 900,
-              color: '#0F172A',
-              margin: '0 0 8px 0',
-              letterSpacing: '-0.6px',
-            }}>
+          {/* Form Header */}
+          <div style={{ textAlign: 'center', marginTop: 12, marginBottom: 34 }}>
+            <h2 style={{ fontSize: 28, fontWeight: 900, color: '#FFFFFF', margin: 0, letterSpacing: '-0.025em' }}>
               Welcome back
             </h2>
-            <p style={{
-              fontSize: 14.5,
-              color: '#64748B',
-              margin: 0,
-              fontWeight: 500,
-            }}>
-              Sign in to your HiveRift account
+            <p style={{ fontSize: 14.5, color: 'rgba(255, 255, 255, 0.65)', margin: '8px 0 0', fontWeight: 500 }}>
+              Sign in to your HiveRift <span style={{ color: '#6382FF', fontWeight: 700 }}>CRM</span>
             </p>
           </div>
 
-          {/* Login Form */}
-          <form onSubmit={handleLogin}>
-            {/* Email Address Field */}
+          {/* Form */}
+          <form onSubmit={handleLogin} noValidate>
             <div style={{ marginBottom: 24 }}>
-              <label style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: '#334155', marginBottom: 8 }}>
-                Email Address <span style={{ color: '#EF4444' }}>*</span>
+              <label style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: 'rgba(255, 255, 255, 0.9)', marginBottom: 8 }}>
+                Email Address <span style={{ color: '#F87171' }}>*</span>
               </label>
               <div style={{ position: 'relative' }}>
-                <Mail size={19} style={{ position: 'absolute', left: 15, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                <Mail size={18} color="#6382FF" style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                 <input
                   type="email"
                   style={{
                     width: '100%',
-                    height: 52,
-                    paddingLeft: 44,
+                    height: 54,
+                    paddingLeft: 46,
                     paddingRight: 16,
-                    fontSize: 14.5,
+                    fontSize: 15,
                     fontWeight: 500,
-                    color: '#0F172A',
-                    background: '#FFFFFF',
-                    border: errors.email ? '1.5px solid #EF4444' : '1px solid #CBD5E1',
-                    borderRadius: 12,
+                    color: '#FFFFFF',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: errors.email ? '1.5px solid #EF4444' : '1px solid rgba(255, 255, 255, 0.14)',
+                    borderRadius: 14,
                     outline: 'none',
-                    transition: 'all 0.2s ease',
                     boxSizing: 'border-box',
+                    transition: 'all 0.2s ease',
                   }}
                   onFocus={e => {
-                    e.target.style.borderColor = '#016139';
-                    e.target.style.boxShadow = '0 0 0 3.5px rgba(16, 185, 129, 0.16)';
+                    e.target.style.borderColor = '#3452FF';
+                    e.target.style.background = 'rgba(52, 82, 255, 0.08)';
+                    e.target.style.boxShadow = '0 0 16px rgba(52, 82, 255, 0.28)';
                   }}
                   onBlur={e => {
-                    e.target.style.borderColor = errors.email ? '#EF4444' : '#CBD5E1';
+                    e.target.style.borderColor = errors.email ? '#EF4444' : 'rgba(255, 255, 255, 0.14)';
+                    e.target.style.background = 'rgba(255, 255, 255, 0.04)';
                     e.target.style.boxShadow = 'none';
                   }}
-                  placeholder="you@company.com"
+                  placeholder="name@company.com"
                   value={email}
                   onChange={e => { setEmail(e.target.value); setErrors(p => ({ ...p, email: null })); }}
                 />
               </div>
-              {errors.email && <div style={{ fontSize: 12, color: '#EF4444', marginTop: 6, fontWeight: 600 }}>{errors.email}</div>}
+              {errors.email && <div style={{ fontSize: 12, color: '#F87171', marginTop: 5, fontWeight: 600 }}>{errors.email}</div>}
             </div>
 
-            {/* Password Field */}
-            <div style={{ marginBottom: 32 }}>
-              <label style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: '#334155', marginBottom: 8 }}>
-                Password <span style={{ color: '#EF4444' }}>*</span>
+            <div style={{ marginBottom: 22 }}>
+              <label style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: 'rgba(255, 255, 255, 0.9)', marginBottom: 8 }}>
+                Password <span style={{ color: '#F87171' }}>*</span>
               </label>
               <div style={{ position: 'relative' }}>
-                <Lock size={19} style={{ position: 'absolute', left: 15, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                <Lock size={18} color="#6382FF" style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                 <input
                   type={showPass ? 'text' : 'password'}
                   style={{
                     width: '100%',
-                    height: 52,
-                    paddingLeft: 44,
+                    height: 54,
+                    paddingLeft: 46,
                     paddingRight: 48,
-                    fontSize: 14.5,
+                    fontSize: 15,
                     fontWeight: 500,
-                    color: '#0F172A',
-                    background: '#FFFFFF',
-                    border: errors.password ? '1.5px solid #EF4444' : '1px solid #CBD5E1',
-                    borderRadius: 12,
+                    color: '#FFFFFF',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: errors.password ? '1.5px solid #EF4444' : '1px solid rgba(255, 255, 255, 0.14)',
+                    borderRadius: 14,
                     outline: 'none',
-                    transition: 'all 0.2s ease',
                     boxSizing: 'border-box',
+                    transition: 'all 0.2s ease',
                   }}
                   onFocus={e => {
-                    e.target.style.borderColor = '#016139';
-                    e.target.style.boxShadow = '0 0 0 3.5px rgba(16, 185, 129, 0.16)';
+                    e.target.style.borderColor = '#3452FF';
+                    e.target.style.background = 'rgba(52, 82, 255, 0.08)';
+                    e.target.style.boxShadow = '0 0 16px rgba(52, 82, 255, 0.28)';
                   }}
                   onBlur={e => {
-                    e.target.style.borderColor = errors.password ? '#EF4444' : '#CBD5E1';
+                    e.target.style.borderColor = errors.password ? '#EF4444' : 'rgba(255, 255, 255, 0.14)';
+                    e.target.style.background = 'rgba(255, 255, 255, 0.04)';
                     e.target.style.boxShadow = 'none';
                   }}
-                  placeholder="Enter your password"
+                  placeholder="Enter password"
                   value={password}
                   onChange={e => { setPassword(e.target.value); setErrors(p => ({ ...p, password: null })); }}
                 />
@@ -528,36 +391,70 @@ export default function LoginPage() {
                   onClick={() => setShowPass(!showPass)}
                   style={{
                     position: 'absolute',
-                    right: 15,
+                    right: 16,
                     top: '50%',
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#94A3B8',
+                    color: 'rgba(255, 255, 255, 0.55)',
                     padding: 0,
                     display: 'flex',
-                    transition: 'color 0.2s',
+                    transition: 'color 0.15s ease',
                   }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#016139'}
-                  onMouseLeave={e => e.currentTarget.style.color = '#94A3B8'}
+                  onMouseEnter={e => e.currentTarget.style.color = '#6382FF'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.55)'}
                 >
-                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPass ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
-              {errors.password && <div style={{ fontSize: 12, color: '#EF4444', marginTop: 6, fontWeight: 600 }}>{errors.password}</div>}
+              {errors.password && <div style={{ fontSize: 12, color: '#F87171', marginTop: 5, fontWeight: 600 }}>{errors.password}</div>}
             </div>
 
-            {/* Premium Emerald Sign In CTA Button */}
+            {/* Remember Me & Live Status Row */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: 30,
+            }}>
+              <label style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 9,
+                fontSize: 13.5,
+                color: 'rgba(255, 255, 255, 0.75)',
+                cursor: 'pointer',
+                userSelect: 'none',
+              }}>
+                <input
+                  type="checkbox"
+                  defaultChecked
+                  style={{
+                    width: 17,
+                    height: 17,
+                    accentColor: '#3452FF',
+                    borderRadius: 4,
+                    cursor: 'pointer',
+                  }}
+                />
+                <span>Remember this device</span>
+              </label>
+              <span style={{ fontSize: 12.5, color: '#6382FF', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#3452FF', boxShadow: '0 0 6px #3452FF' }} />
+                Secure Portal
+              </span>
+            </div>
+
             <button
               type="submit"
               disabled={loading}
               style={{
                 width: '100%',
                 height: 54,
-                background: 'linear-gradient(135deg, #016139 0%, #014D2E 100%)',
+                background: 'linear-gradient(135deg, #3452FF 0%, #2440EB 100%)',
                 color: '#FFFFFF',
-                border: 'none',
+                border: '1px solid rgba(147, 197, 253, 0.45)',
                 borderRadius: 14,
                 fontSize: 16,
                 fontWeight: 800,
@@ -565,43 +462,39 @@ export default function LoginPage() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                textAlign: 'center',
-                gap: 10,
-                transition: 'all 0.2s ease',
-                boxShadow: '0 8px 22px rgba(1, 97, 57, 0.38)',
+                gap: 8,
+                transition: 'all 0.25s ease',
+                boxShadow: '0 8px 26px rgba(52, 82, 255, 0.42)',
+                opacity: loading ? 0.7 : 1,
               }}
               onMouseEnter={e => {
                 if (!loading) {
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                  e.currentTarget.style.boxShadow = '0 12px 25px rgba(1, 97, 57, 0.45)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 12px 32px rgba(52, 82, 255, 0.58)';
                 }
               }}
               onMouseLeave={e => {
                 if (!loading) {
-                  e.currentTarget.style.transform = 'translateY(0px)';
-                  e.currentTarget.style.boxShadow = '0 8px 20px rgba(1, 97, 57, 0.35)';
+                  e.currentTarget.style.transform = 'none';
+                  e.currentTarget.style.boxShadow = '0 8px 26px rgba(52, 82, 255, 0.42)';
                 }
               }}
             >
-              {loading ? (
-                <>
-                  <div style={{
-                    width: 18,
-                    height: 18,
-                    borderRadius: '50%',
-                    border: '2px solid rgba(255,255,255,0.3)',
-                    borderTopColor: '#FFFFFF',
-                    animation: 'orbitSpin 0.8s linear infinite'
-                  }} />
-                  Signing in...
-                </>
-              ) : (
-                <>
-                  Sign In <ArrowRight size={19} />
-                </>
+              {loading ? 'Authenticating...' : (
+                <>Sign In to CRM <ArrowRight size={18} /></>
               )}
             </button>
           </form>
+        </div>
+
+        {/* Bottom Platform Notice */}
+        <div style={{
+          textAlign: 'center',
+          marginTop: 24,
+          fontSize: 12,
+          color: 'rgba(255, 255, 255, 0.4)',
+        }}>
+          © {new Date().getFullYear()} HiveRift CRM. All rights reserved.
         </div>
       </div>
     </div>

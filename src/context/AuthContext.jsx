@@ -37,8 +37,8 @@ export function AuthProvider({ children }) {
       text: 'Are you sure you want to logout?',
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#016139',
-      cancelButtonColor: '#9AA7A3',
+      confirmButtonColor: '#3452FF',
+      cancelButtonColor: '#64748B',
       confirmButtonText: 'Yes, Logout',
       cancelButtonText: 'Cancel',
     });
@@ -46,6 +46,7 @@ export function AuthProvider({ children }) {
       try { await authAPI.logout(); } catch {}
       localStorage.clear();
       setUser(null);
+      window.location.href = '/';
     }
   }, []);
 
@@ -65,3 +66,34 @@ export function AuthProvider({ children }) {
 }
 
 export const useAuth = () => useContext(AuthContext);
+
+export function hasMarketingLeadTrackingAccess(user) {
+  if (!user) return false;
+  const role = (user.role || '').toLowerCase().trim();
+  if (['admin', 'management', 'super_admin', 'superadmin'].includes(role) || role.includes('admin') || role.includes('management')) {
+    return true;
+  }
+  if (role === 'marketing' || role === 'digital_marketing') {
+    const dept = (user.department || '').toLowerCase().trim();
+    return dept === 'marketing and lead tracking';
+  }
+  return false;
+}
+
+export function hasTrafficAttributionAccess(user) {
+  if (!user) return false;
+  const role = (user.role || '').toLowerCase().trim();
+  if (
+    ['admin', 'management', 'super_admin', 'superadmin', 'sales', 'sub_admin', 'executive'].includes(role) ||
+    role.includes('admin') ||
+    role.includes('management')
+  ) {
+    return true;
+  }
+  if (role === 'marketing' || role === 'digital_marketing') {
+    const dept = (user.department || '').toLowerCase().trim();
+    const allowedDepts = ['marketing and lead tracking', 'marketing', 'digital marketing'];
+    return allowedDepts.includes(dept) || Boolean(user.isDepartmentHead);
+  }
+  return false;
+}

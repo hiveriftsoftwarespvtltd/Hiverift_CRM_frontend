@@ -9,12 +9,12 @@ const ROLES = [
   { value: 'admin', label: 'SUPER ADMIN (Full Access)', color: 'badge-purple' },
   { value: 'management', label: 'MANAGEMENT', color: 'badge-blue' },
   { value: 'sales', label: 'SALES', color: 'badge-indigo' },
-  { value: 'digital_marketing', label: 'DIGITAL MARKETING', color: 'badge-blue' },
+  { value: 'marketing', label: 'MARKETING', color: 'badge-indigo' },
   { value: 'development', label: 'DEVELOPMENT', color: 'badge-blue' },
   { value: 'hr', label: 'HUMAN RESOURCES (HR)', color: 'badge-purple' },
 ];
 
-const DEPARTMENTS = ['All', 'Sales', 'Digital Marketing', 'Development', 'Human Resources', 'Management', 'Finance'];
+const DEPARTMENTS = ['All', 'Sales', 'Marketing', 'Marketing and Lead Tracking', 'Development', 'Human Resources', 'Management', 'Finance'];
 
 export default function EmployeesPage() {
   const { user: currentUser } = useAuth();
@@ -50,9 +50,22 @@ export default function EmployeesPage() {
     reportingTo: '',
     joiningDate: '',
     isActive: true,
+    dailyWorkingHours: 8,
+    skills: '',
+    canExportMarketingReports: false,
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  // Auto-broadcast capacity sync so Calendar immediately recalculates (Section 4 & 10)
+  const notifyCapacitySync = () => {
+    try {
+      window.dispatchEvent(new CustomEvent('employee-capacity-sync'));
+      localStorage.setItem('employee_capacity_updated_at', Date.now().toString());
+    } catch (e) {
+      console.warn('Failed to dispatch capacity sync event:', e);
+    }
+  };
 
   useEffect(() => {
     fetchUsers();
@@ -86,6 +99,9 @@ export default function EmployeesPage() {
       reportingTo: '',
       joiningDate: new Date().toISOString().split('T')[0],
       isActive: true,
+      dailyWorkingHours: 8,
+      skills: '',
+      canExportMarketingReports: false,
     });
     setError('');
     setShowModal(true);
@@ -94,19 +110,24 @@ export default function EmployeesPage() {
   const openEditModal = (u) => {
     setEditingUser(u);
     setShowPassInModal(false);
+    const normalizedRole = u.role === 'digital_marketing' ? 'marketing' : (u.role || 'sales');
+    const normalizedDept = u.department === 'Digital Marketing' ? 'Marketing' : (u.department || 'Sales');
     setFormData({
       name: u.name || '',
       email: u.email || '',
       password: '',
       phone: u.phone || '',
-      role: u.role || 'sales',
-      department: u.department || 'Sales',
+      role: normalizedRole,
+      department: normalizedDept,
       designation: u.designation || '',
       employeeId: u.employeeId || '',
       isDepartmentHead: !!u.isDepartmentHead,
       reportingTo: u.reportingTo?._id || u.reportingTo || '',
       joiningDate: u.joiningDate ? new Date(u.joiningDate).toISOString().split('T')[0] : '',
       isActive: u.isActive !== undefined ? u.isActive : true,
+      dailyWorkingHours: u.dailyWorkingHours || 8,
+      skills: Array.isArray(u.skills) ? u.skills.join(', ') : (u.skills || ''),
+      canExportMarketingReports: !!u.canExportMarketingReports,
     });
     setError('');
     setShowModal(true);
@@ -116,13 +137,13 @@ export default function EmployeesPage() {
     const { value: newPassword } = await Swal.fire({
       title: `Reset Password`,
       html: `<div style="text-align: left; font-size: 13px; margin-bottom: 8px; color: #475569;">
-        Set a new login password for <b>${u.name}</b> (<span style="color: #016139;">${u.email}</span>):
+        Set a new login password for <b>${u.name}</b> (<span style="color: #3452FF;">${u.email}</span>):
       </div>`,
       input: 'text',
       inputLabel: 'New Login Password (min 6 chars)',
       inputPlaceholder: 'e.g. 123456 or password123',
       showCancelButton: true,
-      confirmButtonColor: '#016139',
+      confirmButtonColor: '#3452FF',
       confirmButtonText: 'Set New Password',
       inputValidator: (val) => {
         if (!val || val.trim().length < 6) {
@@ -138,7 +159,7 @@ export default function EmployeesPage() {
           icon: 'success',
           title: 'Password Updated!',
           text: `Login password for ${u.name} has been set to "${newPassword.trim()}". The user can now log in immediately!`,
-          confirmButtonColor: '#016139',
+          confirmButtonColor: '#3452FF',
         });
         fetchUsers();
       } catch (err) {
@@ -161,13 +182,14 @@ export default function EmployeesPage() {
         : `Remove Department Head status from ${u.name}.`,
       icon: isPromoting ? 'question' : 'warning',
       showCancelButton: true,
-      confirmButtonColor: isPromoting ? '#016139' : '#EF4444',
+      confirmButtonColor: isPromoting ? '#3452FF' : '#EF4444',
       confirmButtonText: isPromoting ? 'Yes, Make Dept Admin' : 'Remove Status',
     });
 
     if (res.isConfirmed) {
       try {
         await usersAPI.update(u._id, { isDepartmentHead: isPromoting });
+        notifyCapacitySync();
         Swal.fire({
           icon: 'success',
           title: isPromoting ? 'Department Admin Assigned!' : 'Status Updated',
@@ -185,6 +207,7 @@ export default function EmployeesPage() {
   const toggleActive = async (u) => {
     try {
       await usersAPI.update(u._id, { isActive: !u.isActive });
+      notifyCapacitySync();
       Swal.fire({
         icon: 'success',
         title: u.isActive ? 'Employee Deactivated' : 'Employee Activated',
@@ -210,6 +233,7 @@ export default function EmployeesPage() {
     if (res.isConfirmed) {
       try {
         await usersAPI.delete(id);
+        notifyCapacitySync();
         Swal.fire({ icon: 'success', title: 'Deleted', timer: 1200, showConfirmButton: false });
         fetchUsers();
       } catch (err) {
@@ -225,6 +249,11 @@ export default function EmployeesPage() {
       setSaving(true);
       const payload = { ...formData };
       payload.email = payload.email.trim().toLowerCase();
+      if (typeof payload.skills === 'string') {
+        payload.skills = payload.skills.split(',').map((s) => s.trim()).filter(Boolean);
+      }
+      payload.dailyWorkingHours = Number(payload.dailyWorkingHours) || 8;
+
       if (editingUser) {
         if (!payload.password || payload.password.trim() === '') {
           delete payload.password;
@@ -233,6 +262,7 @@ export default function EmployeesPage() {
         }
         if (!payload.reportingTo) payload.reportingTo = null;
         await usersAPI.update(editingUser._id, payload);
+        notifyCapacitySync();
         Swal.fire({
           icon: 'success',
           title: 'Employee Updated!',
@@ -244,6 +274,7 @@ export default function EmployeesPage() {
         if (!payload.reportingTo) delete payload.reportingTo;
         if (payload.password) payload.password = payload.password.trim();
         await usersAPI.create(payload);
+        notifyCapacitySync();
         Swal.fire({
           icon: 'success',
           title: 'Employee Added!',
@@ -278,51 +309,134 @@ export default function EmployeesPage() {
       u.role?.toLowerCase().includes(q) ||
       u.employeeId?.toLowerCase().includes(q);
 
-    const matchesDept = departmentFilter === 'All' || u.department?.toLowerCase() === departmentFilter.toLowerCase();
+    const userDeptLower = (u.department || '').toLowerCase();
+    const filterDeptLower = departmentFilter.toLowerCase();
+    const matchesDept =
+      departmentFilter === 'All' ||
+      userDeptLower === filterDeptLower ||
+      (filterDeptLower === 'marketing' && userDeptLower === 'digital marketing');
 
     return matchesSearch && matchesDept;
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, boxSizing: 'border-box' }}>
-      {/* Header */}
-      <div className="page-header" style={{ flexShrink: 0, marginBottom: 16 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, height: 'calc(100vh - 104px)', maxHeight: 'calc(100vh - 104px)', minHeight: 0, minWidth: 0, boxSizing: 'border-box' }}>
+      {/* Emerald Hero Banner */}
+      <div
+        style={{
+          flexShrink: 0,
+          background: 'linear-gradient(135deg, #07090F 0%, #0F172A 54%, #1D35C7 86%, #3452FF 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#FFFFFF',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
+          boxShadow: '0 10px 25px -5px rgba(52, 82, 255, 0.25)',
+        }}
+      >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <h1 className="page-title">Employee Directory & Hierarchy</h1>
-            <span className="badge" style={{ background: '#014D3B', color: '#ffffff', fontWeight: 800, fontSize: 11 }}>
-              RBAC & SUB-ADMINS
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+              Employee Directory &amp; Hierarchy
+            </h1>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.16)',
+                color: '#EEF2FF',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              RBAC &amp; SUB-ADMINS
             </span>
           </div>
-          <p className="page-subtitle">Manage Super Admins, Department Team Leads / Sub-Admins, and Staff Members</p>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#DBEAFE', opacity: 0.95 }}>
+            Manage Super Admins, Department Team Leads / Sub-Admins, and Staff Members
+          </p>
         </div>
+
         {(currentUser?.role === 'admin' || currentUser?.role === 'hr') && (
-          <button className="btn btn-primary" onClick={openCreateModal}>
+          <button
+            className="btn"
+            style={{
+              background: '#FFFFFF',
+              color: '#1D35C7',
+              border: 'none',
+              borderRadius: 10,
+              padding: '9px 16px',
+              fontWeight: 700,
+              fontSize: 13,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              cursor: 'pointer',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+            }}
+            onClick={openCreateModal}
+          >
             <Plus size={16} /> Add Employee
           </button>
         )}
       </div>
 
-      {/* Department Tabs */}
-      <div style={{ flexShrink: 0, marginBottom: 16, overflowX: 'auto', paddingBottom: 4 }}>
-        <div className="status-tabs">
-          {DEPARTMENTS.map((dept) => (
-            <button
-              key={dept}
-              className={`status-tab ${departmentFilter === dept ? 'active' : ''}`}
-              onClick={() => setDepartmentFilter(dept)}
-            >
-              {dept === 'All' ? 'ALL DEPARTMENTS' : dept.toUpperCase()}
-            </button>
-          ))}
+      {/* Main Table Card with Integrated Department Tabs & Search */}
+      <div
+        className="card"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          padding: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          borderRadius: 14,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        }}
+      >
+        {/* Department Tabs Strip */}
+        <div style={{ flexShrink: 0, padding: '10px 14px', borderBottom: '1px solid #E2E8F0', overflowX: 'auto', background: '#FFFFFF' }}>
+          <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+            {DEPARTMENTS.map((dept) => {
+              const isActive = departmentFilter === dept;
+              return (
+                <button
+                  key={dept}
+                  type="button"
+                  onClick={() => setDepartmentFilter(dept)}
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                    border: isActive ? '1px solid #3452FF' : '1px solid transparent',
+                    background: isActive ? '#3452FF' : '#F8FAFC',
+                    color: isActive ? '#FFFFFF' : '#475569',
+                    fontSize: 11.5,
+                    fontWeight: isActive ? 700 : 600,
+                    whiteSpace: 'nowrap',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {dept === 'All' ? 'ALL DEPARTMENTS' : dept.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Main Table Card */}
-      <div className="card" style={{ flex: 1, minHeight: 0, padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {/* Search Header */}
-        <div style={{ flexShrink: 0, padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-          <div className="search-box" style={{ maxWidth: 360, width: '100%' }}>
+        <div style={{ flexShrink: 0, padding: '12px 18px', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+          <div className="search-box" style={{ maxWidth: 380, width: '100%', background: '#FFFFFF' }}>
             <Search size={16} />
             <input
               type="text"
@@ -334,8 +448,8 @@ export default function EmployeesPage() {
             />
           </div>
 
-          <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-            Showing <strong>{filteredUsers.length}</strong> Employees
+          <div style={{ fontSize: 12.5, fontWeight: 600, color: '#64748B' }}>
+            Showing <strong style={{ color: '#0F172A' }}>{filteredUsers.length}</strong> Employees
           </div>
         </div>
 
@@ -374,7 +488,7 @@ export default function EmployeesPage() {
                     const isDeptAdmin = u.isDepartmentHead;
 
                     return (
-                      <tr key={u._id} style={{ background: isSuperAdmin ? '#F0FDF4' : isDeptAdmin ? '#FEFCE8' : 'transparent' }}>
+                      <tr key={u._id} style={{ background: isSuperAdmin ? '#F5F7FF' : isDeptAdmin ? '#FEFCE8' : 'transparent' }}>
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                             <div
@@ -382,7 +496,7 @@ export default function EmployeesPage() {
                                 width: 38,
                                 height: 38,
                                 borderRadius: '50%',
-                                background: isSuperAdmin ? '#014D3B' : isDeptAdmin ? '#F59E0B' : 'var(--primary-light)',
+                                background: isSuperAdmin ? '#1D35C7' : isDeptAdmin ? '#F59E0B' : 'var(--primary-light)',
                                 color: isSuperAdmin || isDeptAdmin ? '#ffffff' : 'var(--primary)',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -400,7 +514,7 @@ export default function EmployeesPage() {
                                   {u.name}
                                 </span>
                                 {isSuperAdmin && (
-                                  <span style={{ fontSize: 10, background: '#014D3B', color: '#ffffff', padding: '1px 6px', borderRadius: 4, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                                  <span style={{ fontSize: 10, background: '#1D35C7', color: '#ffffff', padding: '1px 6px', borderRadius: 4, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                                     SUPER ADMIN <Crown size={10} />
                                   </span>
                                 )}
@@ -412,7 +526,7 @@ export default function EmployeesPage() {
                               </div>
                               <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>{u.email}</div>
                               {u.designation && (
-                                <div style={{ fontSize: 11.5, color: '#016139', fontWeight: 600, marginTop: 2 }}>
+                                <div style={{ fontSize: 11.5, color: '#3452FF', fontWeight: 600, marginTop: 2 }}>
                                   {u.designation}
                                 </div>
                               )}
@@ -424,7 +538,7 @@ export default function EmployeesPage() {
                             <span className={`badge ${isSuperAdmin ? 'badge-purple' : 'badge-blue'}`} style={{ textTransform: 'uppercase', fontWeight: 700, width: 'fit-content' }}>
                               {u.role}
                             </span>
-                            <span style={{ fontSize: 11, color: isSuperAdmin ? '#016139' : isDeptAdmin ? '#B45309' : 'var(--text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                            <span style={{ fontSize: 11, color: isSuperAdmin ? '#3452FF' : isDeptAdmin ? '#B45309' : 'var(--text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
                               {isSuperAdmin ? (
                                 <><Crown size={11} /> Full System Controller</>
                               ) : isDeptAdmin ? (
@@ -440,7 +554,7 @@ export default function EmployeesPage() {
                         </td>
                         <td>
                           {isSuperAdmin ? (
-                            <span style={{ fontSize: 12, color: '#016139', fontWeight: 700 }}>Top Level (None)</span>
+                            <span style={{ fontSize: 12, color: '#3452FF', fontWeight: 700 }}>Top Level (None)</span>
                           ) : u.reportingTo ? (
                             <div>
                               <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-heading)' }}>
@@ -458,8 +572,8 @@ export default function EmployeesPage() {
                           <span
                             className="badge"
                             style={{
-                              background: u.isActive ? '#E9F8F1' : '#FFF0F0',
-                              color: u.isActive ? '#10B981' : '#EF4444',
+                              background: u.isActive ? '#EEF2FF' : '#FFF0F0',
+                              color: u.isActive ? '#3452FF' : '#EF4444',
                               fontWeight: 700,
                             }}
                           >
@@ -502,7 +616,7 @@ export default function EmployeesPage() {
                                   fontSize: 11.5,
                                   fontWeight: 600,
                                   background: 'transparent',
-                                  border: '1px solid #CBD8D3',
+                                  border: '1px solid #CBD5E1',
                                   color: 'var(--text-body)',
                                   cursor: 'pointer',
                                 }}
@@ -668,7 +782,29 @@ export default function EmployeesPage() {
                       required
                       className="form-select"
                       value={formData.role}
-                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                      onChange={(e) => {
+                        const nextRole = e.target.value;
+                        const keepMarketingDept =
+                          nextRole === 'marketing' &&
+                          (formData.department === 'Marketing' ||
+                            formData.department === 'Marketing and Lead Tracking');
+                        setFormData({
+                          ...formData,
+                          role: nextRole,
+                          department:
+                            nextRole === 'marketing'
+                              ? keepMarketingDept
+                                ? formData.department
+                                : 'Marketing'
+                              : formData.department,
+                          canExportMarketingReports:
+                            nextRole === 'marketing' &&
+                            (keepMarketingDept ? formData.department : 'Marketing') ===
+                              'Marketing and Lead Tracking'
+                              ? formData.canExportMarketingReports
+                              : false,
+                        });
+                      }}
                     >
                       {ROLES.map((r) => (
                         <option key={r.value} value={r.value}>
@@ -683,7 +819,17 @@ export default function EmployeesPage() {
                     <select
                       className="form-select"
                       value={formData.department}
-                      onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                      onChange={(e) => {
+                        const nextDept = e.target.value;
+                        setFormData({
+                          ...formData,
+                          department: nextDept,
+                          canExportMarketingReports:
+                            nextDept === 'Marketing and Lead Tracking'
+                              ? formData.canExportMarketingReports
+                              : false,
+                        });
+                      }}
                     >
                       {DEPARTMENTS.filter(d => d !== 'All').map((d) => (
                         <option key={d} value={d}>
@@ -711,7 +857,7 @@ export default function EmployeesPage() {
                     type="checkbox"
                     checked={formData.isDepartmentHead}
                     onChange={(e) => setFormData({ ...formData, isDepartmentHead: e.target.checked })}
-                    style={{ width: 18, height: 18, accentColor: '#016139', cursor: 'pointer' }}
+                    style={{ width: 18, height: 18, accentColor: '#3452FF', cursor: 'pointer' }}
                   />
                   <div>
                     <div style={{ fontWeight: 700, fontSize: 13.5, color: '#0F172A', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -722,6 +868,45 @@ export default function EmployeesPage() {
                     </div>
                   </div>
                 </div>
+
+                {formData.role === 'marketing' && formData.department === 'Marketing and Lead Tracking' && (
+                  <div
+                    style={{
+                      background: formData.canExportMarketingReports ? '#EEF2FF' : '#F8FAFC',
+                      border: `1.5px solid ${formData.canExportMarketingReports ? '#3452FF' : '#E2E8F0'}`,
+                      borderRadius: 10,
+                      padding: '12px 16px',
+                      marginBottom: 16,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 12,
+                      cursor: 'pointer',
+                    }}
+                    onClick={() =>
+                      setFormData({
+                        ...formData,
+                        canExportMarketingReports: !formData.canExportMarketingReports,
+                      })
+                    }
+                  >
+                    <input
+                      type="checkbox"
+                      checked={!!formData.canExportMarketingReports}
+                      onChange={(e) =>
+                        setFormData({ ...formData, canExportMarketingReports: e.target.checked })
+                      }
+                      style={{ width: 18, height: 18, accentColor: '#3452FF', cursor: 'pointer' }}
+                    />
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 13.5, color: '#0F172A' }}>
+                        Allow Anonymised Marketing CSV Export
+                      </div>
+                      <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
+                        Enables downloading anonymised lead & campaign CSV reports (never exports customer PII).
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid-2">
                   <div className="form-group">
@@ -772,6 +957,38 @@ export default function EmployeesPage() {
                       value={formData.joiningDate}
                       onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
                     />
+                  </div>
+                </div>
+
+                <div className="grid-2">
+                  <div className="form-group">
+                    <label className="form-label">Daily Working Hours (Capacity)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="16"
+                      className="form-input"
+                      placeholder="8"
+                      value={formData.dailyWorkingHours}
+                      onChange={(e) => setFormData({ ...formData, dailyWorkingHours: e.target.value })}
+                    />
+                    <small style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>
+                      Standard daily capacity for planning (default: 8 hrs)
+                    </small>
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Skills & Tech Stack (comma separated)</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="e.g. React, Node.js, UI/UX, SEO"
+                      value={formData.skills}
+                      onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
+                    />
+                    <small style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>
+                      Used for project assignment & hiring forecasts
+                    </small>
                   </div>
                 </div>
               </div>

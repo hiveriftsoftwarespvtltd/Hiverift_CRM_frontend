@@ -604,13 +604,13 @@ export default function ProposalCanvasModal({
   // Save handler
   const handleSave = async () => {
     if (targetType === 'lead' && !selectedLeadId) {
-      return Swal.fire({ icon: 'warning', title: 'Please select a Sales Lead', confirmButtonColor: '#016139' });
+      return Swal.fire({ icon: 'warning', title: 'Please select a Sales Lead', confirmButtonColor: '#3452FF' });
     }
     if (targetType === 'client' && !selectedClientId) {
-      return Swal.fire({ icon: 'warning', title: 'Please select a Converted Client', confirmButtonColor: '#016139' });
+      return Swal.fire({ icon: 'warning', title: 'Please select a Converted Client', confirmButtonColor: '#3452FF' });
     }
     if (services.length === 0 || !services[0].name.trim()) {
-      return Swal.fire({ icon: 'warning', title: 'Please add at least one deliverable item', confirmButtonColor: '#016139' });
+      return Swal.fire({ icon: 'warning', title: 'Please add at least one deliverable item', confirmButtonColor: '#3452FF' });
     }
 
     setSaving(true);
@@ -955,7 +955,7 @@ export default function ProposalCanvasModal({
               }}
             >
               {isEditing ? <Eye size={14} /> : <Edit3 size={14} />}
-              {isEditing ? 'View Clean Preview' : '✏️ Edit Content & Headings'}
+              {isEditing ? 'View Clean Preview' : 'Edit Content & Headings'}
             </button>
 
             {/* Save Button in Edit Mode */}
@@ -1216,7 +1216,7 @@ export default function ProposalCanvasModal({
                         if (!tpl) return null;
                         return (
                           <option key={tpl.id} value={tpl.id}>
-                            📄 {tpl.title}
+                            {tpl.title}
                           </option>
                         );
                       })}
@@ -1508,7 +1508,7 @@ export default function ProposalCanvasModal({
               {templateType === 'custom_web_app' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1517,12 +1517,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Unlike a standard website, the proposed web application can include custom business functionality, user roles, administrative controls, workflows, integrations, automation and scalable architecture according to the approved project scope.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build a secure and scalable web-based business solution that simplifies operations, centralizes information and supports the client's specific business workflows.
                   </div>
 
                   {/* 2. CORE APPLICATION CAPABILITIES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. CORE APPLICATION CAPABILITIES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1544,7 +1544,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. CUSTOM BUSINESS FUNCTIONALITY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. CUSTOM BUSINESS FUNCTIONALITY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1565,7 +1565,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 4. USER ROLES & PERMISSIONS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. USER ROLES & PERMISSIONS
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1592,7 +1592,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 5. ADMIN PANEL */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. ADMIN PANEL
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1612,7 +1612,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. BUSINESS WORKFLOWS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. BUSINESS WORKFLOWS
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1631,7 +1631,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 7. INTEGRATIONS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. INTEGRATIONS
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1649,12 +1649,12 @@ export default function ProposalCanvasModal({
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping / Logistics APIs</li>
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other Third-Party APIs</li>
                   </ul>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Third-party subscription, API, transaction or usage charges are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 8. AUTOMATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. AUTOMATION
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1673,7 +1673,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. SECURITY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. SECURITY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1690,7 +1690,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 10. SCALABILITY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. SCALABILITY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1708,7 +1708,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. APPLICATION DASHBOARDS & REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. APPLICATION DASHBOARDS & REPORTING
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1725,7 +1725,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 12. TECHNOLOGY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. TECHNOLOGY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1743,7 +1743,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 13. TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -1768,7 +1768,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 14. HOSTING & TECHNICAL SUPPORT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. HOSTING & TECHNICAL SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -1790,14 +1790,14 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package and infrastructure requirements.</p>
 
                   {/* 15. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'ecommerce_website' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1806,12 +1806,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The proposed solution will provide the business with a complete online shopping platform where customers can discover products, view product details, add items to cart, place orders, make online payments and receive order-related communication.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build a scalable online store focused on <strong>product discovery, customer experience, secure transactions and online sales.</strong>
                   </div>
 
                   {/* 2. E-COMMERCE FEATURES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. E-COMMERCE FEATURES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1842,7 +1842,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. PROPOSED WEBSITE STRUCTURE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. PROPOSED WEBSITE STRUCTURE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -1871,7 +1871,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 4. PRODUCT MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. PRODUCT MANAGEMENT
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1894,7 +1894,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. SHOPPING CART & CHECKOUT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. SHOPPING CART &amp; CHECKOUT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1914,7 +1914,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. PAYMENT GATEWAY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. PAYMENT GATEWAY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1928,12 +1928,12 @@ export default function ProposalCanvasModal({
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Wallets, where supported</li>
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Cash on Delivery, where applicable</li>
                   </ul>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Payment gateway account setup, transaction charges and third-party gateway fees are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 7. ORDER MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. ORDER MANAGEMENT
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -1952,7 +1952,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. CUSTOMER ACCOUNT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. CUSTOMER ACCOUNT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1967,7 +1967,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. ADMIN & CONTENT MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. ADMIN &amp; CONTENT MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1987,7 +1987,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 10. SHIPPING & DELIVERY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. SHIPPING &amp; DELIVERY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2004,7 +2004,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. SEO & PERFORMANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. SEO &amp; PERFORMANCE
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2025,7 +2025,7 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}><strong>Note:</strong> Ongoing SEO and ranking services are available separately.</p>
 
                   {/* 12. SECURITY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. SECURITY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2038,7 +2038,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 13. TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2063,7 +2063,7 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>Timeline depends on product volume, integrations, content availability and client approvals. The timeline starts after advance payment and receipt of required materials.</p>
 
                   {/* 14. HOSTING & SUPPORT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. HOSTING &amp; SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2085,14 +2085,14 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package.</p>
 
                   {/* 15. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'it_software_dev' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2101,12 +2101,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Solutions are planned according to the client's business objectives, required functionality, technology requirements, user roles, integrations, security requirements and future scalability.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Deliver a reliable, secure and scalable technology solution that supports the client's business operations and digital growth.
                   </div>
 
                   {/* 2. IT & SOFTWARE SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. IT &amp; SOFTWARE SERVICES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2127,7 +2127,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. SOFTWARE DEVELOPMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. SOFTWARE DEVELOPMENT
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2147,7 +2147,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 4. WEB APPLICATION DEVELOPMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. WEB APPLICATION DEVELOPMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2164,7 +2164,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. MOBILE APPLICATION DEVELOPMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. MOBILE APPLICATION DEVELOPMENT
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2181,7 +2181,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. BUSINESS FUNCTIONALITY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. BUSINESS FUNCTIONALITY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2202,7 +2202,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 7. USER ROLES & ADMIN PANEL */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. USER ROLES &amp; ADMIN PANEL
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2226,7 +2226,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 8. API & THIRD-PARTY INTEGRATIONS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. API &amp; THIRD-PARTY INTEGRATIONS
                   </div>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2241,12 +2241,12 @@ export default function ProposalCanvasModal({
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Shipping / Logistics APIs</li>
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Other Approved APIs</li>
                   </ul>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Third-party subscription, API, transaction or usage charges are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 9. AUTOMATION & WORKFLOWS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. AUTOMATION &amp; WORKFLOWS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2262,7 +2262,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 10. SECURITY & DATA PROTECTION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. SECURITY &amp; DATA PROTECTION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2278,7 +2278,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. DASHBOARDS & REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. DASHBOARDS &amp; REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2293,7 +2293,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 12. TECHNOLOGY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. TECHNOLOGY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2312,7 +2312,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 13. PROJECT PROCESS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. PROJECT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -2335,18 +2335,18 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 14. TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. TIMELINE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The project timeline will depend on the approved scope, number of modules, integrations, design requirements, testing requirements and client approvals.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Estimated Timeline:</strong> Final timeline will be provided after requirement analysis and confirmation of the technical scope.
                   </div>
 
                   {/* 15. HOSTING & TECHNICAL SUPPORT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. HOSTING &amp; TECHNICAL SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2368,14 +2368,14 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to selected infrastructure and quotation.</p>
 
                   {/* 16. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'landing_page' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2384,12 +2384,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The landing page will be designed around a specific business objective such as lead generation, service promotion, product promotion, advertising campaigns, event registration, consultation requests or customer enquiries.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Create a focused digital experience that communicates the offer clearly and encourages visitors to take a specific <strong>Call-to-Action (CTA)</strong>.
                   </div>
 
                   {/* 2. KEY FEATURES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. KEY FEATURES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2416,7 +2416,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. LANDING PAGE STRUCTURE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. LANDING PAGE STRUCTURE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -2442,7 +2442,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 4. LEAD GENERATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. LEAD GENERATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2457,7 +2457,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. FORM & ENQUIRY MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. FORM &amp; ENQUIRY MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2474,7 +2474,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 6. WHATSAPP & COMMUNICATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. WHATSAPP &amp; COMMUNICATION
                   </div>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2485,12 +2485,12 @@ export default function ProposalCanvasModal({
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Social Media Links</li>
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Google Maps, where required</li>
                   </ul>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> WhatsApp Business API, SMS, CRM or other third-party service charges are separate unless specifically included in the quotation.
                   </div>
 
                   {/* 7. ADVERTISING CAMPAIGN SUPPORT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. ADVERTISING CAMPAIGN SUPPORT
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2507,7 +2507,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 8. SEO & PERFORMANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. SEO &amp; PERFORMANCE
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2525,7 +2525,7 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}><strong>Note:</strong> Ongoing SEO and ranking services are available separately.</p>
 
                   {/* 9. TECHNOLOGY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. TECHNOLOGY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2533,7 +2533,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 10. TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2556,7 +2556,7 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>Timeline starts after advance payment and receipt of all required content, images and campaign information.</p>
 
                   {/* 11. HOSTING & SUPPORT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. HOSTING &amp; SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2577,14 +2577,14 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package.</p>
 
                   {/* 12. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'portfolio_website' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2593,12 +2593,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The website will be customized according to the client's business and can be used to showcase products, services, portfolio/projects, achievements, testimonials, gallery and business information.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build a professional digital presence focused on <strong>brand presentation, product/service showcasing and lead generation.</strong>
                   </div>
 
                   {/* 2. KEY FEATURES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. KEY FEATURES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2625,7 +2625,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. WEBSITE STRUCTURE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. WEBSITE STRUCTURE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2653,7 +2653,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 4. PRODUCT SHOWCASE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. PRODUCT SHOWCASE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2669,12 +2669,12 @@ export default function ProposalCanvasModal({
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Request a Quote</li>
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>WhatsApp Enquiry</li>
                   </ul>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> This is a product showcase/catalogue, not an e-commerce store. Online payment, cart, checkout and order management are separate requirements.
                   </div>
 
                   {/* 5. SERVICE SHOWCASE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. SERVICE SHOWCASE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2691,7 +2691,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. PORTFOLIO / PROJECT SHOWCASE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. PORTFOLIO / PROJECT SHOWCASE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2708,7 +2708,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 7. ADMIN & CONTENT MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. ADMIN &amp; CONTENT MANAGEMENT
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2726,7 +2726,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. LEAD GENERATION & COMMUNICATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. LEAD GENERATION &amp; COMMUNICATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2742,7 +2742,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. SEO & PERFORMANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. SEO &amp; PERFORMANCE
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2761,7 +2761,7 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}><strong>Note:</strong> Ongoing SEO and ranking services are available separately.</p>
 
                   {/* 10. TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. TIMELINE
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2785,7 +2785,7 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>Timeline starts after advance payment and receipt of all required content/materials.</p>
 
                   {/* 11. HOSTING & SUPPORT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. HOSTING &amp; SUPPORT
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2807,14 +2807,14 @@ export default function ProposalCanvasModal({
                   <p style={{ fontSize: 12.5, color: '#64748b', fontStyle: 'italic', margin: '0 0 20px 0' }}>*Subject to the selected quotation/package.</p>
 
                   {/* 12. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'facebook_instagram_ads' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2823,12 +2823,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The service is designed to help businesses promote their products, services, offers or brand through paid social advertising, with a focus on relevant audience targeting, lead generation, campaign optimization and measurable performance.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Create and manage targeted Facebook &amp; Instagram advertising campaigns focused on <strong>reach, engagement, leads, enquiries, conversions or sales</strong> according to the approved campaign objective.
                   </div>
 
                   {/* 2. CAMPAIGN MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. CAMPAIGN MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2847,7 +2847,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -2866,12 +2866,12 @@ export default function ProposalCanvasModal({
                       <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Hashtag Strategy</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Optimized</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Industry-relevant hashtags designed to support maximum reach</td></tr>
                     </tbody>
                   </table>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> These monthly social media deliverables cover organic content and engagement. Paid advertising spend and campaign management are handled separately according to the approved scope.
                   </div>
 
                   {/* 4. FACEBOOK & INSTAGRAM AD FORMATS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. FACEBOOK &amp; INSTAGRAM AD FORMATS
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2891,7 +2891,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. TARGETING & AUDIENCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. TARGETING &amp; AUDIENCE
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2906,7 +2906,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. CREATIVE & AD COPY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CREATIVE &amp; AD COPY
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2926,7 +2926,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 7. LEAD GENERATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. LEAD GENERATION
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2943,7 +2943,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. TRACKING & SETUP */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. TRACKING &amp; SETUP
                   </div>
                   <ul style={{ margin: '0 0 14px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2955,12 +2955,12 @@ export default function ProposalCanvasModal({
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Campaign Tracking</li>
                     <li contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '2px 6px' : '0', borderRadius: isEditing ? 4 : 0, marginBottom: isEditing ? 3 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>UTM Tracking, where required</li>
                   </ul>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Availability of tracking features depends on the client's website, Meta account configuration, permissions and applicable platform requirements.
                   </div>
 
                   {/* 9. CAMPAIGN OPTIMIZATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. CAMPAIGN OPTIMIZATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -2975,7 +2975,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 10. REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. REPORTING
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -2995,7 +2995,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. CAMPAIGN MANAGEMENT PROCESS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. CAMPAIGN MANAGEMENT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3018,25 +3018,25 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 12. CAMPAIGN DURATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. CAMPAIGN DURATION
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Campaign duration will be based on the approved package, advertising strategy and business requirements.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Recommended Approach:</strong> Allow sufficient campaign time and budget for meaningful testing, optimization and performance evaluation. Results vary based on industry, offer, audience, creative quality, competition, landing page experience and advertising budget.
                   </div>
 
                   {/* 13. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'google_ads' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3045,12 +3045,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The service is designed to help businesses reach users actively searching for relevant products or services through paid search and other suitable Google advertising channels, with a focus on qualified traffic, enquiries, leads, conversions and measurable performance.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build and manage targeted Google Ads campaigns focused on <strong>qualified traffic, leads, enquiries, conversions or sales</strong> according to the approved campaign objective.
                   </div>
 
                   {/* 2. GOOGLE ADS CAMPAIGN MANAGEMENT */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. GOOGLE ADS CAMPAIGN MANAGEMENT
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3070,7 +3070,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -3090,12 +3090,12 @@ export default function ProposalCanvasModal({
                       <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary with key campaign metrics and observations</td></tr>
                     </tbody>
                   </table>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> The exact number of campaigns, ad groups, keywords, ads and landing pages will depend on the approved scope and advertising budget.
                   </div>
 
                   {/* 4. GOOGLE ADS CAMPAIGN TYPES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. GOOGLE ADS CAMPAIGN TYPES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3109,7 +3109,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. KEYWORD & SEARCH STRATEGY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. KEYWORD &amp; SEARCH STRATEGY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3125,7 +3125,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. AD COPY & CREATIVE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. AD COPY &amp; CREATIVE
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3138,7 +3138,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 7. TARGETING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. TARGETING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3152,7 +3152,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. CONVERSION TRACKING & SETUP */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. CONVERSION TRACKING &amp; SETUP
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3167,7 +3167,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. LANDING PAGE & CONVERSION EXPERIENCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. LANDING PAGE &amp; CONVERSION EXPERIENCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3186,7 +3186,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 10. CAMPAIGN OPTIMIZATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. CAMPAIGN OPTIMIZATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3203,7 +3203,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3220,7 +3220,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 12. CAMPAIGN MANAGEMENT PROCESS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. CAMPAIGN MANAGEMENT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3244,25 +3244,25 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 13. CAMPAIGN DURATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. CAMPAIGN DURATION
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Campaign duration will be based on the approved package, advertising strategy and business requirements.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Recommended Approach:</strong> Allow sufficient campaign time and budget for meaningful testing, optimization and performance evaluation. Results vary based on industry, competition, search demand, offer quality, landing page experience and advertising budget.
                   </div>
 
                   {/* 14. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'multi_platform_ads' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3271,12 +3271,12 @@ export default function ProposalCanvasModal({
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 16px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     The campaign strategy will use the most relevant advertising platforms according to the client's business objectives, target audience, industry, geography and approved advertising budget.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build an integrated paid advertising strategy focused on <strong>qualified traffic, leads, enquiries, conversions, sales or brand awareness</strong>.
                   </div>
 
                   {/* 2. ADVERTISING PLATFORMS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. ADVERTISING PLATFORMS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3295,7 +3295,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <p style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a', margin: '0 0 8px 0' }}>Social Media Content</p>
@@ -3335,12 +3335,12 @@ export default function ProposalCanvasModal({
                       <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary with key metrics and recommendations</td></tr>
                     </tbody>
                   </table>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> The exact number of campaigns, ad sets/ad groups, creatives, keywords, audiences and platforms will depend on the approved scope and advertising budget.
                   </div>
 
                   {/* 4. CAMPAIGN OBJECTIVES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. CAMPAIGN OBJECTIVES
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3356,7 +3356,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. AUDIENCE & TARGETING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. AUDIENCE &amp; TARGETING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3373,7 +3373,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. CREATIVE & AD COPY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CREATIVE &amp; AD COPY
                   </div>
                   <ul style={{ margin: '0 0 12px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3393,7 +3393,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 7. TRACKING & CONVERSION SETUP */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. TRACKING &amp; CONVERSION SETUP
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3409,7 +3409,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. CAMPAIGN OPTIMIZATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. CAMPAIGN OPTIMIZATION
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3427,7 +3427,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. REMARKETING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. REMARKETING
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3442,7 +3442,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 10. REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3460,7 +3460,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. CAMPAIGN MANAGEMENT PROCESS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. CAMPAIGN MANAGEMENT PROCESS
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3482,36 +3482,36 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 12. CAMPAIGN DURATION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. CAMPAIGN DURATION
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     Campaign duration will be based on the approved package, advertising strategy, campaign objective and business requirements.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Recommended Approach:</strong> Allow sufficient campaign time and budget for testing, optimization and performance evaluation. Results vary based on industry, competition, audience, offer quality, creative quality, landing page experience and advertising budget.
                   </div>
 
                   {/* 13. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'seo_local_lead_gen' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes a comprehensive <strong>SEO, Local SEO &amp; Lead Generation</strong> program for <strong>{displayClientHeading || '[Client / Company Name]'}</strong> to improve organic visibility, relevant traffic, local search presence, enquiries and long-term search performance.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build sustainable organic growth through technical SEO, keyword strategy, content optimization, local search optimization, authority building and conversion-focused lead generation.
                   </div>
 
                   {/* 2. SEO & GROWTH STRATEGY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. SEO &amp; GROWTH STRATEGY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3531,7 +3531,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13, border: '1px solid #198754' }}>
@@ -3553,12 +3553,12 @@ export default function ProposalCanvasModal({
                       <tr><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', fontWeight: 600, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Reporting</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Monthly</td><td contentEditable={isEditing} suppressContentEditableWarning={true} style={{ border: isEditing ? '1px dashed #198754' : '1px solid #198754', padding: '8px 12px', outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>Performance summary, keyword movement, traffic, leads and recommendations.</td></tr>
                     </tbody>
                   </table>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', borderLeft: '5px solid #ffc107', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#fff3cd', padding: 14, margin: '0 0 24px 0', borderRadius: 6, fontSize: 13, color: '#66512c', lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #ffc107', outline: 'none' }}>
                     <strong>Note:</strong> Exact monthly quantities for keywords, pages, blogs, backlinks and other deliverables will be defined in the final quotation according to the selected package.
                   </div>
 
                   {/* 4. ON-PAGE SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. ON-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3575,7 +3575,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. TECHNICAL SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. TECHNICAL SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3593,7 +3593,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. CONTENT & KEYWORD GROWTH */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CONTENT &amp; KEYWORD GROWTH
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3609,7 +3609,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 7. LOCAL SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. LOCAL SEO
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3628,7 +3628,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. OFF-PAGE SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. OFF-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3641,7 +3641,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. LEAD GENERATION & CONVERSION */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. LEAD GENERATION &amp; CONVERSION
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3659,7 +3659,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 10. ANALYTICS & REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. ANALYTICS &amp; REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3675,7 +3675,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 11. GROWTH APPROACH */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. GROWTH APPROACH
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3683,36 +3683,36 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 12. PROJECT TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. PROJECT TIMELINE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     SEO is a continuous growth activity. Initial technical and strategic work may be completed during the first month, followed by ongoing optimization, content development, local SEO and authority-building activities.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Estimated Approach:</strong> Final milestones and delivery timelines will be confirmed according to the selected package, website condition, number of pages, target locations and approved scope.
                   </div>
 
                   {/* 13. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. COMMERCIALS
                   </div>
                 </>
               ) : templateType === 'seo_growth_marketing' ? (
                 <>
                   {/* 1. PROJECT OVERVIEW */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     1. PROJECT OVERVIEW
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
                     HiveRift Softwares Pvt. Ltd. proposes a structured <strong>SEO &amp; Growth Marketing</strong> program for <strong>{displayClientHeading || '[Client / Company Name]'}</strong> to improve organic visibility, relevant traffic, enquiries and long-term search performance.
                   </p>
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ background: '#e9f7ef', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.6, border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', outline: 'none' }}>
                     <strong>Primary Objective:</strong> Build sustainable organic growth through technical SEO, keyword strategy, content optimization, authority building and performance monitoring.
                   </div>
 
                   {/* 2. SEO STRATEGY */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     2. SEO STRATEGY
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3729,7 +3729,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 3. MONTHLY DELIVERABLES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     3. MONTHLY DELIVERABLES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -3751,7 +3751,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 4. ON-PAGE SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     4. ON-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3767,7 +3767,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 5. TECHNICAL SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     5. TECHNICAL SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3784,7 +3784,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 6. CONTENT & KEYWORD GROWTH */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     6. CONTENT &amp; KEYWORD GROWTH
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3798,7 +3798,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 7. OFF-PAGE SEO */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     7. OFF-PAGE SEO
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3810,7 +3810,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 8. ANALYTICS & REPORTING */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     8. ANALYTICS &amp; REPORTING
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -3825,7 +3825,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 9. GROWTH APPROACH */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     9. GROWTH APPROACH
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3833,7 +3833,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 10. TIMELINE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     10. TIMELINE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 20px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -3841,7 +3841,7 @@ export default function ProposalCanvasModal({
                   </p>
 
                   {/* 11. COMMERCIALS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     11. COMMERCIALS
                   </div>
                 </>
@@ -4398,7 +4398,7 @@ export default function ProposalCanvasModal({
               {templateType === 'custom_web_app' && (
                 <>
                   {/* 16. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4426,7 +4426,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 17. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4443,7 +4443,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 18. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4453,7 +4453,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 19. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4472,7 +4472,7 @@ export default function ProposalCanvasModal({
               {templateType === 'ecommerce_website' && (
                 <>
                   {/* 16. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4503,7 +4503,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 17. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4523,7 +4523,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 18. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4534,7 +4534,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 19. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4553,7 +4553,7 @@ export default function ProposalCanvasModal({
               {templateType === 'it_software_dev' && (
                 <>
                   {/* 17. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4581,7 +4581,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 18. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4598,7 +4598,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 19. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4608,7 +4608,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 20. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     20. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4627,7 +4627,7 @@ export default function ProposalCanvasModal({
               {templateType === 'landing_page' && (
                 <>
                   {/* 13. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4654,7 +4654,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 14. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4672,7 +4672,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 15. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4682,7 +4682,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 16. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4701,7 +4701,7 @@ export default function ProposalCanvasModal({
               {templateType === 'portfolio_website' && (
                 <>
                   {/* 13. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4730,7 +4730,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 14. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4749,7 +4749,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 15. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4759,7 +4759,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 16. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4778,7 +4778,7 @@ export default function ProposalCanvasModal({
               {templateType === 'facebook_instagram_ads' && (
                 <>
                   {/* 14. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4805,7 +4805,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 15. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4823,7 +4823,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 16. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4833,7 +4833,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 17. CLIENT REQUIREMENTS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4849,7 +4849,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 18. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4869,7 +4869,7 @@ export default function ProposalCanvasModal({
               {templateType === 'google_ads' && (
                 <>
                   {/* 15. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4897,7 +4897,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 16. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4914,7 +4914,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 17. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -4924,7 +4924,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 18. CLIENT REQUIREMENTS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -4940,7 +4940,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 19. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     19. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -4960,7 +4960,7 @@ export default function ProposalCanvasModal({
               {templateType === 'multi_platform_ads' && (
                 <>
                   {/* 14. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -4987,7 +4987,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 15. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -5005,7 +5005,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 16. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -5015,7 +5015,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 17. CLIENT REQUIREMENTS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -5034,7 +5034,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 18. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -5054,7 +5054,7 @@ export default function ProposalCanvasModal({
               {templateType === 'seo_local_lead_gen' && (
                 <>
                   {/* 14. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -5080,7 +5080,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 15. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -5095,7 +5095,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 16. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     16. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -5105,7 +5105,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 17. CLIENT REQUIREMENTS */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     17. CLIENT REQUIREMENTS
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -5121,7 +5121,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 18. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     18. ACCEPTANCE
                   </div>
                   <p contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 13.5, lineHeight: 1.7, color: '#334155', margin: '0 0 12px 0', border: isEditing ? '1px dashed #198754' : 'none', padding: isEditing ? '4px 8px' : '0', borderRadius: isEditing ? 4 : 0, outline: 'none', background: isEditing ? '#f8fafc' : 'transparent' }}>
@@ -5141,7 +5141,7 @@ export default function ProposalCanvasModal({
               {templateType === 'seo_growth_marketing' && (
                 <>
                   {/* 12. OPTIONAL SERVICES */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     12. OPTIONAL SERVICES
                   </div>
                   <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 20, fontSize: 13, border: '1px solid #198754' }}>
@@ -5164,7 +5164,7 @@ export default function ProposalCanvasModal({
                   </table>
 
                   {/* 13. NOT INCLUDED */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     13. NOT INCLUDED
                   </div>
                   <ul style={{ margin: '0 0 20px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -5177,7 +5177,7 @@ export default function ProposalCanvasModal({
                   </ul>
 
                   {/* 14. IMPORTANT NOTE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     14. IMPORTANT NOTE
                   </div>
                   <div style={{ background: '#e9f7ef', borderLeft: '5px solid #198754', padding: 16, margin: '15px 0 24px 0', borderRadius: 6, fontSize: 13.5, lineHeight: 1.7 }}>
@@ -5185,7 +5185,7 @@ export default function ProposalCanvasModal({
                   </div>
 
                   {/* 15. ACCEPTANCE */}
-                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, paddingLeft: 10, borderLeft: '5px solid #198754', color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
+                  <div contentEditable={isEditing} suppressContentEditableWarning={true} style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 10, color: '#111', border: isEditing ? '1px dashed #198754' : 'none', borderLeft: '5px solid #198754', borderRadius: isEditing ? 4 : 0, outline: 'none', padding: isEditing ? '4px 8px' : '0 0 0 10px' }}>
                     15. ACCEPTANCE
                   </div>
                   <ol style={{ margin: '0 0 24px 0', paddingLeft: 20, fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>

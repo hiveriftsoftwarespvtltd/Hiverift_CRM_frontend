@@ -10,7 +10,7 @@ const SAMPLE_HEADERS = [
   'Name', 'Company', 'Phone', 'WhatsApp', 'Email', 'City', 'Source', 'Requirement', 'Estimated Value', 'Status'
 ];
 
-const VALID_SOURCES = ['facebook', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
+const VALID_SOURCES = ['Facebook Ads', 'META', 'google', 'website', 'referral', 'calling', 'whatsapp', 'other'];
 const VALID_STATUSES = ['new', 'assigned', 'contacted', 'interested', 'requirement', 'quotation', 'negotiation', 'won', 'lost'];
 
 export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSuccess, currentUser }) {
@@ -76,16 +76,34 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
       return '';
     };
 
-    const name = getVal(['name', 'client name', 'contact name', 'full name', 'lead name', 'customer name']);
+    const stripMetaPrefix = (val) => {
+      if (!val) return '';
+      return String(val).trim().replace(/^(?:l|c|as|ag|f):/i, '').trim();
+    };
+
+    const name = getVal(['name', 'client name', 'contact name', 'full name', 'full_name', 'lead name', 'customer name']);
     const company = getVal(['company', 'company name', 'organization', 'business', 'business name']);
-    const rawPhone = getVal(['phone', 'mobile', 'contact', 'phone number', 'mobile number', 'contact number', 'number']);
-    const rawWhatsapp = getVal(['whatsapp', 'whatsapp number', 'wa number']) || rawPhone;
-    const email = getVal(['email', 'email address', 'mail']);
+    const rawPhone = getVal(['phone', 'mobile', 'contact', 'phone number', 'phone_number', 'mobile number', 'mobile_number', 'contact number', 'number']);
+    const rawWhatsapp = getVal(['whatsapp', 'whatsapp number', 'whatsapp_number', 'wa number']) || rawPhone;
+    const email = getVal(['email', 'email address', 'email_address', 'mail']);
     const city = getVal(['city', 'location', 'address', 'state']);
     const requirement = getVal(['requirement', 'notes', 'service', 'details', 'description', 'project requirement']);
     const rawVal = getVal(['estimated value', 'estimatedvalue', 'value', 'budget', 'price', 'amount']);
     const rawSrc = getVal(['source', 'lead source', 'channel']).toLowerCase();
     const rawStat = getVal(['status', 'lead status']).toLowerCase();
+    const rawExternalId = stripMetaPrefix(
+      getVal(['meta_lead_id', 'meta lead id', 'leadgen_id', 'external_lead_id', 'id']),
+    );
+    const metaLeadId = rawExternalId && !/^LEAD-/i.test(rawExternalId) ? rawExternalId : '';
+    const platform = getVal(['platform', 'ad_platform']);
+    const campaignId = stripMetaPrefix(getVal(['campaign_id', 'campaignid', 'campaign id']));
+    const campaignName = getVal(['campaign_name', 'campaign name', 'campaign']);
+    const adSetId = stripMetaPrefix(getVal(['adset_id', 'adsetid', 'adset id', 'adgroup_id']));
+    const adSetName = getVal(['adset_name', 'adset name', 'adgroup_name']);
+    const adId = stripMetaPrefix(getVal(['ad_id', 'adid', 'ad id']));
+    const adName = getVal(['ad_name', 'ad name']);
+    const formId = stripMetaPrefix(getVal(['form_id', 'form id']));
+    const formName = getVal(['form_name', 'form name']);
 
     const cleanPhoneDigits = (val) => {
       if (!val) return '';
@@ -99,7 +117,19 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
     const whatsapp = cleanPhoneDigits(rawWhatsapp) || phone;
 
     const estimatedValue = Number(rawVal) || 0;
-    const source = VALID_SOURCES.includes(rawSrc) ? rawSrc : defaultSource;
+    const platformLower = platform.toLowerCase();
+    const isFbAds = rawSrc.includes('facebook') && rawSrc.includes('ad');
+    const isMetaOrFb =
+      !isFbAds &&
+      (rawSrc === 'meta' ||
+        rawSrc === 'facebook' ||
+        rawSrc === 'fb' ||
+        rawSrc === 'ig' ||
+        rawSrc === 'instagram' ||
+        rawSrc.includes('meta') ||
+        (!rawSrc && (Boolean(metaLeadId) || ['fb', 'ig', 'facebook', 'instagram', 'meta'].includes(platformLower))));
+    const normalizedSrc = isFbAds ? 'Facebook Ads' : (isMetaOrFb ? 'META' : rawSrc);
+    const source = VALID_SOURCES.includes(normalizedSrc) ? normalizedSrc : defaultSource;
     const status = VALID_STATUSES.includes(rawStat) ? rawStat : defaultStatus;
 
     return {
@@ -114,6 +144,16 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
       source,
       status,
       estimatedValue,
+      metaLeadId,
+      platform,
+      campaignId,
+      campaignName,
+      adSetId,
+      adSetName,
+      adId,
+      adName,
+      formId,
+      formName,
       assignedTo: defaultAssignedTo,
       isValid: Boolean(name && phone.length === 10),
     };
@@ -220,6 +260,16 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
         source: r.source || defaultSource || 'other',
         status: r.status || defaultStatus || 'new',
         estimatedValue: Number(r.estimatedValue) || 0,
+        metaLeadId: r.metaLeadId || undefined,
+        platform: r.platform || undefined,
+        campaignId: r.campaignId || undefined,
+        campaignName: r.campaignName || undefined,
+        adSetId: r.adSetId || undefined,
+        adSetName: r.adSetName || undefined,
+        adId: r.adId || undefined,
+        adName: r.adName || undefined,
+        formId: r.formId || undefined,
+        formName: r.formName || undefined,
         assignedTo: r.assignedTo || defaultAssignedTo || undefined,
       }));
 
@@ -287,17 +337,17 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
             justifyContent: 'space-between',
             alignItems: 'center',
             padding: '16px 24px',
-            background: '#014D3B',
+            background: '#1D35C7',
             color: '#ffffff',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <FileSpreadsheet size={22} color="#34d399" />
+            <FileSpreadsheet size={22} color="#6382FF" />
             <div>
               <div style={{ fontSize: 16, fontWeight: 800, color: '#ffffff', letterSpacing: '-0.3px' }}>
                 Bulk Import Leads (Excel / CSV)
               </div>
-              <div style={{ fontSize: 11, color: '#A7F3D0', fontWeight: 600 }}>
+              <div style={{ fontSize: 11, color: '#C7D2FE', fontWeight: 600 }}>
                 {step === 'upload' ? 'Upload spreadsheet file (.xlsx, .xls, .csv)' : `Parsed ${parsedRows.length} total rows from file`}
               </div>
             </div>
@@ -318,7 +368,7 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
             {/* File Drop Box */}
             <div
               style={{
-                border: '2px dashed #016139',
+                border: '2px dashed #3452FF',
                 borderRadius: 14,
                 background: '#F2FAF7',
                 padding: '36px 20px',
@@ -341,8 +391,8 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
                   height: '100%',
                 }}
               />
-              <Upload size={44} color="#016139" style={{ margin: '0 auto 12px' }} />
-              <div style={{ fontSize: 16, fontWeight: 800, color: '#014D3B', marginBottom: 4 }}>
+              <Upload size={44} color="#3452FF" style={{ margin: '0 auto 12px' }} />
+              <div style={{ fontSize: 16, fontWeight: 800, color: '#1D35C7', marginBottom: 4 }}>
                 Click to Browse or Drag & Drop Excel / CSV File
               </div>
               <div style={{ fontSize: 12, color: '#64748B' }}>
@@ -380,8 +430,8 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
                   alignItems: 'center',
                   gap: 6,
                   fontWeight: 700,
-                  borderColor: '#016139',
-                  color: '#016139',
+                  borderColor: '#3452FF',
+                  color: '#3452FF',
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -471,7 +521,7 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
             </div>
 
             {/* Editable Preview Table */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '12px 16px' }}>
+            <div style={{ flex: 1, overflow: 'auto', padding: '12px 16px' }}>
               <table className="table" style={{ fontSize: 12, width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ background: '#F1F5F9', textAlign: 'left' }}>
@@ -679,7 +729,7 @@ export default function LeadImportModal({ isOpen, onClose, salesUsers = [], onSu
                   onClick={handleConfirmImport}
                   disabled={isImporting || validCount === 0}
                   style={{
-                    background: '#016139',
+                    background: '#3452FF',
                     color: '#ffffff',
                     fontWeight: 800,
                     display: 'flex',

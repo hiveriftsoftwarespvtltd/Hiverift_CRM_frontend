@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { leadsAPI } from '../../api';
 import { useAuth } from '../../context/AuthContext';
 import Swal from 'sweetalert2';
@@ -14,36 +14,55 @@ export default function ReminderAlarmModal() {
   const [nextAmPm, setNextAmPm] = useState('AM');
   const [status, setStatus] = useState('');
   const [saving, setSaving] = useState(false);
-
-  const roleLower = (user?.role || '').toLowerCase().trim();
-  const isAdminOrManager = ['admin', 'management', 'super_admin', 'superadmin', 'sub_admin'].includes(roleLower);
+  const activeLeadRef = useRef(null);
 
   useEffect(() => {
-    if (!user || isAdminOrManager) return;
-    checkUpcomingReminders();
-    const interval = setInterval(checkUpcomingReminders, 5000); // Live check every 5 seconds
-    return () => clearInterval(interval);
-  }, [user]);
+    activeLeadRef.current = activeLead;
+  }, [activeLead]);
 
-  const checkUpcomingReminders = async () => {
-    if (isAdminOrManager) return;
-    try {
-      const res = await leadsAPI.getUpcomingReminders();
-      const list = res.data?.data || [];
-      setDueReminders(list);
-      if (list.length > 0 && !activeLead) {
-        const first = list[0];
-        setActiveLead(first);
-        setStatus(first.status || 'contacted');
-      } else if (list.length === 0) {
-        setActiveLead(null);
-      }
-    } catch (err) {
-      console.error('Error checking upcoming reminders:', err);
+  const roleLower = (user?.role || '').toLowerCase().trim();
+  // Backend /leads/upcoming-reminders only permits sales/admin roles, and only Sales reps receive follow-up alarm popups.
+  const canPollReminders = Boolean(user && roleLower === 'sales');
+
+  useEffect(() => {
+    if (!canPollReminders) {
+      setDueReminders([]);
+      setActiveLead(null);
+      return;
     }
-  };
+    let stopped = false;
+    const poll = async () => {
+      if (stopped) return;
+      try {
+        const res = await leadsAPI.getUpcomingReminders();
+        if (stopped) return;
+        const list = res.data?.data || [];
+        setDueReminders(list);
+        if (list.length > 0 && !activeLeadRef.current) {
+          const first = list[0];
+          setActiveLead(first);
+          setStatus(first.status || 'contacted');
+        } else if (list.length === 0 && activeLeadRef.current) {
+          setActiveLead(null);
+        }
+      } catch (err) {
+        if (err?.response?.status === 403 || err?.response?.status === 401) {
+          stopped = true;
+          return;
+        }
+        console.error('Error checking upcoming reminders:', err);
+      }
+    };
 
-  if (!activeLead || isAdminOrManager) return null;
+    poll();
+    const interval = setInterval(poll, 5000); // Live check every 5 seconds
+    return () => {
+      stopped = true;
+      clearInterval(interval);
+    };
+  }, [canPollReminders, user?._id]);
+
+  if (!activeLead || !canPollReminders) return null;
 
   const handleSaveOutcome = async (e) => {
     if (e) e.preventDefault();
@@ -52,7 +71,7 @@ export default function ReminderAlarmModal() {
         icon: 'warning',
         title: 'Outcome Note Required',
         text: 'Please write what happened in the follow-up call/discussion before saving.',
-        confirmButtonColor: '#016139',
+        confirmButtonColor: '#3452FF',
       });
       return;
     }
@@ -260,7 +279,7 @@ export default function ReminderAlarmModal() {
               </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 16px', fontSize: 13 }}>
+            <div className="crm-grid-2-responsive" style={{ gap: '10px 16px', fontSize: 13 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#334155' }}>
                 <Phone size={15} color="#2563EB" />
                 <strong>Phone:</strong>
@@ -270,13 +289,13 @@ export default function ReminderAlarmModal() {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#334155' }}>
-                <MessageSquare size={15} color="#16A34A" />
+                <MessageSquare size={15} color="#3452FF" />
                 <strong>WhatsApp:</strong>
                 <a
                   href={`https://wa.me/91${(activeLead.whatsapp || activeLead.phone).replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ color: '#16A34A', fontWeight: 700, textDecoration: 'none' }}
+                  style={{ color: '#3452FF', fontWeight: 700, textDecoration: 'none' }}
                 >
                   {activeLead.whatsapp || activeLead.phone}
                 </a>
@@ -298,7 +317,7 @@ export default function ReminderAlarmModal() {
 
               {activeLead.estimatedValue > 0 && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#334155' }}>
-                  <Tag size={15} color="#059669" />
+                  <Tag size={15} color="#3452FF" />
                   <strong>Est. Deal Value:</strong> ₹{Number(activeLead.estimatedValue).toLocaleString('en-IN')}
                 </div>
               )}
@@ -342,7 +361,7 @@ export default function ReminderAlarmModal() {
             </div>
 
             {/* Grid: Next Follow-up Date & Status */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 20 }}>
+            <div className="crm-grid-2-responsive" style={{ gap: 14, marginBottom: 20 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#334155', marginBottom: 4 }}>
                   Schedule Next Follow-up (Optional)
@@ -400,8 +419,8 @@ export default function ReminderAlarmModal() {
                         fontSize: '11px',
                         cursor: 'pointer',
                         flexShrink: 0,
-                        background: nextAmPm === 'PM' ? '#DBEAFE' : '#ECFDF5',
-                        color: nextAmPm === 'PM' ? '#1E40AF' : '#016139',
+                        background: nextAmPm === 'PM' ? '#DBEAFE' : '#EEF2FF',
+                        color: nextAmPm === 'PM' ? '#1E40AF' : '#3452FF',
                       }}
                     >
                       {nextAmPm}
@@ -425,7 +444,7 @@ export default function ReminderAlarmModal() {
                     fontSize: 12.5,
                     fontWeight: 700,
                     boxSizing: 'border-box',
-                    color: status === 'not_picked' ? '#D97706' : status === 'won' ? '#016139' : 'inherit'
+                    color: status === 'not_picked' ? '#D97706' : status === 'won' ? '#3452FF' : 'inherit'
                   }}
                 >
                   <option value="new">NEW</option>
@@ -449,7 +468,7 @@ export default function ReminderAlarmModal() {
               style={{
                 width: '100%',
                 padding: '12px 20px',
-                background: 'linear-gradient(135deg, #016139 0%, #059669 100%)',
+                background: 'linear-gradient(135deg, #3452FF 0%, #3452FF 100%)',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 12,
@@ -460,7 +479,7 @@ export default function ReminderAlarmModal() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 8,
-                boxShadow: '0 4px 12px rgba(1, 97, 57, 0.25)',
+                boxShadow: '0 4px 12px rgba(52, 82, 255, 0.25)',
               }}
             >
               <Send size={16} />
